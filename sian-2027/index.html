@@ -24,7 +24,7 @@
 })(document, window);
 </script>
 <script id="mock-fold">document.documentElement.classList.add("sian-fold");</script>
-<title>[목업·내년 두 갈래 v9.3] maydly — 너를 담는 순간, 세상이 반하다</title>
+<title>[목업·내년 두 갈래 v9.4] maydly — 너를 담는 순간, 세상이 반하다</title>
 <meta name="description" content="지금의 나를 바라보고 기록하는 촬영">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="maydly">
@@ -2039,7 +2039,7 @@ html.th-c #t2app .t2-in::before{background-image:
 
 <svg style="display:none"><filter id="t2rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><symbol id="clover" viewBox="0 0 40 40"><g fill="currentColor"><path d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/><path transform="rotate(90 20 20)" d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/><path transform="rotate(180 20 20)" d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/><path transform="rotate(270 20 20)" d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/></g></symbol></svg>
 
-<div class="mock-pill">목업 · 저장 안 됨 · 내년 시안 두 갈래 v9.3<button type="button" id="mock-reset">처음 화면</button><a href="board.html" style="color:#5a4515;font:600 12px/32px 'Pretendard Variable',Pretendard,sans-serif;text-decoration:underline;text-underline-offset:2px;padding:0 4px">글 고치기판</a><a href="book-design.html" style="color:#5a4515;font:600 12px/32px 'Pretendard Variable',Pretendard,sans-serif;text-decoration:underline;text-underline-offset:2px;padding:0 4px">책 디자인 시안판</a></div>
+<div class="mock-pill">목업 · 저장 안 됨 · 내년 시안 두 갈래 v9.4<button type="button" id="mock-reset">처음 화면</button><a href="board.html" style="color:#5a4515;font:600 12px/32px 'Pretendard Variable',Pretendard,sans-serif;text-decoration:underline;text-underline-offset:2px;padding:0 4px">글 고치기판</a><a href="book-design.html" style="color:#5a4515;font:600 12px/32px 'Pretendard Variable',Pretendard,sans-serif;text-decoration:underline;text-underline-offset:2px;padding:0 4px">책 디자인 시안판</a></div>
 <div class="nav" id="nav"><div class="wrap in">
   <div class="brand">maydly <svg class="clv" width="17" height="17" style="color:var(--accent)"><use href="#clover"/></svg></div>
   <button type="button" class="tp-switch" id="tp-switch">2번 ‘맡겨 볼게요’로 보기</button>
@@ -2727,7 +2727,7 @@ html.th-c #t2app .t2-in::before{background-image:
 })();
 </script>
 <script id="t2-app">
-/* 2번 «맡겨 볼게요» 단계 화면(목업 v9.3 · C 책장 넘김(방향 C 촬영 노트 · 14펼침 · 진짜 책처럼 · 책 질감 · 종이 결 보이게)(둥글게 말려 넘어가는 도톰한 종이 · 끌어서 넘기기 · 천 표지·종이 결 · PC 펼침 화면 맞춤) · 2번 색 자두 — v7.2 바탕) — 다음/뒤로 · 휴대폰 뒤로 가기(주소로 판단은 mock-track) · 캠코더 시간·날짜 · 문의 복사 · 포인트 색 바꿔 보기 */
+/* 2번 «맡겨 볼게요» 단계 화면(목업 v9.4 · C 책장 넘김(방향 C 촬영 노트 · 14펼침 · 진짜 책처럼 · 책 질감 · 종이 결 보이게 · 끌어 넘김 바로잡음)(둥글게 말려 넘어가는 도톰한 종이 · 끌어서 넘기기 · 천 표지·종이 결 · PC 펼침 화면 맞춤) · 2번 색 자두 — v7.2 바탕) — 다음/뒤로 · 휴대폰 뒤로 가기(주소로 판단은 mock-track) · 캠코더 시간·날짜 · 문의 복사 · 포인트 색 바꿔 보기 */
 (function(){
   var de = document.documentElement, app = document.getElementById('t2app');
   if (!app) return;
@@ -2864,7 +2864,8 @@ html.th-c #t2app .t2-in::before{background-image:
     var flat = div('fl'), pg = div('pg');
     if (wide){ var stay = div('ly'); stay.style.clipPath = band(-W, 0); stay.appendChild(place(A, r0)); flat.appendChild(stay); }   // 반대쪽 쪽(덮일 때까지 그대로)
     var under = div('ly'); under.style.clipPath = band(0, W); var cvr = el.__cvr || null;
-    function clipAt(e){ if (wide || rev || !cvr) return; var k = ss(Math.max(0, Math.min(1, (e - .6) / .4))), yb = rt.bottom + k * (fb - rt.bottom); by = Math.min(oy + Ho, yb - y0); under.style.clipPath = band(0, W); cvr.style.top = Math.max(0, yb - tb) + 'px'; cvr.style.height = Math.max(0, fb - yb + 2) + 'px'; }   // v8.0 under.appendChild(place(rev ? A : B, rev ? r0 : r1)); flat.appendChild(under);   // 넘기면 드러나는 쪽
+    function clipAt(e){ if (wide || rev || !cvr) return; var k = ss(Math.max(0, Math.min(1, (e - .6) / .4))), yb = rt.bottom + k * (fb - rt.bottom); by = Math.min(oy + Ho, yb - y0); under.style.clipPath = band(0, W); cvr.style.top = Math.max(0, yb - tb) + 'px'; cvr.style.height = Math.max(0, fb - yb + 2) + 'px'; }   // v8.0
+    under.appendChild(place(rev ? A : B, rev ? r0 : r1)); flat.appendChild(under);   // 넘기면 드러나는 쪽(v9.4: 주석 밖으로 — 끌어 넘길 때도 다음 쪽이 드러남)
     var rsc = div('rsc'); rsc.style.width = W + 'px'; rsc.style.height = H + 'px'; var rs = div('rs'); rsc.appendChild(rs); flat.appendChild(rsc);   // 말린 곳 옆 그림자(드러나는 쪽 위)
     var shd = div('t2-shield'); shd.style.top = tb + 'px'; shd.style.height = Ho + 'px';
     shd.addEventListener('wheel', function(ev){ ev.preventDefault(); }, {passive:false});
