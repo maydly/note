@@ -4,137 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>가족사진 액자 고르기</title>
-<meta property="og:title" content="가족사진 액자 고르기">
-<meta property="og:description" content="해당화사진관 액자 4가지 · 보고 마음에 드는 걸 골라 주세요">
+<title>가족사진, 어떤 액자에 걸까요?</title>
+<meta property="og:title" content="가족사진, 어떤 액자에 걸까요?">
+<meta property="og:description" content="액자 네 가지를 보고 마음에 드는 걸 골라 주세요">
 <meta property="og:image" content="https://maydly.github.io/note/family-frame/img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;color:#212121;background:#fff;word-break:keep-all;line-height:1.5}
-  .wrap{max-width:560px;margin:0 auto}
-  header{padding:28px 20px 18px;border-bottom:1px solid #e5e5e5}
-  header h1{font-size:22px;font-weight:700}
-  header p{margin-top:6px;font-size:15px;color:#737373}
-  header a{color:#212121}
-  .intro{padding:14px 20px;font-size:15px;color:#4a4a4a;background:#f6f6f6;border-bottom:1px solid #e5e5e5}
+@font-face{font-family:'MB';font-weight:300;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format('woff2')}
+@font-face{font-family:'MB';font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format('woff2')}
+:root{
+  --ink:#1a1a1a; --ink2:#4d4d4d; --ink3:#8a8a8a; --line:#e3e3e3; --wall:#f3f3f3;
+  --plum:#6d4b51; --good:#3f7d57; --pad:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.8;font-size:15.5px}
+a{color:inherit}
+.wrap{max-width:600px;margin:0 auto;background:#fff}
+.serif{font-family:'MB',serif;font-weight:300;letter-spacing:-.01em}
 
-  /* 목록 */
-  .list a.row{display:flex;gap:14px;padding:16px 20px;border-bottom:1px solid #e5e5e5;color:inherit;text-decoration:none;align-items:center}
-  .list a.row:active{background:#f6f6f6}
-  .list img{width:84px;height:84px;object-fit:cover;flex:none;background:#f6f6f6}
-  .row .t{flex:1;min-width:0}
-  .row .tag{font-size:13px;color:#8a5a14;font-weight:600}
-  .row .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .row .nm b{font-size:18px;font-weight:700}
-  .row .nm span{font-size:14px;color:#8c8c8c;white-space:nowrap}
-  .row .sub{font-size:14px;color:#737373;margin-top:2px}
-  .row .key{font-size:15px;margin-top:4px}
-  .row .go{color:#b3b3b3;font-size:20px;flex:none}
+/* 윗줄 */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);font-size:13.5px;color:var(--ink2)}
+.top a{text-decoration:none;border-bottom:1px solid var(--ink);color:var(--ink);padding-bottom:1px}
 
-  section.info{padding:26px 20px 24px;border-bottom:8px solid #f6f6f6}
-  section.info h2{font-size:18px;font-weight:700}
-  section.info .cap{font-size:15px;color:#5e5e5e;margin-top:4px}
-  .scene{margin-top:14px;width:100%;height:auto;display:block}
-  .szl{margin-top:12px;font-size:16px;list-style:none}
-  .szl li{padding:8px 0;border-top:1px solid #eeeeee}
-  .szl li span{color:#4a4a4a}
-  .k-solid,.k-dash{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:0}
-  .k-solid{border:2px solid #3c4650}
-  .k-dash{border:2px dashed #1f5fae}
+/* 첫 화면 */
+.hero{padding:26px var(--pad) 8px}
+.hero h1{font-family:'MB',serif;font-weight:300;font-size:34px;line-height:1.32;letter-spacing:-.02em}
+.hero p{margin-top:18px;color:var(--ink2)}
 
-  .wrow{padding:10px 0;border-top:1px solid #eeeeee}
-  .wrow:first-of-type{border-top:none}
-  .wtop{display:flex;justify-content:space-between;gap:12px;font-size:15px}
-  .wtop b{white-space:nowrap}
-  .wtop span{text-align:right}
-  .wtop b{font-weight:700}
-  .wtop span{color:#737373;font-size:14px}
-  .wtrack{position:relative;height:8px;background:#eeeeee;margin-top:8px}
-  .wbar{position:absolute;top:0;height:8px;background:#5b5b5b}
-  .wscale{position:relative;height:18px;font-size:12px;color:#a3a3a3;margin-top:4px}
-  .wscale i{position:absolute;font-style:normal;transform:translateX(-50%)}
-  .wscale i:first-child{transform:none}
-  .wscale i:last-child{transform:translateX(-100%)}
-  .wlist{margin-top:10px}
+/* 벽(액자 네 개) */
+.wall{background:var(--wall);margin-top:30px;padding:30px var(--pad) 26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+.tile{display:block;text-decoration:none;color:inherit}
+.mat{background:#fff;padding:7px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 22px -14px rgba(0,0,0,.35)}
+.mat img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fafafa}
+.tile .nm{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tile .nm b{font-family:'MB',serif;font-weight:400;font-size:18px;line-height:1.35}
+.sb{font-family:'Pretendard',sans-serif;font-size:12px;font-weight:500;color:var(--ink3);white-space:nowrap}
+.tile .nm .sb{display:block;margin-top:1px}
+.dbody .sub2{font-size:14px;color:var(--ink3);margin-top:2px}
+.tile .nm span{font-size:13px;color:var(--ink3);white-space:nowrap}
+.tile .k{font-size:13.5px;color:var(--ink2);line-height:1.55;margin-top:2px}
+.tile .tag{font-size:12.5px;color:var(--plum);margin-top:2px}
+.wall .hint{margin-top:22px;font-size:13px;color:var(--ink3);text-align:center}
 
-  .hang h3{font-size:16px;font-weight:700;margin-top:18px}
-  .hang p{font-size:15px;color:#3d3d3d;margin-top:6px}
-  .ht{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
-  .ht th,.ht td{border:1px solid #e5e5e5;padding:10px 9px;vertical-align:top;text-align:left}
-  .ht th{background:#f6f6f6;font-weight:700}
-  .ht th small{display:block;font-weight:400;color:#737373}
-  .ht td b{display:block}
-  .ok{color:#2e6b4f}
-  .ask{color:#a5482a}
-  .warn{margin-top:14px;font-size:14px;color:#a5482a}
+/* 칸 공통 */
+section.s{padding:44px var(--pad) 10px}
+.s h2{font-family:'MB',serif;font-weight:300;font-size:26px;line-height:1.35;letter-spacing:-.02em}
+.s .lead{margin-top:10px;color:var(--ink2);font-size:14.5px;line-height:1.75}
+.rule{height:1px;background:var(--line);margin:40px var(--pad) 0}
 
-  /* 상세 */
-  #detail{display:none}
-  .back{display:block;padding:14px 20px;border-bottom:1px solid #e5e5e5;color:#212121;text-decoration:none;font-size:15px}
-  .dimg{background:#fff;text-align:center;padding:16px 20px 0}
-  .dimg img{max-width:100%;height:auto}
-  .dbody{padding:16px 20px 28px}
-  .dbody .tag{font-size:13px;color:#8a5a14;font-weight:600}
-  .dbody h2{font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
-  .dbody h2 span{font-size:15px;font-weight:400;color:#8c8c8c}
-  .dbody .sub{font-size:15px;color:#737373;margin-top:4px}
-  .dbody .one{font-size:16px;margin-top:12px}
-  .dbody h3{font-size:15px;font-weight:700;margin-top:20px}
-  .dbody ul{list-style:none;margin-top:4px}
-  .dbody li{font-size:16px;padding:7px 0;border-top:1px solid #eeeeee}
-  .dbody .fit{margin-top:18px;font-size:15px;color:#4a4a4a;padding-top:12px;border-top:1px solid #e5e5e5}
-  .bar{display:block;width:100%;padding:16px;border:0;background:#212121;color:#fff;font:inherit;font-size:16px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;border-radius:0}
-  .bar.sec{background:#fff;color:#212121;border:1px solid #212121}
-  .dbtn{padding:0 20px 28px}
-  .dbtn .bar+.bar{margin-top:10px}
+/* 한눈에 비교 */
+.cmpwrap{margin-top:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:0 var(--pad)}
+table.cmp{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px;line-height:1.5}
+.cmp th,.cmp td{padding:11px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-family:'MB',serif;font-weight:400;font-size:14.5px;line-height:1.35;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.cmp tbody th{font-weight:500;color:var(--ink3);white-space:nowrap}
+.cmp col.lab{width:66px}
 
-  /* 고르기 */
-  #vote{padding:26px 20px 30px;border-bottom:8px solid #f6f6f6}
-  #vote h2{font-size:18px;font-weight:700}
-  #vote .cap{font-size:14px;color:#8c8c8c;margin-top:2px}
-  .opts{margin-top:14px;border-top:1px solid #e5e5e5}
-  .opts label{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #e5e5e5;font-size:16px;cursor:pointer}
-  .opts input{width:20px;height:20px;accent-color:#212121;flex:none}
-  .opts label span{color:#8c8c8c;font-size:14px;margin-left:auto}
-  .fld{margin-top:16px}
-  .fld label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-  .fld input,.fld textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cfcfcf;border-radius:0;background:#fff;color:#212121}
-  .fld textarea{height:84px;resize:vertical}
-  #send{margin-top:18px}
-  #msg{margin-top:10px;font-size:15px;min-height:22px}
+.cmp td.hi{background:#fafafa}
+.cmp .muted{color:var(--ink3)}
+.swipe{margin-top:8px;font-size:12.5px;color:var(--ink3)}
 
-  #answers{padding:26px 20px 40px}
-  #answers h2{font-size:18px;font-weight:700}
-  .tally{margin-top:12px;list-style:none}
-  .tally li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #eeeeee;font-size:15px}
-  .tally li b{font-weight:700;white-space:nowrap}
-  .tally li span{color:#737373;text-align:right}
-  .memos{margin-top:18px;list-style:none}
-  .memos li{padding:12px 0;border-top:1px solid #eeeeee;font-size:15px}
-  .memos .who{font-weight:700}
-  .memos .who span{font-weight:400;color:#8c8c8c;font-size:13px;margin-left:6px}
-  .memos .txt{margin-top:2px;color:#3d3d3d;white-space:pre-wrap}
-  .empty{margin-top:12px;font-size:15px;color:#8c8c8c}
-  footer{padding:0 20px 40px;font-size:13px;color:#a3a3a3}
+/* 크기 */
+.scene{margin-top:20px;width:100%;height:auto;display:block}
+.notes{list-style:none;margin-top:14px}
+.notes li{padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2);line-height:1.7}
+.notes li b{color:var(--ink);font-weight:600}
+.k-solid,.k-dash{display:inline-block;width:15px;height:10px;margin-right:7px;vertical-align:0}
+.k-solid{border:1.5px solid #263038}
+.k-dash{border:2px dashed #1f5fae}
+
+/* 무게 */
+.wt{margin-top:18px}
+.wrow{padding:13px 0;border-top:1px solid var(--line)}
+.wrow:last-child{border-bottom:1px solid var(--line)}
+.whead{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.whead b{font-family:'MB',serif;font-weight:400;font-size:16px;white-space:nowrap}
+.whead span{font-size:14px;color:var(--ink2);text-align:right}
+.wtrack{position:relative;height:4px;background:#ececec;margin-top:10px}
+.wbar{position:absolute;top:0;height:4px;background:var(--ink)}
+.wsub{font-size:12.5px;color:var(--ink3);margin-top:6px}
+.wscale{position:relative;height:18px;font-size:11.5px;color:var(--ink3);margin-top:6px}
+.wscale i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.wscale i:first-child{transform:none}.wscale i:last-child{transform:translateX(-100%)}
+
+/* 거는 법 */
+.step{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:18px 0;border-top:1px solid var(--line)}
+.step:first-of-type{margin-top:16px}
+.step .n{font-family:'MB',serif;font-size:22px;line-height:1.2;color:var(--plum)}
+.step h3{font-size:16px;font-weight:600;line-height:1.5}
+.step p{margin-top:6px;font-size:14.5px;color:var(--ink2);line-height:1.75}
+.knock{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.knock div{border:1px solid var(--line);padding:12px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.knock b{display:block;color:var(--ink);font-size:14.5px;font-weight:600;margin-bottom:2px}
+table.ht{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px;line-height:1.6}
+.ht th,.ht td{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}
+.ht thead th{font-weight:600;border-top:1px solid var(--ink)}
+.ht thead th small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.ht tbody th{font-weight:600;width:66px;white-space:nowrap}
+.ht td b{display:block;font-weight:600}
+.wallk{margin-top:14px;border-top:1px solid var(--ink)}
+.wallk .wk{font-family:'MB',serif;font-size:17px;padding:10px 0 4px}
+.wm{padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.wm .wl{display:block;font-size:13px;color:var(--ink3)}
+.wm .wl small{font-size:13px}
+.wm b{display:block;font-weight:600;font-size:16px}
+.step p{font-size:15.5px}
+.knock div{font-size:14.5px}
+.ok{color:var(--good)} .ask{color:var(--plum)}
+.warn{margin-top:12px;padding:12px 14px;border-left:2px solid var(--plum);font-size:13.5px;color:var(--ink2);line-height:1.7}
+
+/* 고르기 */
+#vote{background:var(--wall);margin-top:46px;padding:44px var(--pad) 40px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pk{position:relative;display:block;background:#fff;border:1px solid #cfcfcf;padding:8px 8px 12px;cursor:pointer}
+.pk input{position:absolute;opacity:0;pointer-events:none}
+.pk img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.pk .pr{display:flex;gap:9px;align-items:flex-start;margin-top:10px}
+.pk .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #6b6b6b;background:#fff;margin-top:1px}
+.pk b{display:block;font-family:'MB',serif;font-weight:400;font-size:16px;line-height:1.4}
+.pk span{font-size:12.5px;color:var(--ink3)}
+.pk .sb{font-size:12px}
+.pk.on{border:2px solid var(--ink);padding:7px 7px 11px}
+.pk.on .rd{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.pk.any{grid-column:1 / -1;padding:14px 14px}
+.pk.any.on{padding:13px 13px}
+.pk.any .pr{margin-top:0;align-items:center}
+.fld{margin-top:24px}
+.fld label{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:4px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;padding:10px 0;border:0;border-bottom:1px solid #9e9e9e;border-radius:0;background:transparent;color:var(--ink);outline:none}
+.fld input:focus,.fld textarea:focus{border-bottom:1.5px solid var(--ink)}
+.fld textarea{height:70px;resize:vertical;line-height:1.6}
+.btn{display:block;width:100%;margin-top:28px;padding:17px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:16px;font-weight:500;letter-spacing:.02em;text-align:center;cursor:pointer;border-radius:0}
+.btn:disabled{opacity:.5}
+#msg{margin-top:12px;font-size:14.5px;min-height:24px}
+.note2{margin-top:6px;font-size:12.5px;color:var(--ink3)}
+
+/* 답 */
+#answers{padding:44px var(--pad) 30px}
+.tally{list-style:none;margin-top:18px}
+.tally li{padding:14px 0;border-top:1px solid var(--line)}
+.tally li:last-child{border-bottom:1px solid var(--line)}
+.tally .row{display:flex;justify-content:space-between;align-items:baseline}
+.tally .row b{font-family:'MB',serif;font-weight:400;font-size:16px}
+.tally .row span{font-size:14px;color:var(--ink2)}
+.tally .bar{height:4px;background:#ececec;margin-top:8px;position:relative}
+.tally .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.tally .who{margin-top:6px;font-size:13px;color:var(--ink3)}
+.memos{list-style:none;margin-top:26px}
+.memos li{padding:14px 0;border-top:1px solid var(--line);font-size:14.5px}
+.memos .who{font-weight:600}
+.memos .who em{font-style:normal;font-weight:400;color:var(--ink2)}
+.memos .who span{font-weight:400;color:var(--ink3);font-size:12.5px;margin-left:6px}
+.memos .txt{margin-top:3px;color:var(--ink2);white-space:pre-wrap;line-height:1.7}
+.empty{margin-top:14px;font-size:14.5px;color:var(--ink3)}
+footer{padding:26px var(--pad) 48px;font-size:12.5px;color:var(--ink3);border-top:1px solid var(--line);margin:0 var(--pad)}
+footer{padding-left:0;padding-right:0}
+
+/* 상세 */
+#detail{display:none}
+.dtop{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);font-size:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);z-index:5}
+.dtop a{text-decoration:none;color:var(--ink)}
+.dtop span{color:var(--ink3);font-size:13px}
+.dwall{background:var(--wall);padding:34px var(--pad) 30px;text-align:center}
+.dwall .mat{display:inline-block;padding:9px;max-width:100%}
+.dwall .mat img{aspect-ratio:auto;width:auto;max-width:100%;height:auto;max-height:420px}
+.dbody{padding:28px var(--pad) 8px}
+.dbody .tag{font-size:13px;color:var(--plum)}
+.dbody h2{font-family:'MB',serif;font-weight:300;font-size:32px;line-height:1.3;letter-spacing:-.02em;margin-top:2px}
+.dbody .one{margin-top:12px;color:var(--ink2)}
+dl.spec{margin-top:20px;border-top:1px solid var(--ink)}
+dl.spec div{display:grid;grid-template-columns:76px 1fr;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
+dl.spec dt{color:var(--ink3)}
+.pc{margin-top:28px}
+.pc h3{font-size:13.5px;font-weight:600;letter-spacing:.02em}
+.pc ul{list-style:none;margin-top:8px}
+.pc li{position:relative;padding:9px 0 9px 22px;border-top:1px solid var(--line);font-size:15px;line-height:1.65}
+.pc li:last-child{border-bottom:1px solid var(--line)}
+.pc.good li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:5px;border-left:1.6px solid var(--good);border-bottom:1.6px solid var(--good);transform:rotate(-45deg)}
+.pc.bad li::before{content:"";position:absolute;left:2px;top:20px;width:10px;height:1.6px;background:var(--plum)}
+.fit{margin-top:24px;font-size:14.5px;color:var(--ink2)}
+.fit b{color:var(--ink);font-weight:600;margin-right:6px}
+.dbtn{padding:26px var(--pad) 46px}
+.dbtn .btn{margin-top:0}
+.btn.line{background:#fff;color:var(--ink);margin-top:10px}
+.pn{display:flex;justify-content:space-between;margin-top:22px;font-size:14px}
+.pn a{text-decoration:none;color:var(--ink2)}
+.pn a:empty{visibility:hidden}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <div id="main">
-  <header>
-    <h1>가족사진 액자 고르기</h1>
-    <p>해당화사진관에서 받은 액자 4가지예요. <a href="#vote">바로 고르기</a></p>
-  </header>
-  <div class="intro">액자를 누르면 좋은 점과 아쉬운 점이 나와요. 다 보신 뒤 맨 아래에서 마음에 드는 걸 골라 남겨 주세요.</div>
-  <div class="list" id="list"></div>
+  <div class="top"><span>가족사진 액자</span><a href="#vote">고르러 가기</a></div>
+  <div class="hero">
+    <h1>가족사진,<br>어떤 액자에 걸까요?</h1>
+    <p>액자 네 가지를 모았어요. 하나씩 눌러 보고, 맨 아래에서 마음에 드는 액자를 골라 남겨 주세요.</p>
+  </div>
+  <div class="wall">
+    <div class="grid" id="grid"></div>
+    <div class="hint">액자를 누르면 좋은 점과 아쉬운 점을 볼 수 있어요</div>
+  </div>
 
-  <section class="info">
+  <section class="s">
+    <h2>한눈에 비교</h2>
+    <table class="cmp" id="cmp"></table>
+  </section>
+
+  <div class="rule"></div>
+  <section class="s">
     <h2>얼마나 큰가요</h2>
-    <div class="cap">정면 그림 · 단위 cm · 실제 비율. 키 170cm 사람과 3인용 소파(폭 210cm) 옆에 가로로 건 모습이에요.</div>
+    <div class="lead">정면 그림, 단위 cm, 실제 비율이에요. 키 170cm 사람과 3인용 소파(폭 210cm) 옆에 가로로 건 모습이에요.</div>
     <svg class="scene" viewBox="0 -12 364 244" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" role="img" aria-label="키 170cm 사람과 3인용 소파 옆에 건 액자의 정면 그림, 단위 cm">
 <defs><pattern id="ffh" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.5" stroke="#b5b5b5" stroke-width=".6"/></pattern></defs>
 <rect x="0" y="190" width="364" height="7" fill="url(#ffh)"/>
@@ -216,122 +299,143 @@
 <rect x="250" y="204.4" width="50" height="3.2" fill="#333"/><rect x="300" y="204.4" width="50" height="3.2" fill="#fff" stroke="#333" stroke-width=".5"/>
 <text x="250" y="218">0</text><text x="300" y="218">50</text><text x="350" y="218">100</text></g>
 </svg>
-    <ul class="szl">
-      <li><i class="k-solid"></i><b>실선 · 메탈, 압축액자1, 원목</b><br><span>가로 76cm × 세로 51cm. 넓이로 치면 A4 용지 약 6장</span></li>
-      <li><i class="k-dash"></i><b>점선 · 압축액자2</b><br><span>가로 61cm × 세로 51cm. 세로는 같고 가로만 15cm 짧아요 (넓이로 A4 약 5장)</span></li>
-      <li><span>소파 위에 걸 때는 액자 아래를 등받이보다 20cm쯤 위에 두는 게 보통이에요. 그러면 바닥에서 액자 아래까지 약 105cm예요.</span></li>
-      <li><span>원목은 사진 둘레 흰 여백과 나무 테두리만큼 액자 바깥이 더 커질 수 있어요.</span></li>
+    <ul class="notes">
+      <li><i class="k-solid"></i><b>실선 · 메탈, 압축액자1, 원목</b><br>가로 76cm × 세로 51cm. 넓이로 치면 A4 용지 약 6장이에요.</li>
+      <li><i class="k-dash"></i><b>점선 · 압축액자2</b><br>가로 61cm × 세로 51cm. 세로는 같고 가로만 15cm 짧아요.</li>
+      <li>소파 위에 걸 때는 액자 아래를 등받이보다 20cm쯤 위에 두는 게 보통이에요. 그러면 바닥에서 액자 아래까지 약 105cm예요.</li>
+      <li>원목은 사진 둘레 흰 여백과 나무 테두리만큼 액자 바깥이 더 커질 수 있어요.</li>
     </ul>
   </section>
 
-  <section class="info">
+  <div class="rule"></div>
+  <section class="s">
     <h2>얼마나 무거운가요</h2>
-    <div class="cap">참고용 대략치예요. 같은 크기 판매 제품 기준이라 사진관 제품과 다를 수 있어요.</div>
-    <div class="wlist" id="weights"></div>
+    <div class="lead">참고용 대략치예요. 같은 크기 판매 제품을 기준으로 해서 실제 제품과 다를 수 있어요.</div>
+    <div class="wt" id="weights"></div>
     <div class="wscale"><i style="left:0">0</i><i style="left:28.57%">2kg</i><i style="left:57.14%">4kg</i><i style="left:85.71%">6kg</i><i style="left:100%">7kg</i></div>
   </section>
 
-  <section class="info hang">
-    <h2>월세집이라면 어떻게 걸까요</h2>
-    <div class="cap">벽 종류와 액자 무게에 따라 방법이 달라요</div>
-    <h3>1. 먼저 벽을 손으로 두드려 보기</h3>
-    <p>통통 속이 빈 소리가 나면 석고보드 벽, 딱딱하고 메마른 느낌이면 콘크리트 벽이에요.</p>
-    <h3>2. 벽과 무게에 맞는 방법 고르기</h3>
-    <table class="ht">
-      <tr><th></th><th>가벼운 액자<small>메탈, 압축액자 (약 2~3.5kg)</small></th><th>무거운 액자<small>유리 원목 (약 4~7kg)</small></th></tr>
-      <tr><th>석고보드</th><td><b class="ok">꼭꼬핀 2~3개</b>핀 하나가 약 2kg을 버티고, 빼면 자국이 거의 안 남아요.</td><td><b class="ask">석고보드용 앵커</b>나사 구멍이 남아서 집주인 허락이 필요해요.</td></tr>
-      <tr><th>콘크리트</th><td colspan="2"><b class="ask">드릴로 구멍을 뚫고 앵커</b>핀이 들어가지 않아요. 무게와 상관없이 구멍이 남으니 집주인 허락을 받거나, 아래처럼 구멍 없이 두세요.</td></tr>
-    </table>
-    <h3>3. 구멍 없이 두고 싶다면</h3>
-    <p>서랍장이나 선반 위에 기대 두거나 이젤(받침대)에 세우면 어떤 액자든 괜찮아요. 액자 아래에 미끄럼 방지 패드를 깔면 더 안전해요.</p>
-    <p class="warn">벽에 붙이는 접착 후크는 벽지째 떨어질 수 있어서 가족사진에는 권하지 않아요.</p>
+  <div class="rule"></div>
+  <section class="s">
+    <h2>월세집이라면,<br>어떻게 걸까요</h2>
+    <div class="lead">벽 종류와 액자 무게에 따라 방법이 달라요.</div>
+    <div class="step"><span class="n">1</span><div><h3>벽을 손으로 두드려 보기</h3>
+      <div class="knock"><div><b>통통, 속이 빈 소리</b>석고보드 벽이에요</div><div><b>딱딱하고 메마른 느낌</b>콘크리트 벽이에요</div></div></div></div>
+    <div class="step"><span class="n">2</span><div><h3>벽과 무게에 맞는 방법 고르기</h3>
+      <div class="wallk"><div class="wk">석고보드 벽</div>
+        <div class="wm"><span class="wl">가벼운 액자 <small>메탈, 압축액자</small></span><b class="ok">꼭꼬핀 2~3개</b>핀 하나가 약 2kg을 버티고, 빼면 자국이 거의 안 남아요.</div>
+        <div class="wm"><span class="wl">무거운 액자 <small>유리 원목</small></span><b class="ask">석고보드용 앵커</b>나사 구멍이 남아서 집주인 허락이 필요해요.</div></div>
+      <div class="wallk"><div class="wk">콘크리트 벽</div>
+        <div class="wm"><span class="wl">모든 액자</span><b class="ask">드릴로 구멍을 뚫고 앵커</b>핀이 들어가지 않아요. 무게와 상관없이 구멍이 남으니 집주인 허락을 받거나, 아래처럼 구멍 없이 두세요.</div></div>
+    </div></div>
+    <div class="step"><span class="n">3</span><div><h3>구멍 없이 두고 싶다면</h3>
+      <p>서랍장이나 선반 위에 기대 두거나 이젤(받침대)에 세우면 어떤 액자든 괜찮아요. 액자 아래에 미끄럼 방지 패드를 깔면 더 안전해요.</p>
+      <div class="warn">벽에 붙이는 접착 후크는 벽지째 떨어질 수 있어서 가족사진에는 권하지 않아요.</div></div></div>
   </section>
 
   <section id="vote">
-    <h2>어떤 액자가 좋으세요?</h2>
-    <div class="cap">같은 이름으로 다시 남기면 마지막 답으로 바뀌어요</div>
-    <div class="opts" id="opts"></div>
+    <h2 class="serif" style="font-size:26px;line-height:1.35">어떤 액자가<br>좋으세요?</h2>
+    <div class="lead" style="margin-top:10px;color:var(--ink2);font-size:14.5px">하나를 고르고 누구인지 적어 주세요. 같은 이름으로 다시 남기면 마지막 답으로 바뀌어요.</div>
+    <div class="picks" id="picks"></div>
     <div class="fld"><label for="nm">누구신가요</label><input id="nm" maxlength="20" placeholder="호칭으로 적어 주세요 (예: 엄마, 큰형)" autocomplete="off"></div>
     <div class="fld"><label for="memo">남길 말 (선택)</label><textarea id="memo" maxlength="300" placeholder="고른 이유나 걸 자리 등"></textarea></div>
-    <button class="bar" id="send" type="button">남기기</button>
+    <button class="btn" id="send" type="button">남기기</button>
     <div id="msg" role="status"></div>
   </section>
 
   <section id="answers">
-    <h2>지금까지 고른 답</h2>
+    <h2 class="serif" style="font-size:26px;line-height:1.35">지금까지 고른 답</h2>
     <ul class="tally" id="tally"></ul>
     <ul class="memos" id="memos"></ul>
   </section>
-  <footer>사진은 사진관에서 보내 준 예시 사진이에요.</footer>
+  <footer>사진은 예시 사진이에요.</footer>
 </div>
 
 <div id="detail">
-  <a class="back" href="#">‹ 목록으로</a>
-  <div class="dimg"><img id="dImg" alt=""></div>
+  <div class="dtop"><a href="#" id="dList">‹ 목록</a><span id="dPos"></span></div>
+  <div class="dwall"><div class="mat"><img id="dImg" alt=""></div></div>
   <div class="dbody" id="dBody"></div>
   <div class="dbtn">
-    <button class="bar" id="dPick" type="button">이 액자로 고르기</button>
-    <a class="bar sec" href="#" id="dBack">다른 액자 보기</a>
+    <button class="btn" id="dPick" type="button">이 액자로 고르기</button>
+    <div class="pn"><a id="dPrev" href="#"></a><a id="dNext" href="#"></a></div>
   </div>
 </div>
 
 </div>
 <script>
 var F=[
- {id:'metal',nm:'메탈액자',price:'45만원',tag:'가장 고급스러운 느낌',size:'20×30인치 (약 51×76cm)',wt:'약 2kg',wtx:'생수 2L 1병쯤',w:[1.5,2.5],
-  key:'사진만 떠 보이는 작품 같은 느낌',one:'얇은 금속 판에 사진을 담고, 뒤에 금속 틀을 대서 거는 액자',
+ {id:'metal',nm:'메탈액자',price:'45만원',tag:'가장 고급스러운 느낌',size:'가로 76 × 세로 51cm (20×30인치)',sz:'76×51',wt:'약 2kg',wtx:'생수 2L 1병쯤',w:[1.5,2.5],
+  kind:'금속 판 + 뒷면 금속 틀',wts:'약 2kg',brk:'없음',glare:'마감 따라',mood:'모던 · 고급',
+  key:'사진만 떠 보이는 작품 같은 느낌',one:'얇은 금속 판에 사진을 담고, 뒤에 금속 틀을 대서 거는 액자예요.',
   good:['벽에 건 예시처럼 사진만 떠 있는 듯해 작품 같은 느낌','유리가 없어 깨질 걱정이 없음','크기에 비해 가벼워 벽에 걸기 부담이 적음'],
   bad:['현대적인 느낌이라 전통적인 집에선 차갑게 보일 수 있음','표면이 반짝이는 마감이면 조명이 비칠 수 있음'],fit:'흰 벽, 깔끔한 거실에 크게 걸 때'},
- {id:'press1',nm:'압축액자1',price:'35만원',size:'30×20인치 (약 76×51cm)',wt:'약 2~3.5kg',wtx:'생수 2L 1~2병',w:[2,3.5],
-  key:'깔끔하고 무난한 큰 액자',one:'사진을 판에 붙이는 압축 방식에, 뒤에 틀을 댄 액자',
+ {id:'press1',nm:'압축액자1',sub:'큰 사이즈',price:'35만원',size:'가로 76 × 세로 51cm (30×20인치)',sz:'76×51',wt:'약 2~3.5kg',wtx:'생수 2L 1~2병',w:[2,3.5],
+  kind:'사진을 판에 붙인 압축 방식 + 뒷면 틀',wts:'2~3.5kg',brk:'적음',glare:'마감 따라',mood:'깔끔 · 무난',
+  key:'깔끔하고 무난한 큰 액자',one:'사진을 판에 붙이는 압축 방식에, 뒤에 틀을 댄 액자예요.',
   good:['압축액자는 보통 유리를 쓰지 않아 깨질 걱정이 적음','사진이 판 위에 바로 보여 깔끔함','메탈, 원목과 같은 큰 크기'],
   bad:['습한 곳에 오래 두면 판이 휘거나 들뜰 수 있음','표면이 긁힐 수 있고, 반짝이는 마감이면 빛이 비칠 수 있음'],fit:'어느 집에나 무난하게'},
- {id:'wood',nm:'원목액자',price:'30만원',size:'20×30인치 (약 51×76cm)',wt:'유리면 약 4~7kg',wtx:'생수 2L 2~3병 (아크릴이면 약 2~3kg)',w:[4,7],
-  key:'따뜻하고 격식 있는 전통 액자',one:'나무 테두리에 사진 둘레 흰 여백을 둔 전통적인 액자',
+ {id:'wood',nm:'원목액자',price:'30만원',size:'가로 76 × 세로 51cm (20×30인치)',sz:'76×51',wt:'유리면 약 4~7kg',wtx:'생수 2L 2~3병, 아크릴이면 약 2~3kg',w:[4,7],
+  kind:'나무 테두리 + 흰 여백 + 앞면 투명판',wts:'4~7kg (유리)',brk:'유리면 있음',glare:'있음',mood:'따뜻 · 격식',
+  key:'따뜻하고 격식 있는 전통 액자',one:'나무 테두리에 사진 둘레 흰 여백을 둔 전통적인 액자예요.',
   good:['가장 따뜻하고 격식 있는 가족사진 분위기','흰 여백이 사진을 그림처럼 돋보이게 함','보통 앞면을 투명판으로 덮어 먼지와 손때를 막아 줌'],
   bad:['앞면 투명판에 조명이나 창문 빛이 비칠 수 있음','넷 중 가장 무거워 튼튼한 못이나 고리가 필요','투명판이 유리면 깨질 수 있음'],fit:'나무 가구가 많은 차분한 거실'},
- {id:'press2',nm:'압축액자2',price:'25만원',size:'20×24인치 (약 51×61cm)',wt:'약 2kg',wtx:'생수 2L 1병쯤',w:[1.5,2.5],
-  key:'가장 작고 가벼운 심플한 액자',one:'흰 판으로 마감한 얇고 가장 단순한 액자',
-  good:['강화 아크릴이라 유리처럼 깨질 걱정이 없음 (사진관 설명)','가볍고 얇은 슬림형이라 어디든 걸기 좋음'],
+ {id:'press2',nm:'압축액자2',sub:'작은 사이즈',price:'25만원',size:'가로 61 × 세로 51cm (20×24인치)',sz:'61×51',wt:'약 2kg',wtx:'생수 2L 1병쯤',w:[1.5,2.5],
+  kind:'흰 판 마감 + 앞면 강화 아크릴',wts:'약 2kg',brk:'없음',glare:'있음',mood:'심플',
+  key:'가장 작고 가벼운 심플한 액자',one:'흰 판으로 마감한 얇고 가장 단순한 액자예요. 이 종류는 이 크기가 가장 커요.',
+  good:['강화 아크릴이라 유리처럼 깨질 걱정이 없음','가볍고 얇은 슬림형이라 어디든 걸기 좋음'],
   bad:['이 종류는 이 크기가 최대라 넷 중 가장 작음','아크릴 표면은 빛이 비치고 긁힘에 약함'],fit:'방이나 작은 벽'}
 ];
 var ANY={id:'any',nm:'어느 것이든 괜찮아요'};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function byId(id){for(var i=0;i<F.length;i++)if(F[i].id===id)return F[i];return id==='any'?ANY:null}
+function nmh(f){return f.nm+(f.sub?' <small class="sb">'+f.sub+'</small>':'')}
+function idx(id){for(var i=0;i<F.length;i++)if(F[i].id===id)return i;return -1}
 
-// 목록
-document.getElementById('list').innerHTML=F.map(function(f){
-  return '<a class="row" href="#'+f.id+'"><img src="img/'+f.id+'_t.jpg" alt="'+f.nm+' 사진"><div class="t">'+
+// 벽(목록)
+document.getElementById('grid').innerHTML=F.map(function(f){
+  return '<a class="tile" href="#'+f.id+'"><div class="mat"><img src="img/'+f.id+'_t.jpg" alt="'+f.nm+'"></div>'+
+    '<div class="nm"><b>'+nmh(f)+'</b><span>'+f.price+'</span></div>'+
     (f.tag?'<div class="tag">'+f.tag+'</div>':'')+
-    '<div class="nm"><b>'+f.nm+'</b><span>'+f.price+'</span></div>'+
-    '<div class="sub">'+f.size.replace(' (',' · ').replace(')','')+' · '+f.wt+'</div>'+
-    '<div class="key">'+f.key+'</div></div><span class="go">›</span></a>';
+    '<div class="k">'+f.key+'</div></a>';
 }).join('');
+// 한눈에 비교
+(function(){
+  var rows=[['크기 cm','sz'],['무게','wts'],['깨질 걱정','brk'],['빛 비침','glare'],['분위기','mood'],['금액','price']];
+  var h='<colgroup><col class="lab"><col><col><col><col></colgroup><thead><tr><th></th>'+F.map(function(f,i){return '<th'+(i===0?' class="hi"':'')+'>'+f.nm+(f.sub?'<br><small class="sb">'+f.sub+'</small>':'')+'</th>'}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr><th>'+r[0]+'</th>'+F.map(function(f,i){var v=r[2]?r[2](f):f[r[1]];return '<td'+(i===0?' class="hi"':'')+'>'+v+'</td>'}).join('')+'</tr>'});
+  document.getElementById('cmp').innerHTML=h+'</tbody>';
+})();
 // 무게
 document.getElementById('weights').innerHTML=F.map(function(f){
   var l=f.w[0]/7*100,wd=(f.w[1]-f.w[0])/7*100;
-  return '<div class="wrow"><div class="wtop"><b>'+f.nm+'</b><span>'+f.wt+' · '+f.wtx+'</span></div>'+
-    '<div class="wtrack"><div class="wbar" style="left:'+l.toFixed(1)+'%;width:'+wd.toFixed(1)+'%"></div></div></div>';
+  return '<div class="wrow"><div class="whead"><b>'+nmh(f)+'</b><span>'+f.wt+'</span></div>'+
+    '<div class="wtrack"><div class="wbar" style="left:'+l.toFixed(1)+'%;width:'+wd.toFixed(1)+'%"></div></div><div class="wsub">'+f.wtx+'</div></div>';
 }).join('');
-// 고르기 칸
-document.getElementById('opts').innerHTML=F.concat([ANY]).map(function(f){
-  return '<label><input type="radio" name="pick" value="'+f.id+'">'+f.nm+(f.price?'<span>'+f.price+'</span>':'')+'</label>';
-}).join('');
+// 고르기 카드
+document.getElementById('picks').innerHTML=F.map(function(f){
+  return '<label class="pk"><input type="radio" name="pick" value="'+f.id+'"><img src="img/'+f.id+'_t.jpg" alt=""><div class="pr"><i class="rd"></i><div><b>'+f.nm+'</b>'+(f.sub?'<small class="sb">'+f.sub+'</small> ':'')+'<span>'+f.price+'</span></div></div></label>';
+}).join('')+'<label class="pk any"><input type="radio" name="pick" value="any"><div class="pr"><i class="rd"></i><div><b>'+ANY.nm+'</b></div></div></label>';
+function syncPicks(){document.querySelectorAll('.pk').forEach(function(l){l.classList.toggle('on',l.querySelector('input').checked)})}
+document.getElementById('picks').addEventListener('change',syncPicks);
 
 // 상세
 function show(){
   var id=location.hash.slice(1),f=byId(id);
   var main=document.getElementById('main'),det=document.getElementById('detail');
   if(f&&f!==ANY){
+    var i=idx(id),pv=F[i-1],nx=F[i+1];
     document.getElementById('dImg').src='img/'+f.id+'.jpg';
-    document.getElementById('dImg').alt=f.nm+' 사진관 예시 사진';
+    document.getElementById('dImg').alt=f.nm+' 예시 사진';
+    document.getElementById('dPos').textContent=(i+1)+' / '+F.length;
     document.getElementById('dBody').innerHTML=(f.tag?'<div class="tag">'+f.tag+'</div>':'')+
-      '<h2>'+f.nm+'<span>'+f.price+'</span></h2>'+
-      '<div class="sub">'+f.size+' · '+f.wt+'</div>'+
-      '<div class="one">'+f.one+'</div>'+
-      '<h3 class="ok">좋은 점</h3><ul>'+f.good.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
-      '<h3 class="ask">아쉬운 점</h3><ul>'+f.bad.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
-      '<div class="fit">어울리는 곳 · '+f.fit+'</div>';
+      '<h2>'+f.nm+'</h2>'+(f.sub?'<div class="sub2">'+f.sub+'</div>':'')+'<div class="one">'+f.one+'</div>'+
+      '<dl class="spec"><div><dt>금액</dt><dd>'+f.price+'</dd></div><div><dt>크기</dt><dd>'+f.size+'</dd></div><div><dt>무게</dt><dd>'+f.wt+' <span style="color:var(--ink3)">(참고)</span></dd></div><div><dt>구조</dt><dd>'+f.kind+'</dd></div></dl>'+
+      '<div class="pc good"><h3 class="ok">좋은 점</h3><ul>'+f.good.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'+
+      '<div class="pc bad"><h3 class="ask">아쉬운 점</h3><ul>'+f.bad.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'+
+      '<div class="fit"><b>어울리는 곳</b>'+f.fit+'</div>';
+    var p=document.getElementById('dPrev'),n=document.getElementById('dNext');
+    p.textContent=pv?'‹ '+pv.nm+(pv.sub?' '+pv.sub:''):'';p.href=pv?'#'+pv.id:'#';
+    n.textContent=nx?nx.nm+(nx.sub?' '+nx.sub:'')+' ›':'';n.href=nx?'#'+nx.id:'#';
     document.getElementById('dPick').onclick=function(){pickAndGo(f.id)};
     main.style.display='none';det.style.display='block';window.scrollTo(0,0);
   }else{
@@ -340,13 +444,13 @@ function show(){
   }
 }
 function pickAndGo(id){
-  var r=document.querySelector('input[name=pick][value="'+id+'"]');if(r)r.checked=true;
+  var r=document.querySelector('input[name=pick][value="'+id+'"]');if(r){r.checked=true;syncPicks()}
   location.hash='vote';
 }
-document.getElementById('dBack').onclick=function(e){e.preventDefault();history.length>1?history.back():(location.hash='')};
+document.getElementById('dList').onclick=function(e){e.preventDefault();location.hash='';var g=document.getElementById('grid');setTimeout(function(){g.scrollIntoView()},0)};
 window.addEventListener('hashchange',show);show();
 
-// 저장(로그인 없이 · 이 칸은 남기기·보기만 됨)
+// 저장(로그인 없이 · 이 칸은 남기기와 보기만 됨)
 var API='https://firestore.googleapis.com/v1/projects/subin-routine/databases/(default)/documents/family_frame_votes';
 var KEY='AIzaSyBfyRE7CNENjgSfe25xHAdr87gOllpYtvM';
 var NAMEKEY='family_frame_name';
@@ -360,29 +464,30 @@ function load(){
     var last={};docs.forEach(function(d){last[d.name.trim()]=d});
     var people=Object.keys(last).map(function(k){return last[k]}).sort(function(a,b){return a.at<b.at?-1:1});
     var tally=document.getElementById('tally'),memos=document.getElementById('memos');
-    if(!people.length){tally.innerHTML='';memos.innerHTML='<li class="empty" style="border:0">아직 남긴 답이 없어요.</li>';return}
+    if(!people.length){tally.innerHTML='';memos.innerHTML='<li class="empty" style="border:0;padding:0">아직 남긴 답이 없어요. 첫 답을 남겨 주세요.</li>';return}
+    var max=1;F.concat([ANY]).forEach(function(f){var c=people.filter(function(p){return p.pick===f.id}).length;if(c>max)max=c});
     tally.innerHTML=F.concat([ANY]).map(function(f){
       var who=people.filter(function(p){return p.pick===f.id}).map(function(p){return esc(p.name)});
-      if(!who.length)return '';
-      return '<li><b>'+f.nm+' '+who.length+'명</b><span>'+who.join(', ')+'</span></li>';
+      if(!who.length&&f===ANY)return '';
+      return '<li><div class="row"><b>'+nmh(f)+'</b><span>'+who.length+'명</span></div><div class="bar"><i style="width:'+(who.length/max*100)+'%"></i></div>'+(who.length?'<div class="who">'+who.join(', ')+'</div>':'')+'</li>';
     }).join('');
     memos.innerHTML=people.slice().reverse().map(function(p){
       var f=byId(p.pick);
-      return '<li><div class="who">'+esc(p.name)+' · '+(f?f.nm:'')+'<span>'+fmt(p.at)+'</span></div>'+(p.memo?'<div class="txt">'+esc(p.memo)+'</div>':'')+'</li>';
+      return '<li><div class="who">'+esc(p.name)+' <em>· '+(f?f.nm+(f.sub?' '+f.sub:''):'')+'</em><span>'+fmt(p.at)+'</span></div>'+(p.memo?'<div class="txt">'+esc(p.memo)+'</div>':'')+'</li>';
     }).join('');
-  }).catch(function(){document.getElementById('memos').innerHTML='<li class="empty" style="border:0">답을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'});
+  }).catch(function(){document.getElementById('memos').innerHTML='<li class="empty" style="border:0;padding:0">답을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>'});
 }
 document.getElementById('send').onclick=function(){
   var r=document.querySelector('input[name=pick]:checked'),nm=document.getElementById('nm').value.trim(),memo=document.getElementById('memo').value.trim(),msg=document.getElementById('msg');
-  if(!r){msg.textContent='액자를 하나 골라 주세요.';msg.style.color='#a5482a';return}
-  if(!nm){msg.textContent='누구신지 적어 주세요.';msg.style.color='#a5482a';document.getElementById('nm').focus();return}
-  var btn=this;btn.disabled=true;msg.style.color='#212121';msg.textContent='남기는 중...';
+  if(!r){msg.textContent='액자를 하나 골라 주세요.';msg.style.color='var(--plum)';document.getElementById('picks').scrollIntoView({block:'center'});return}
+  if(!nm){msg.textContent='누구신지 적어 주세요.';msg.style.color='var(--plum)';document.getElementById('nm').focus();return}
+  var btn=this;btn.disabled=true;msg.style.color='var(--ink)';msg.textContent='남기는 중...';
   var body={fields:{name:{stringValue:nm.slice(0,20)},pick:{stringValue:r.value},memo:{stringValue:memo.slice(0,300)},at:{timestampValue:new Date().toISOString()}}};
   fetch(API+'?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(res){
     if(!res.ok)throw res.status;
     try{localStorage.setItem(NAMEKEY,nm)}catch(e){}
-    msg.style.color='#2e6b4f';msg.textContent='남겼어요. 고마워요!';document.getElementById('memo').value='';load();
-  }).catch(function(){msg.style.color='#a5482a';msg.textContent='저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요.'}).then(function(){btn.disabled=false});
+    msg.style.color='var(--good)';msg.textContent='남겼어요. 고마워요!';document.getElementById('memo').value='';load();
+  }).catch(function(){msg.style.color='var(--plum)';msg.textContent='저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요.'}).then(function(){btn.disabled=false});
 };
 load();
 </script>
