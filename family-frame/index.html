@@ -36,7 +36,7 @@ a{color:inherit}
 /* 벽(액자 네 개) */
 .wall{background:var(--wall);margin-top:30px;padding:30px var(--pad) 26px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
-.tile{display:block;text-decoration:none;color:inherit}
+.tile{display:flex;flex-direction:column;text-decoration:none;color:inherit}
 .mat{background:#fff;padding:7px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 22px -14px rgba(0,0,0,.35)}
 .mat img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fafafa}
 .tile .nm{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
@@ -47,7 +47,10 @@ a{color:inherit}
 .tile .nm span{font-size:13px;color:var(--ink3);white-space:nowrap}
 .tile .k{font-size:13.5px;color:var(--ink2);line-height:1.55;margin-top:2px}
 .tile .tag{font-size:12.5px;color:var(--plum);margin-top:2px}
-.wall .hint{margin-top:22px;font-size:13px;color:var(--ink3);text-align:center}
+.wall .guide{font-size:15px;line-height:1.65;color:var(--ink);margin-bottom:22px}
+.wall .guide span{font-size:13px;color:var(--ink3)}
+.tile .k{margin-bottom:10px}
+.tile .more{align-self:flex-start;margin-top:auto;font-size:13.5px;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px;line-height:1.4}
 
 /* 칸 공통 */
 section.s{padding:44px var(--pad) 10px}
@@ -205,8 +208,8 @@ dl.spec dt{color:var(--ink3)}
     <p>액자 네 가지를 모았어요. 하나씩 눌러 보고, 맨 아래에서 마음에 드는 액자를 골라 남겨 주세요.</p>
   </div>
   <div class="wall">
+    <div class="guide">사진을 누르면 액자마다 자세한 설명이 나와요.<br><span>좋은 점, 아쉬운 점, 구조, 어울리는 곳</span></div>
     <div class="grid" id="grid"></div>
-    <div class="hint">액자를 누르면 좋은 점과 아쉬운 점을 볼 수 있어요</div>
   </div>
 
   <section class="s">
@@ -396,7 +399,7 @@ document.getElementById('grid').innerHTML=F.map(function(f){
   return '<a class="tile" href="#'+f.id+'"><div class="mat"><img src="img/'+f.id+'_t.jpg" alt="'+f.nm+'"></div>'+
     '<div class="nm"><b>'+nmh(f)+'</b><span>'+f.price+'</span></div>'+
     (f.tag?'<div class="tag">'+f.tag+'</div>':'')+
-    '<div class="k">'+f.key+'</div></a>';
+    '<div class="k">'+f.key+'</div><span class="more">설명 보기 ›</span></a>';
 }).join('');
 // 한눈에 비교
 (function(){
