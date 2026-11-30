@@ -190,7 +190,7 @@
         <div class="filters" id="filters"></div>
       </div>
       <div class="tbl-wrap"><table>
-        <thead><tr><th>날짜</th><th>성함</th><th>남기고 싶은 나</th><th>인스타</th><th>상태</th><th></th></tr></thead>
+        <thead><tr><th>날짜</th><th>성함</th><th>남기고 싶은 나</th><th>인스타</th><th>경로</th><th>상태</th><th></th></tr></thead>
         <tbody id="tbody"></tbody>
       </table></div>
       <div class="hint">· 상태 배지를 <b>누르면</b> 신규 → 상담중 → 예약 → 완료 순으로 바뀌어요. · 맨 오른쪽 <b>🗑</b>로 테스트·불필요한 문의를 삭제할 수 있어요.</div>
@@ -443,7 +443,7 @@
         bufs[col] = snap.docs.map(d=>{
           const x = d.data();
           const dt = x.ts && x.ts.toDate ? x.ts.toDate() : new Date(0);
-          return { id:d.id, col:col, name:x.name||'', keep:x.keep||'', insta:x.insta||'', status:x.status||'신규', iso: toISO(dt), tsMs: dt.getTime() };
+          return { id:d.id, col:col, name:x.name||'', keep:x.keep||'', insta:x.insta||'', route:x.route||'', status:x.status||'신규', iso: toISO(dt), tsMs: dt.getTime() };
         });
         mergeRender();
       }, (err)=>{ bufs[col] = bufs[col]||[]; mergeRender(); });
@@ -510,17 +510,18 @@
     const qv=($('q').value||'').trim().toLowerCase();
     let rows=DATA.slice().filter(x=>{
       if(activeFilter!=='all' && x.status!==activeFilter) return false;
-      if(!qv) return true; return (x.name+' '+x.keep+' '+x.insta).toLowerCase().indexOf(qv)>=0;
+      if(!qv) return true; return (x.name+' '+x.keep+' '+x.insta+' '+x.route).toLowerCase().indexOf(qv)>=0;
     });
     $('cnt-label').textContent='총 '+rows.length+'건'+(qv||activeFilter!=='all'?' (필터됨)':' · 최신순');
     const tb=$('tbody');
-    if(!DATA.length){ tb.innerHTML='<tr><td colspan="6" class="empty">아직 문의가 없어요.<br>2026-08-01부터 시안 폼 작성분이 여기 쌓여요 🍀</td></tr>'; return; }
-    if(!rows.length){ tb.innerHTML='<tr><td colspan="6" class="empty">조건에 맞는 문의가 없어요.</td></tr>'; return; }
+    if(!DATA.length){ tb.innerHTML='<tr><td colspan="7" class="empty">아직 문의가 없어요.<br>2026-08-01부터 시안 폼 작성분이 여기 쌓여요 🍀</td></tr>'; return; }
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="7" class="empty">조건에 맞는 문의가 없어요.</td></tr>'; return; }
     tb.innerHTML=rows.map(x=>'<tr>'
       +'<td class="date">'+x.iso.slice(5)+'</td>'
       +'<td class="nm">'+esc(x.name)+'</td>'
       +'<td class="keep">'+esc(x.keep)+'</td>'
       +'<td class="ig"><a href="https://www.instagram.com/'+esc(x.insta)+'/" target="_blank">@'+esc(x.insta)+'</a></td>'
+      +'<td class="route">'+(x.route?esc(x.route):'<span style="color:var(--sub-l)">—</span>')+'</td>'
       +'<td><span class="badge b-'+x.status+'" onclick="cycleStatus(\''+x.id+'\')" title="눌러서 상태 변경">'+x.status+'</span></td>'
       +'<td class="act"><span class="del" onclick="delEntry(\''+x.id+'\')" title="삭제">🗑</span></td>'
       +'</tr>').join('');
