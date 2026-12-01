@@ -24,7 +24,7 @@
 })(document, window);
 </script>
 <script id="mock-fold">document.documentElement.classList.add("sian-fold");</script>
-<title>[목업·내년 두 갈래 v10.1] maydly — 너를 담는 순간, 세상이 반하다</title>
+<title>[목업·내년 두 갈래 v10.3] maydly — 너를 담는 순간, 세상이 반하다</title>
 <meta name="description" content="지금의 나를 바라보고 기록하는 촬영">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="maydly">
@@ -2187,7 +2187,7 @@ html.th-c #t2app .t2-s.cover .t2-sheet{rotate:0deg !important; box-shadow:0 0 0 
 
 <svg style="display:none"><filter id="t2rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><symbol id="clover" viewBox="0 0 40 40"><g fill="currentColor"><path d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/><path transform="rotate(90 20 20)" d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/><path transform="rotate(180 20 20)" d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/><path transform="rotate(270 20 20)" d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/></g></symbol></svg>
 
-<div class="mock-pill">목업<span class="mk-l"> · 저장 안 됨 · 내년 시안 두 갈래</span> v10.1<span class="psw" role="group" aria-label="종이 고르기">종이<button type="button" data-pp="1">1</button><button type="button" data-pp="2">2</button><button type="button" data-pp="3">3</button></span><button type="button" id="mock-reset">처음 화면</button><a href="board.html" style="color:#5a4515;font:600 12px/32px 'Pretendard Variable',Pretendard,sans-serif;text-decoration:underline;text-underline-offset:2px;padding:0 4px">글 고치기판</a><a href="book-design.html" style="color:#5a4515;font:600 12px/32px 'Pretendard Variable',Pretendard,sans-serif;text-decoration:underline;text-underline-offset:2px;padding:0 4px">책 디자인 시안판</a></div>
+<div class="mock-pill">목업<span class="mk-l"> · 저장 안 됨 · 내년 시안 두 갈래</span> v10.3<span class="psw" role="group" aria-label="종이 고르기">종이<button type="button" data-pp="1">1</button><button type="button" data-pp="2">2</button><button type="button" data-pp="3">3</button></span><button type="button" id="mock-reset">처음 화면</button><a href="board.html" style="color:#5a4515;font:600 12px/32px 'Pretendard Variable',Pretendard,sans-serif;text-decoration:underline;text-underline-offset:2px;padding:0 4px">글 고치기판</a><a href="book-design.html" style="color:#5a4515;font:600 12px/32px 'Pretendard Variable',Pretendard,sans-serif;text-decoration:underline;text-underline-offset:2px;padding:0 4px">책 디자인 시안판</a></div>
 <div class="nav" id="nav"><div class="wrap in">
   <div class="brand">maydly <svg class="clv" width="17" height="17" style="color:var(--accent)"><use href="#clover"/></svg></div>
   <button type="button" class="tp-switch" id="tp-switch">2번 ‘맡겨 볼게요’로 보기</button>
@@ -3039,11 +3039,18 @@ html.th-c #t2app .t2-s.cover .t2-sheet{rotate:0deg !important; box-shadow:0 0 0 
       else if (F.see){ var s2 = placeM(front, fr); s2.style.opacity = X.see; s2.style.filter = 'blur(.5px)'; F.po.appendChild(s2); } }   // 폰: 빈 종이 + 앞 글씨가 거꾸로 옅게 번져 비침
     var U = mkFace(false); fillFront(U); U.bd.style.zIndex = 1;   // 아직 안 넘어간 부분(앞면)
     var coilf = div('t2-coilf'); coilf.style.top = (rt.top - y0 + (wide ? -2 : 3)) + 'px'; coilf.style.height = (rt.height + (wide ? 8 : -6)) + 'px'; pg.appendChild(coilf);   // v10.0 고리: 안 넘어간 종이 위 · 넘어가는 날개 아래
-    var coilT = coilf.cloneNode(false); coilT.style.zIndex = K + 4; coilT.style.opacity = '0'; pg.appendChild(coilT); var coilO = -1;   // 날개가 내려앉는 만큼 위로 서서히 다시 드러나는 고리(구멍에 꿰인 채 — 통째로 사라지지 않게)
+    var coilT = coilf.cloneNode(false); coilT.style.zIndex = 2 * K + 9; coilT.style.visibility = 'hidden'; pg.appendChild(coilT);   // v10.3: 날개 위 고리(불투명 · 구멍 둘레 여백이 들어온 곳만)
+    var HC = wide ? 14 : 7, cbL = wide ? -46 : -12.1, cbR = wide ? 46 : 8.8, cBw = wide ? 55 : 40, coilZ = -1, cutK = '', topK = '';   // 고리 높이 · 고리 띠 좌우 끝(묶인 선 기준) · 쪽 안쪽 여백
+    coilf.style.zIndex = 3;
+    function coilAt(z){ if (z !== coilZ){ coilZ = z; coilf.style.zIndex = String(z); } }
+    function coilCut(a, b){ if (!wide) return; var k = a == null ? '' : a.toFixed(1) + '|' + b.toFixed(1); if (k === cutK) return; cutK = k;   // 날개에 덮인 구간만 쪽 위·아래로 삐져나온 띠 끝을 잘라 냄
+      coilf.style.clipPath = a == null ? '' : 'polygon(0 0,' + a.toFixed(1) + 'px 0,' + a.toFixed(1) + 'px 2px,' + b.toFixed(1) + 'px 2px,' + b.toFixed(1) + 'px 0,100% 0,100% 100%,' + b.toFixed(1) + 'px 100%,' + b.toFixed(1) + 'px calc(100% - 6px),' + a.toFixed(1) + 'px calc(100% - 6px),' + a.toFixed(1) + 'px 100%,0 100%)'; }
+    function coilTop(a, b){ var k = a == null ? '' : a.toFixed(1) + '|' + b.toFixed(1); if (k === topK) return; topK = k;
+      if (a == null){ coilT.style.visibility = 'hidden'; return; } coilT.style.visibility = 'visible'; coilT.style.clipPath = 'inset(0 ' + (cbR - cbL - b).toFixed(1) + 'px 0 ' + a.toFixed(1) + 'px)'; }   // 날개가 내려앉는 만큼 위로 서서히 다시 드러나는 고리(구멍에 꿰인 채 — 통째로 사라지지 않게)
     var csc = div('csc'), cs2 = div('cs2'); csc.style.left = (wide ? -W : -sp) + 'px'; csc.style.width = (wide ? 2 * W : sp + W) + 'px'; csc.style.height = H + 'px'; csc.style.zIndex = 2; csc.appendChild(cs2); pg.appendChild(csc);   // 넘어간 종이 끝 둘레 그림자
     var SF = [], SB = [];
     for (var k = 0; k < K; k++){ SF.push(mkFace(false)); var sb = mkFace(true); sb.see = !wide && k >= K / 2 - 1; SB.push(sb); }   // 복사본은 띠가 처음 보일 때 채움 · 폰은 위로 감긴 뒷면 띠에도 비침(넘어간 면과 이어지게)
-    var FL = mkFace(true); FL.see = !wide; FL.bd.style.zIndex = K + 3;   // 넘어가 뒤집힌 부분(뒷면)
+    var FL = mkFace(true); FL.see = !wide; FL.bd.style.zIndex = 2 * K + 8;   // 넘어가 뒤집힌 부분(뒷면)
     st.appendChild(flat); st.appendChild(pg); el.appendChild(st); app.appendChild(el); if (!o.hover) app.appendChild(shd);   // 모서리 들림(마우스 올림)은 막을 깔지 않음 — 휠·단추가 그대로
 
     // ── 빛(위에서 내려다봄: 화면 쪽 z+) ──
@@ -3090,10 +3097,10 @@ html.th-c #t2app .t2-s.cover .t2-sheet{rotate:0deg !important; box-shadow:0 0 0 
     function flatAll(e){
       setFace(U, -Dg - 2, 2, tr3(0, 0, 0), 1, 0, W + 1, H / 2); showF(U, true);
       SF.forEach(function(F){ showF(F, false); }); SB.forEach(function(F){ showF(F, false); }); showF(FL, false);
-      rs.style.opacity = 0; cs2.style.opacity = 0; curE = e; info = {e:e, flat:1};
+      rs.style.opacity = 0; cs2.style.opacity = 0; coilAt(3); coilCut(null); coilTop(null); curE = e; info = {e:e, flat:1};
     }
     function render(M, Pt, ak){   // ak = 기울기 줄임(끌기: 조금 움직였을 때 흔들리지 않게 · 1 = 그대로)
-      var fx = (M[0] + Pt[0]) / 2, co = Math.max(0, Math.min(1, (W * .45 - fx) / (W * .45 - 14))); co = Math.round(co * co * (3 - 2 * co) * 50) / 50; if (co !== coilO){ coilO = co; coilT.style.opacity = String(co); }   // v10.0: 접힌 선이 묶인 곳에 다가올수록(쪽 폭 45% → 14px) 고리가 날개 위로 서서히
+   // v10.0: 접힌 선이 묶인 곳에 다가올수록(쪽 폭 45% → 14px) 고리가 날개 위로 서서히
       if (Pt[0] >= M[0] - .01){ flatAll(0); return; }   // 잡은 곳보다 바깥(오른쪽)이면 평평
       // 종이는 늘어나지 않음: 잡은 점의 그림은 묶인 선 두 끝에서 원래 거리보다 멀어질 수 없음
       for (var si = 0; si < 2; si++){ var Sy = si ? H : 0, dm = Math.hypot(M[0], M[1] - Sy), ddx = Pt[0], ddy = Pt[1] - Sy, dp = Math.hypot(ddx, ddy); if (dp > dm && dp > 0) Pt = [ddx * dm / dp, Sy + ddy * dm / dp]; }
@@ -3123,7 +3130,8 @@ html.th-c #t2app .t2-s.cover .t2-sheet{rotate:0deg !important; box-shadow:0 0 0 
         rows.push({k:k2, T:T, d0:d0, d1:d1, vis:vis, z:cz, R:vis ? bright(T[8], T[9], T[10]) / b0 : bright(-T[8], -T[9], -T[10]) / b0});
       }
       rows.sort(function(m, n){ return m.z - n.z; });   // 아래쪽 띠부터(위로 감긴 띠가 가림)
-      var byK = {}; rows.forEach(function(w, i){ byK[w.k] = w; w.zi = 3 + i; });
+      var byK = {}, nLo = 0; rows.forEach(function(w, i){ byK[w.k] = w; w.zi = 4 + 2 * i; if (w.z < HC) nLo = i + 1; });
+      coilAt(3 + 2 * nLo);   // v10.3: 고리보다 낮은 띠 위 · 높이 뜬 띠·날개 아래
       rows.forEach(function(w){
         var Ff = SF[w.k], Fb = SB[w.k], F = w.vis ? Ff : Fb, G = w.vis ? Fb : Ff;
         if (!F.filled){ if (F.back) fillBack(F); else fillFront(F); }
@@ -3140,6 +3148,11 @@ html.th-c #t2app .t2-s.cover .t2-sheet{rotate:0deg !important; box-shadow:0 0 0 
         var lastR = byK[K - 1];
         shade(FL, tint(lastR && !lastR.vis ? lastR.R : 1), 'rgba(0,0,0,0)', 26);
       } else showF(FL, false);
+      if (dmax > PR){   // v10.3: 날개가 보이는 가로 구간 = [2Q+πr−W, Q](묶인 선 기준) · 날개 위 점 x 의 쪽 안 거리 = 2Q+πr−x
+        var f0 = Math.max(cbL, 2 * Qx + PR - W), f1 = Math.min(cbR, Qx), xw = Math.max(cbL, 2 * Qx + PR - cBw);
+        if (f1 > f0) coilCut(f0 - cbL, f1 - cbL); else coilCut(null);
+        if (f1 > xw) coilTop(xw - cbL, f1 - cbL); else coilTop(null);
+      } else { coilCut(null); coilTop(null); }
       // 말린 곳 옆 그림자(드러나는 쪽 위): 말린 곳 밑에서 시작해(틈 없게) 가장 바깥에서부터 종이 끝 쪽으로 옅어짐
       var xo = r < .8 ? 0 : (dmax >= PR / 2 ? r : r * Math.sin(dmax / r)), ov = Math.max(8, .3 * r), Sw = 8 + .8 * r, ro = Math.min(1, s / 14) * Math.min(1, r / 6 + .25), ra = X.roll * ro;
       var ox = Qx + (xo - ov) * nx - Lh * vx, oyy = Qy + (xo - ov) * ny - Lh * vy;
