@@ -1,84 +1,70 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>카톡 채널 홈 정리</title><meta name="robots" content="noindex">
+<title>카톡 채널 프로필 사진 · 배경 시안</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#222;font:16px/1.7 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
-main{max-width:760px;margin:0 auto;padding:36px 20px 80px}
+main{max-width:980px;margin:0 auto;padding:36px 20px 80px}
 h1{font-size:27px;margin:0 0 4px;letter-spacing:-.5px}
-.sub{color:#666;margin:0 0 22px}
-h2{font-size:20px;margin:44px 0 8px;padding-top:18px;border-top:1px solid #ddd;letter-spacing:-.3px}
+.sub{color:#666;margin:0 0 18px}
+.lead{font-size:17px;margin:0 0 6px}
+h2{font-size:21px;margin:46px 0 6px;padding-top:18px;border-top:1px solid #ddd;letter-spacing:-.3px}
 h2 small{font-size:14px;color:#777;font-weight:500;margin-left:6px}
 p{margin:8px 0}
-.fig{margin:14px 0 6px} .fig img{width:100%;max-width:520px;display:block;border:1px solid #e3e3e3}
-.cap{color:#666;font-size:14px;margin-top:6px}
-.how{background:#f6f6f6;padding:12px 14px;margin:10px 0;font-size:15px}
-.how b{font-weight:700}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
-td,th{border-bottom:1px solid #e6e6e6;padding:9px 6px;text-align:left;vertical-align:top}
-th{font-size:13px;color:#777;font-weight:600}
-td.n{width:26px;font-weight:700;color:#444}
-td img{width:72px;height:90px;object-fit:cover;display:block}
-.g{display:block;color:#777;font-size:13px}
-.q{display:block;color:#444;font-size:14px;margin-top:4px}
-.copy{border:1px solid #ccc;padding:12px 14px;white-space:pre-wrap;font-size:15px;background:#fff}
-button{font:inherit;font-size:14px;margin-top:8px;padding:7px 14px;border:1px solid #333;background:#fff;cursor:pointer}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
-.cmp div{padding:10px 12px;background:#f6f6f6}
-.cmp .l{color:#777;font-size:13px;display:block;margin-bottom:2px}
+.cap{color:#666;font-size:14px}
+.pf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.pf figure{margin:0}
+.pf .big{width:100%;aspect-ratio:1;display:block;border:1px solid #e3e3e3}
+.pf .big.none{display:flex;align-items:center;justify-content:center;color:#999;font-size:13px;background:#fafafa}
+.pf .ctx{width:100%;display:block;margin-top:8px;border:1px solid #e3e3e3}
+.pf figcaption{font-size:14.5px;margin-top:8px;line-height:1.55}
+.pf figcaption b{display:block;font-size:15.5px}
+.pf figcaption span{color:#666}
+.pick{outline:2px solid #2d5f3f;outline-offset:3px}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.bg figure{margin:0} .bg img{width:100%;display:block;border:1px solid #e3e3e3}
+.bg figcaption{font-size:14.5px;margin-top:8px;line-height:1.55} .bg figcaption b{display:block;font-size:15.5px} .bg figcaption span{color:#666}
+.note{background:#f6f6f6;padding:12px 14px;margin:14px 0;font-size:15px}
+ul.files{font-size:15px;padding-left:18px} ul.files li{margin:3px 0}
 details{margin-top:40px;font-size:14px;color:#555} summary{cursor:pointer;font-weight:600}
-details li{margin:4px 0}
 a{color:#2d5f3f}
-@media(max-width:560px){.cmp{grid-template-columns:1fr} h1{font-size:24px}}
+@media(max-width:720px){.pf{grid-template-columns:1fr 1fr}.bg{grid-template-columns:1fr}.bg figure{max-width:390px}}
 </style></head><body><main>
-<h1>카톡 채널 홈 정리</h1>
-<p class="sub">12월 2일</p>
-<p><b>제안: 콘텐츠형은 그대로 두고, 지난 안내 대신 명진님이 고른 작업 사진이 보이게 정리해요.</b> 관리자 화면에서 아래 1~4를 차례로 하시면 돼요.</p>
-<div class="fig"><img src="img/now_vs_after.jpg" alt="지금 채널 홈과 정리 후 배치 예시"></div>
-<p class="cap">왼쪽은 지금 공개 화면, 오른쪽은 사진을 올렸을 때의 배치 예시예요. 칸마다 사진이 얼마나 잘리는지는 올린 뒤 확인해요. 맨 위 회색은 두 화면 다 그대로예요. 카카오가 배경 사진·색을 비즈니스 채널에만 열어 둬서예요(아래 「회색을 없애려면」).</p>
+<h1>카톡 채널 프로필 사진 · 배경 시안</h1>
+<p class="sub">12월 2일 · 예상 시안</p>
+<p class="lead"><b>프로필 사진은 지금 바로 바꿀 수 있어요(추천 1번). 배경 사진은 비즈니스 채널 승인 후에 넣을 수 있어요.</b></p>
 
-<h2>유형: 콘텐츠형 유지 <small>설정 화면에서 아무것도 안 눌러도 돼요</small></h2>
-<p>콘텐츠형은 올린 사진이 격자로 모여 보여서 작업을 먼저 보여 줄 수 있어요. 일반형은 소개·공지·소식 카드를 차례로 읽는 모양이고, 비즈니스 채널이 아니면 경고 문구가 빨간 상자로 크게 나와요.</p>
-<div class="fig"><img src="img/type_compare.jpg" alt="콘텐츠형 정리 후 모습과 일반형 예시"></div>
-<p class="cap">왼쪽: maydly 콘텐츠형(정리 후 예시) · 오른쪽: 비즈니스 채널이 아닌 다른 채널의 일반형(이름은 흐림)</p>
+<h2>프로필 사진 <small>지금 바꿀 수 있어요</small></h2>
+<p>사이트 맨 위와 카톡 링크 미리보기 카드에 쓰는 maydly 로고로 만들었어요. 아래 작은 그림은 채널 화면에 끼워 본 예상 모습이에요.</p>
+<div class="pf">
+ <figure><img class="big" src="img/P0_big.jpg" alt="지금 프로필 사진"><img class="ctx" src="img/ctx_0_지금.jpg" alt="지금 프로필이 채널에 보이는 모습"><figcaption><b>지금</b><span>글씨가 작아서 무슨 로고인지 안 읽혀요.</span></figcaption></figure>
+ <figure class="pick"><img class="big" src="img/P1_big.jpg" alt="시안 1 maydly 로고"><img class="ctx" src="img/ctx_P1.jpg" alt="시안 1이 채널에 보이는 모습"><figcaption><b>1. maydly 로고 (추천)</b><span>사이트·링크 미리보기 카드와 같은 로고라, 어디서 봐도 같은 브랜드로 이어져요.</span></figcaption></figure>
+ <figure><img class="big" src="img/P2_big.jpg" alt="시안 2 로고와 mad about you"><img class="ctx" src="img/ctx_P2.jpg" alt="시안 2가 채널에 보이는 모습"><figcaption><b>2. 로고 + mad about you</b><span>링크 카드와 똑같은 구성이지만, 아래 작은 글씨는 채널 화면에서 안 읽혀요.</span></figcaption></figure>
+ <figure><img class="big" src="img/P3_big.jpg" alt="시안 3 m 한 글자"><img class="ctx" src="img/ctx_P3.jpg" alt="시안 3이 채널에 보이는 모습"><figcaption><b>3. m 한 글자</b><span>작게 떠도 제일 또렷해요. 다만 지금 로고에 없던 새 모양이라 명진님이 정하실 것이에요.</span></figcaption></figure>
+</div>
+<p class="cap">카카오 권장 크기 640×640으로 만들었고, 동그랗게 잘려도 글자가 안 잘리게 가운데에 모았어요. 폰에서 작게 보일 때 읽히는지는 바꾼 뒤 한 번 확인해 주세요.</p>
 
-<h2>1. 옛 문의 공지 먼저 비공개 <small>지우지 않아서 다시 공개할 수 있어요</small></h2>
-<p>2025년 3월 「공지」(사진 3장)는 「팔로우한 뒤 채팅으로 문의」하는 예전 방식이라, 지금 사이트 신청 방식과 헷갈려요. 메일 주소도 적혀 있어요.</p>
-<div class="how">방법: 소식 목록에서 그 글 → <b>수정하기</b> → <b>비공개</b> 켜기 → 저장.</div>
+<h2>배경 <small>비즈니스 채널 승인 후 · 예상 시안</small></h2>
+<p>사이트 첫 화면에 걸린 사진 세 장으로 만들었어요. 아래쪽은 프로필·이름·버튼이 덮기 때문에 얼굴이 위쪽 절반에 있는 사진이 잘 맞아요. 프로필은 1번으로 끼웠어요.</p>
+<div class="bg">
+ <figure><img src="img/bgc_B1.jpg" alt="배경 시안 A"><figcaption><b>A. 신문 든 사진 (사이트 맨 위 사진)</b><span>사이트 첫인상과 같아요. 신문 글씨가 이름 뒤에 깔려서 조금 복잡해 보여요.</span></figcaption></figure>
+ <figure><img src="img/bgc_B2.jpg" alt="배경 시안 B"><figcaption><b>B. 흑백 사진</b><span>얼굴이 위쪽에 크게 와서 이름·버튼과 겹치지 않아요.</span></figcaption></figure>
+ <figure><img src="img/bgc_B3.jpg" alt="배경 시안 C"><figcaption><b>C. 가을 니트 사진</b><span>뒤 바탕이 단순해서 화면이 가장 정돈돼 보여요.</span></figcaption></figure>
+</div>
+<div class="note">지금 maydly는 일반 채널이라 카카오가 배경을 기본 회색으로 고정해 둬요. 비즈니스 채널로 승인되면 사진·영상(최대 3분)·색 중에서 배경을 고를 수 있고, 「사업자 정보가 확인되지 않은 채널」 문구도 사라져요(위 시안은 승인 뒤를 가정해 그 문구를 뺐어요). 10월부터 사업자등록증 없이 경력·자격 증빙으로도 심사를 신청할 수 있지만, 승인은 카카오 심사에 달려 있어요.<br><br>모델 사진을 채널 대표 배경으로 쓰는 건 사이트·인스타에 올리는 것과 쓰임이 달라요. 인물 사진을 쓸지, 모델 동의가 필요한지는 그때 정하시면 돼요.</div>
+<p class="cap">아래쪽 어둡기는 제 짐작으로 넣은 것이에요. 실제 어둡기와 잘리는 자리는 카카오가 정해서 다를 수 있어요. 콘텐츠형 배경의 권장 크기는 공식 안내에 없어서 인스타와 같은 4:5(1080×1350)로 만들었어요.</p>
 
-<h2>2. 사진 소식 6개 올리기 <small>카드형</small></h2>
-<p>사이트 대문에 걸린 사진들의 인스타 게시물이에요. 묶음마다 인스타에 올린 사진이 같은 순서로 들어 있고, 인스타에 쓰신 글이 「본문에_붙일_글.txt」에 들어 있어요.</p>
-<div class="how">폴더: 드라이브 작업 폴더의 <b>카톡소식_올릴사진</b><br>
-방법: 소식 작성 → <b>카드형</b> → 묶음 폴더의 사진 전부 선택(01부터 이름 순) → 본문에 글 붙이기 → 링크 칸에 https://maydly.github.io/brand/ → 발행.<br>
-<b>1번째부터 6번째까지 차례로</b> 올려 주세요. 나중에 올린 글이 맨 앞에 와서, 다 올리면 6번째(가을 니트)가 첫 칸이에요.</div>
-<table><tr><th></th><th>첫 칸 사진</th><th>묶음 · 본문에 붙일 글</th></tr><tr><td class="n">1</td><td><img src="img/t1.jpg" alt=""></td><td><b>1번째로_올리기_인스타0624</b><span class="g">사진 20장 · 인스타 06/24</span><span class="q">the noise of being alive.</span></td></tr><tr><td class="n">2</td><td><img src="img/t2.jpg" alt=""></td><td><b>2번째로_올리기_인스타0625</b><span class="g">사진 7장 · 인스타 06/25</span><span class="q">오늘은<br>작은 내가 더 바빴다.</span></td></tr><tr><td class="n">3</td><td><img src="img/t3.jpg" alt=""></td><td><b>3번째로_올리기_인스타0627</b><span class="g">사진 12장 · 인스타 06/27</span><span class="q">셔터 사이사이에도<br>말은 계속됐다.</span></td></tr><tr><td class="n">4</td><td><img src="img/t4.jpg" alt=""></td><td><b>4번째로_올리기_인스타0628</b><span class="g">사진 10장 · 인스타 06/28</span><span class="q">올타임 미모 레전드라고<br>적고 싶었는데 참았다.<br><br>아, 마음의 소리가.</span></td></tr><tr><td class="n">5</td><td><img src="img/t5.jpg" alt=""></td><td><b>5번째로_올리기_인스타0719</b><span class="g">사진 7장 · 인스타 07/19</span><span class="q">테스트만 하려고 했는데…<br><br>이건 올려야겠다.<br><br>📷</span></td></tr><tr><td class="n">6</td><td><img src="img/t6.jpg" alt=""></td><td><b>6번째로_올리기_인스타1011</b><span class="g">사진 7장 · 인스타 10/11</span><span class="q">가을은 니트부터 🍂</span></td></tr></table>
-<p class="cap">대문 게시물 중 「장소 보러 갔다가…」(6/26)는 첫 장이 가로 사진이라 세로 칸에서 많이 잘려서 뺐어요. 넣고 싶으시면 같은 방법으로 하나 더 올리면 돼요.</p>
+<h2>파일</h2>
+<ul class="files">
+<li>프로필 사진 640×640 — 1 · 2 · 3번 세 장</li>
+<li>배경 1080×1350 — A B C 세 장</li>
+<li>드라이브 작업 폴더 「카톡채널_프로필배경_시안」</li>
+</ul>
 
-<h2>3. 나머지 지난 글 5개 비공개 <small>사진을 올린 뒤에</small></h2>
-<p>사진을 먼저 올려 두면, 내리는 동안 격자가 비지 않아요. 방법은 1번과 같아요.</p>
-<table><tr><th>글</th><th>올린 날</th><th>왜 내리나</th></tr>
-<tr><td>일본일정입니다! (10/12~10/16 그림)</td><td>26.09.30</td><td>지난 일정</td></tr>
-<tr><td>3/18~3/25 일본일정</td><td>26.01.30</td><td>지난 일정 · 글자만 있어 회색 칸으로 보임</td></tr>
-<tr><td>12/29~1/6 일본일정</td><td>25.11.15</td><td>작년 글 · 글자만 있어 회색 칸으로 보임</td></tr>
-<tr><td>maydly 촬영 안내 (블로그 연결)</td><td>25.09.24</td><td>지금 안내는 사이트에 있음</td></tr>
-<tr><td>일본 일정 (8/8~8/12)</td><td>25.08.08</td><td>지난 일정</td></tr>
-</table>
-
-<h2>4. 소개글 바꾸기 <small>최대 55자</small></h2>
-<div class="cmp"><div><span class="l">지금</span>안녕하세요 메이들리입니다♪<br>#메이들리 #사랑스러움 #프로필 #컨셉 #화보 #스냅 #커플 #우정</div><div><span class="l">바꾸면</span>사람을 먼저 보고, 촬영은 그다음에 그려요.<br>#메이들리 #프로필 #화보 #스냅 #커플 #우정</div></div>
-<p>10월에 정리한 친구 추가 메시지의 문장을 소개에도 쓰는 안이에요. 55자 안에 맞추려고 #사랑스러움·#컨셉 두 개를 뺐어요(51자). 다른 걸 빼고 싶으시면 바꾸셔도 돼요. 홈에는 첫 줄만 보이고, 둘째 줄은 ⌄를 눌러야 보여요.</p>
-<div class="copy" id="intro">사람을 먼저 보고, 촬영은 그다음에 그려요.
-#메이들리 #프로필 #화보 #스냅 #커플 #우정</div>
-<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('intro').innerText).then(()=>{this.textContent='복사했어요'})">소개글 복사</button>
-
-<p style="margin-top:36px;color:#555">연말 일본 일정(12/29~1/6) 알림은 이번 정리에 넣지 않았어요. 올리실 거면 글자만 쓰면 격자에서 회색 칸이 되니, 그림으로 필요하면 말해 주세요.</p>
-
-<details><summary>회색을 없애려면 (비즈니스 채널 심사)</summary>
-<p>10월 개편 때 사업자등록증이 없어도 경력·자격 증빙으로 비즈니스 채널 심사를 신청할 수 있게 바뀌었어요. 통과하면 배경 사진·영상을 넣을 수 있고 「사업자 정보가 확인되지 않은 채널」 문구도 사라져요. 통과 여부는 카카오 심사에 달려 있어서, 할지는 따로 정하시면 돼요.</p></details>
+<details><summary>앞서 만든 지난 글·소개글 정리 순서 (참고)</summary><p><a href="tidy.html">지난 글 비공개 · 사진 소식 6개 · 소개글 바꾸기 순서 보기</a></p></details>
 <details><summary>근거 (카카오 공식 안내)</summary><ul>
-<li>콘텐츠형 배경: 비즈니스 채널만 배경 유형(색·사진·영상)을 고를 수 있고, 일반 채널은 「배경 없음」으로 자동 설정되며 기본 색이 들어감 · 소개 문구 최대 55자 — <a href="https://kakaobusiness.gitbook.io/main/channel/run/mychannel">채널 관리 안내</a></li>
-<li>카드형 소식: 사진 최대 40장, 링크 1개, 본문 최대 2,200자 · 비공개는 수정하기에서 변경 · 상단 고정은 채널당 1개 — <a href="https://kakaobusiness.gitbook.io/main/channel/run/post">소식 안내</a></li>
-<li>10월 19일 개편(콘텐츠형 채널홈·카드형 소식) · 사업자등록증 없이 경력·자격 증빙으로 비즈니스 채널 심사 신청 가능 — 카카오비즈니스 공식 채널 소식(26.10.19), <a href="https://www.kakaocorp.com/page/detail/12170">카카오 보도자료</a></li>
-<li>지금 화면·글 날짜: 12월 2일 공개 채널 홈에서 확인</li>
+<li>콘텐츠형 배경: 비즈니스 채널만 배경 유형(색 25종·사진·영상 최대 3분)을 고를 수 있고, 일반 채널은 「배경 없음」으로 자동 설정되며 기본 색이 들어감 — <a href="https://kakaobusiness.gitbook.io/main/channel/run/mychannel">채널 관리 안내</a></li>
+<li>프로필 사진 권장 640×640 — <a href="https://kakaobusiness.gitbook.io/main/channel/start">채널 만들기 안내</a></li>
+<li>사업자등록증 없이 경력·자격 증빙으로 비즈니스 채널 심사 신청 가능(26.10.19 개편) — <a href="https://www.kakaocorp.com/page/detail/12170">카카오 보도자료</a></li>
 </ul></details>
 </main></body></html>
