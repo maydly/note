@@ -306,8 +306,7 @@ function rankBox(){const L=cands();if(!L.length)return '';const N=L.length;
  const R=RSORT==='cost'?L.slice().sort((a,b)=>(fxT(a)||9e9)-(fxT(b)||9e9)):rankSorted(L);
  const one=h=>{const k=rkOf(h.id),x=fxB(h),a=fxT(h),p=h.p8||0,tot=a&&p?a+p:0;
   return `<div class="rkr"><div class="rkh"><span class="rkn${k?'':' no'}">${k?k+'위':'순위 전'}</span><a href="#h=${h.id}" onclick="return openH('${h.id}')"><b>${esc(h.nm)}</b></a>${stOf(h.id)==='fin'?'<em class="stt fin">최종</em>':''}</div>
-<div class="rkm">${x?esc(x.ap)+' 공항 · ':''}12/31 하루 ${esc(h.p31t)}</div>
-<div class="rkc"><span>항공+교통 <b>${a?won(a):'-'}</b></span><span>숙박 8박 <b>${p?won(p):'한 집으로는 안 됨'}</b></span>${tot?`<span class="t">합계 <b>${won(tot)}</b></span>`:''}</div>
+<div class="rkc">${x?`<span>${esc(x.ap)} 공항</span>`:''}<span>항공+교통 <b>${a?won(a):'-'}</b></span><span>숙박 8박 <b>${p?won(p):'한 집으로는 안 됨'}</b></span>${tot?`<span class="t">합계 <b>${won(tot)}</b></span>`:''}</div>
 ${memoLine(h.id)}<div class="rkb">${Array.from({length:N},(_,i)=>`<button type="button" class="${k===i+1?'on':''}" onclick="setRk('${h.id}',${i+1})">${i+1}위</button>`).join('')}</div></div>`};
  const top=L.find(h=>rkOf(h.id)===1),fin=L.filter(h=>stOf(h.id)==='fin');
  return `<div class="rkx" id="rankbox"><div class="rkt">최종 정하기<span>우선 ${N}곳 · 1~${N}위로 순위를 매긴 뒤 최종을 정해요</span></div>
