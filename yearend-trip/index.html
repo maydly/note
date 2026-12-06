@@ -301,8 +301,9 @@ function setRk(id,k){{const ae=document.activeElement;if(ae&&ae.classList&&ae.cl
  else{MARK[id]=Object.assign({},MARK[id],{r:k,t:now,by:ME||''});if(o)MARK[o.id]=Object.assign({},MARK[o.id],{r:cur||0,t:now,by:ME||''})}
  saveM();draw();push();const h=D.H.find(z=>z.id===id);
  toast(cur===k?`${h.nm} · 순위를 뺐어요`:`${h.nm} · ${k}위${o?` (${o.nm} → ${cur?cur+'위':'순위 전'})`:''}`,()=>{const t2=Date.now();for(const i in prev)MARK[i]=Object.assign({},prev[i],{t:t2,by:ME||''});saveM();draw();push()})}
+function rankEmpty(){return `<div class="rkx" id="rankbox"><div class="rkt">최종 정하기<span>우선으로 올린 집을 1위부터 순위를 매겨 최종을 정하는 곳이에요</span></div>`+(ME?'<p class="legend" style="margin-top:8px">아직 우선으로 올린 집이 없어요. 아래 집 카드에서 우선을 누르면 여기에 모여 1위~5위를 매길 수 있어요.</p>':'<p class="legend" style="margin-top:8px">이 기기에는 우선으로 올린 집이 아직 없어요. 구글 로그인하면 둘이 고른 우선 집이 들어와 여기서 1위~5위를 매길 수 있어요.</p><button type="button" class="rkgo" onclick="syncClick()">구글 로그인하고 우선 집 불러오기</button>')+'</div>'}
 function setRs(k){RSORT=k;sessionStorage.setItem('p7rsort',k);draw()}
-function rankBox(){const L=cands();if(!L.length)return '';const N=L.length;
+function rankBox(){const L=cands();if(!L.length)return rankEmpty();const N=L.length;
  const R=RSORT==='cost'?L.slice().sort((a,b)=>(fxT(a)||9e9)-(fxT(b)||9e9)):rankSorted(L);
  const one=h=>{const k=rkOf(h.id),x=fxB(h),a=fxT(h),p=h.p8||0,tot=a&&p?a+p:0;
   return `<div class="rkr"><div class="rkh"><span class="rkn${k?'':' no'}">${k?k+'위':'순위 전'}</span><a href="#h=${h.id}" onclick="return openH('${h.id}')"><b>${esc(h.nm)}</b></a>${stOf(h.id)==='fin'?'<em class="stt fin">최종</em>':''}</div>
