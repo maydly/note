@@ -52,6 +52,7 @@ function build(){
     if(o){ q.t.forEach(function(t){ if(o.t.indexOf(t)<0) o.t.push(t); }); if(q.m && !o.m) o.m=q.m; if(q.u && !o.u) o.u=q.u; return; }
     arr.push({k:q.k, n:q.n, la:q.la, ln:q.ln, c:q.c, t:q.t.slice(), m:q.m||'', a:q.a||'', u:q.u||''});
   });
+  arr.forEach(function(o){ var r=regionOf(o.la,o.ln); o.rg=r? r.n : ''; });
   KP.items=arr;
   KP.went=ls('maydly_kp_went')||{};
 }
@@ -143,6 +144,12 @@ function showAt(la,ln,z){
 }
 function fitItems(list){
   if(!list.length) return;
+  /* 멀리 떨어진 몇 곳 때문에 너무 넓게 잡히지 않게 — 가운데에서 가까운 85%만으로 맞춘다 */
+  if(list.length>=8){
+    var la=list.map(function(o){return o.la;}).sort(function(a,b){return a-b;}), ln=list.map(function(o){return o.ln;}).sort(function(a,b){return a-b;});
+    var mla=la[la.length>>1], mln=ln[ln.length>>1];
+    list=list.map(function(o){ return {o:o,d:km(mla,mln,o.la,o.ln)}; }).sort(function(a,b){return a.d-b.d;}).slice(0,Math.ceil(list.length*0.85)).map(function(x){return x.o;});
+  }
   var b=L.latLngBounds(list.map(function(o){ return [o.la,o.ln]; }));
   var r=visRect(), sz=map.getSize();
   map.fitBounds(b,{paddingTopLeft:[r.x0+30,r.y0+30],paddingBottomRight:[sz.x-r.x1+30,sz.y-r.y1+30],maxZoom:15,animate:false});
@@ -206,10 +213,11 @@ function refresh(force){
   var b=visBounds(), c=visCenter();
   var me=window._meLL, useMe=me && b.pad(0.5).contains([me.lat,me.lng]);
   var from=useMe? me : {lat:c.lat,lng:c.lng};
-  var counts={all:0}, vis=[];
+  var counts={all:0}, vis=[], rgc={};
   KP.items.forEach(function(o){
     if(!b.contains([o.la,o.ln])) return;
     var g=grp(o.c); counts.all++; counts[g]=(counts[g]||0)+1;
+    if(o.rg) rgc[o.rg]=(rgc[o.rg]||0)+1;
     if(KP.cat!=='all' && g!==KP.cat) return;
     vis.push({o:o,d:km(from.lat,from.lng,o.la,o.ln)});
   });
@@ -219,11 +227,14 @@ function refresh(force){
     var k=btn.getAttribute('data-c'); btn.classList.toggle('on',k===KP.cat);
     btn.querySelector('.n').textContent=counts[k]? ' '+counts[k] : '';
   });
-  var rg=regionOf(c.lat,c.lng), rb=document.getElementById('kpReg');
-  rb.textContent=map.getZoom()<6? '전체 지도' : (rg? rg.n : '지역 고르기');
+  /* 이름표는 화면 안 장소가 가장 많은 지역(가운데 점만 보면 서울을 보는데 강원으로 나왔다) */
+  var top='', tn=0; Object.keys(rgc).forEach(function(n){ if(rgc[n]>tn){ tn=rgc[n]; top=n; } });
+  var rb=document.getElementById('kpReg');
+  rb.textContent=map.getZoom()<6? '전체 지도' : (top || '지역 고르기');
   paint(); labels();
   if(force || !KP.sel) renderList();
-  ls('maydly_kp_view',{la:+c.lat.toFixed(5),ln:+c.lng.toFixed(5),z:map.getZoom(),c:KP.cat});
+  /* 처음 자리를 잡기 전(켜지는 순간)의 화면은 기억하지 않는다 — 그걸 적어 두면 서울로 옮기는 단계가 밀렸다 */
+  if(KP.ready) ls('maydly_kp_view',{la:+c.lat.toFixed(5),ln:+c.lng.toFixed(5),z:map.getZoom(),c:KP.cat});
 }
 function renderList(){
   var body=document.getElementById('kpBody'), sum=document.getElementById('kpSum');
@@ -285,7 +296,7 @@ function openRegions(){
     if(r) cnt[r.n]=(cnt[r.n]||0)+1;
     else { var kr=(o.la>=33&&o.la<=38.8&&o.ln>=124.5&&o.ln<=131); var jp=!kr&&(o.la>=24&&o.la<=46&&o.ln>=122&&o.ln<=146); other[kr?'kr':(jp?'jp':'etc')]++; }
   });
-  var cur=regionOf(visCenter().lat,visCenter().lng);
+  var cur={n:document.getElementById('kpReg').textContent};
   var h='<div class="kp-mhead"><b>어디를 볼까요</b><button type="button" data-x>닫기</button></div>';
   h+='<button type="button" class="kp-mrow" data-me>지금 내 근처<small>위치를 허용하면 내 둘레를 보여요</small></button>';
   [['kr','한국'],['jp','일본']].forEach(function(g){
@@ -321,7 +332,7 @@ function openMore(){
     +'<button type="button" class="kp-mrow" data-a="sync">구글 내 지도 연동</button>'
     +'<button type="button" class="kp-mrow" data-a="old">촬영지·추천지 겹쳐 보기<small>예전 내 지도 화면으로 바꿔요</small></button>'
     +'<button type="button" class="kp-mrow" data-a="gev">이 자리를 3D 지구본으로</button>'
-    +'<div class="kp-info">네이버·구글 저장 '+nMine+'곳 · 마지막으로 가져온 날 '+d(meta.myplacesAt)+'<br>'
+    +'<div class="kp-info">네이버·구글 저장 '+nMine+'곳 · 네이버에 저장하면 매일 아침 자동으로 들어와요(마지막으로 새로 들어온 날 '+d(window.SEED_AT||meta.myplacesAt)+')<br>'
     +'숙소 장부·여행 때 정리한 곳 '+nKnown+'곳 · '+d(meta.made)+' 반영'
     +(KP.added?'<br>이번에 새로 들어온 네이버 저장 '+KP.added+'곳':'')
     +'<br>다녀옴 표시는 이 기기에만 남아요.</div>';
@@ -348,14 +359,16 @@ function goMe(){
 }
 
 /* ── 켜고 끄기 ── */
-function restoreView(){
+function restoreView(){ restoreView0(); KP.ready=true; }
+function restoreView0(){
   var q=new URLSearchParams(location.search).get('r');
   if(q){
     var list=KP.items.filter(function(o){ var r=regionOf(o.la,o.ln); return r && r.n.indexOf(q)>=0; });
     if(list.length){ fitItems(list); return; }
   }
   var v=ls('maydly_kp_view');
-  if(v && isFinite(v.la) && isFinite(v.ln)){ if(v.c) KP.cat=v.c; map.setView([v.la,v.ln],v.z||12,{animate:false}); return; }
+  /* 적어 둔 점은 «보이는 칸 가운데»라서 다시 열 때도 보이는 칸 가운데에 놓는다(지도 가운데에 놓으면 열 때마다 북쪽으로 밀렸다) */
+  if(v && isFinite(v.la) && isFinite(v.ln)){ if(v.c) KP.cat=v.c; showAt(v.la,v.ln,v.z||12); return; }
   var first=KP.items.filter(function(o){ var r=regionOf(o.la,o.ln); return r && r.n==='서울·경기'; });
   fitItems(first.length?first:KP.items);
 }

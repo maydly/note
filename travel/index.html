@@ -381,6 +381,7 @@ if ('serviceWorker' in navigator) {
 </script>
 <script src="common.js?v=3"></script>
 <script src="data/myplaces.js?v=2"></script>
+<script src="data/myplaces_at.js"></script>
 <script>
 /* ===== 통합 여행지도: 국내 ↔ 일본 탭 전환 ===== */
 var map = L.map('map',{zoomControl:true,attributionControl:true}).setView([36.4,127.9],7);
@@ -2231,6 +2232,6 @@ function delPlace(id){ if(!confirm('이 장소를 삭제할까요?')) return; MY
 renderMyPlaces();
 </script>
 <script src="data/known.js?v=1"></script>
-<script src="kp.js?v=1"></script>
+<script src="kp.js?v=2"></script>
 </body>
 </html>
