@@ -422,7 +422,12 @@ function activateTravel(){
   mergeCities();
   drawMarkers();
   if(!_searchReady){ try{ setupSearch(map); }catch(e){} _searchReady=true; }
-  map.setView(VIEW.tv.c, VIEW.tv.z);
+  /* 261206 명진 «내지도를 쓰다가 여행지도를 누르면 전체로 가는데 둘 다 내 위치를 기반해서 먼저» →
+     내 지도에서 넘어오면 보던 동네 그대로, 내 위치를 알면 내 둘레 도시들, 둘 다 없으면 예전처럼 전체 */
+  var _kc=window._kpLastC; window._kpLastC=null;
+  if(_kc) map.setView([_kc.lat,_kc.lng], Math.max(7, Math.min(map.getZoom(), 10)));
+  else if(window._meLL) map.setView([_meLL.lat,_meLL.lng], 8);
+  else map.setView(VIEW.tv.c, VIEW.tv.z);
   document.querySelectorAll('.ctab').forEach(function(t){ t.classList.toggle('on', t.getAttribute('data-c')==='tv'); });
   document.getElementById('citySearch').placeholder = PH.tv;
   setFab('travel');
@@ -2232,6 +2237,6 @@ function delPlace(id){ if(!confirm('이 장소를 삭제할까요?')) return; MY
 renderMyPlaces();
 </script>
 <script src="data/known.js?v=1"></script>
-<script src="kp.js?v=2"></script>
+<script src="kp.js?v=3"></script>
 </body>
 </html>

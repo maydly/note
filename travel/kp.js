@@ -380,10 +380,16 @@ function kpOn(){
   if(window.SC_CL && map.hasLayer(SC_CL)) map.removeLayer(SC_CL);
   if(window.SP_CL && map.hasLayer(SP_CL)) map.removeLayer(SP_CL);
   build(); mkLayer(); fitTop();
-  setTimeout(function(){ map.invalidateSize(); restoreView(); refresh(true); },80);
+  var z0=map.getZoom(), c0=map.getCenter(), again=KP.started; KP.started=true;
+  setTimeout(function(){ map.invalidateSize();
+    if(again && z0>=9){ showAt(c0.lat,c0.lng,Math.max(z0,11)); KP.ready=true; }
+    else if(window._meLL){ showAt(_meLL.lat,_meLL.lng,13); KP.ready=true; }
+    else restoreView();
+    refresh(true); },80);
 }
 function kpOff(){
   if(!KP.on) return;
+  try{ window._kpLastC=visCenter(); }catch(e){}
   KP.on=false; document.body.classList.remove('kp-on');
   if(KP.layer){ map.removeLayer(KP.layer); KP.layer=null; }
   if(KP.lbl){ map.removeLayer(KP.lbl); KP.lbl=null; }
@@ -416,7 +422,34 @@ window.kpOn=kpOn; window.kpOff=kpOff; window.kpRebuild=rebuild;
   window[fn]=function(){ var r=orig.apply(this,arguments); setTimeout(rebuild,30); return r; };
 });
 
+/* ── 열 때 내 위치부터 (261206 명진 «내지도나 여행지도 둘다 내위치를 기반해서 먼저 보여주면 안되나?») ──
+   위치를 허용하면 내 지도는 내 둘레(13), 여행지도는 내 둘레 도시들(8)로 연다. 거부·실패면 예전처럼(마지막 자리·전체).
+   위치를 받기 전에 지도를 손으로 움직였으면 그 자리를 빼앗지 않는다. */
+var GEO={moved:false};
+['touchstart','mousedown','wheel'].forEach(function(ev){ map.getContainer().addEventListener(ev,function(){ GEO.moved=true; },{passive:true}); });
+function drawMe(lat,lng){
+  try{ if(window._meMarker) map.removeLayer(_meMarker); }catch(e){}
+  window._meMarker=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="medot"></div>',iconSize:[16,16],iconAnchor:[8,8]}),interactive:false,zIndexOffset:2000}).addTo(map);
+}
+function locateOnOpen(){
+  if(!navigator.geolocation) return;
+  var go=function(){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var la=pos.coords.latitude, ln=pos.coords.longitude;
+      window._meLL={lat:la,lng:ln}; drawMe(la,ln);
+      if(GEO.moved){ if(KP.on) refresh(true); return; }
+      if(window.COUNTRY==='my' && KP.on){ showAt(la,ln,13); KP.sel=null; KP.ready=true; refresh(true); }
+      else if(window.COUNTRY==='tv'){ map.setView([la,ln],8); }
+    },function(){},{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
+  };
+  if(navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(function(st){ if(st.state!=='denied') go(); }).catch(go);
+  } else go();
+}
+
 seedMerge();
 if(window._KP_INIT_MY){ window._KP_INIT_MY=false; renderCountry('my'); }
 else if(window.COUNTRY==='my' && !window.KP_OLD) kpOn();
+window.kpLocate=locateOnOpen;
+locateOnOpen();
 })();
