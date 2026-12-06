@@ -91,7 +91,9 @@ textarea.memo:focus{outline:2px solid #b8d4c1;outline-offset:0;background:#fff}
 .rkm{font-size:12.5px;color:var(--sub);margin:3px 0 0 48px}
 .rkc{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--sub);margin:4px 0 0 48px}.rkc b{color:var(--ink)}.rkc .t b{color:var(--gd);font-size:15px}
 .rkr .mm1{margin:6px 0 0 48px}
-.rkb{display:flex;gap:5px;margin:8px 0 0 48px}.rkb button{flex:1 1 0;min-width:0;min-height:38px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;border-radius:6px;cursor:pointer;padding:0}.rkb button.on{background:#1f5c3a;border-color:#1f5c3a;color:#fff}
+.rkb{display:flex;gap:5px;margin:8px 0 0 48px}.rkb button{flex:1 1 0;min-width:0;min-height:38px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;border-radius:6px;cursor:pointer;padding:0}
+.rkmvb button{min-height:42px;font-size:14px}.rkmvb button:disabled{opacity:.35;cursor:default}
+.rkr{transition:background .5s}.rkr.rkmv{background:#e8f3e6;transition:none}.rkb button.on{background:#1f5c3a;border-color:#1f5c3a;color:#fff}
 .rkgo{display:block;width:100%;margin-top:10px;min-height:46px;border:0;border-radius:8px;background:#1f5c3a;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:8px}
 .rkf{margin-top:10px;font-size:14px;color:var(--sub)}.rkf b{color:#1f5c3a}
 .nxw>.mm1{margin:0 10px 8px}.fxc .mm1.fxm{margin:-4px 0 10px}.pb>.mm1{margin:-2px 0 8px}.tbl td.nm .mm1{margin-top:4px;font-weight:400;max-width:320px}.pop .mm1{margin:4px 0 6px;color:var(--ink)}
@@ -317,18 +319,28 @@ function setRk(id,k){{const ae=document.activeElement;if(ae&&ae.classList&&ae.cl
 function rankEmpty(){return `<div class="rkx" id="rankbox"><div class="rkt">최종 정하기<span>우선으로 올린 집을 1위부터 순위를 매겨 최종을 정하는 곳이에요</span></div>`+(ME?'<p class="legend" style="margin-top:8px">아직 우선으로 올린 집이 없어요. 아래 집 카드에서 우선을 누르면 여기에 모여 1위~5위를 매길 수 있어요.</p>':'<p class="legend" style="margin-top:8px">이 기기에는 우선으로 올린 집이 아직 없어요. 구글 로그인하면 둘이 고른 우선 집이 들어와 여기서 1위~5위를 매길 수 있어요.</p><button type="button" class="rkgo" onclick="syncClick()">구글 로그인하고 우선 집 불러오기</button>')+'</div>'}
 function setRs(k){RSORT=k;sessionStorage.setItem('p7rsort',k);draw()}
 function rankBox(){const L=cands();if(!L.length)return rankEmpty();const N=L.length;
- const R=RSORT==='cost'?L.slice().sort((a,b)=>(fxT(a)||9e9)-(fxT(b)||9e9)):rankSorted(L);
- const one=h=>{const k=rkOf(h.id),x=fxB(h),a=fxT(h),p=h.p8||0,tot=a&&p?a+p:0;
-  return `<div class="rkr"><div class="rkh"><span class="rkn${k?'':' no'}">${k?k+'위':'순위 전'}</span><a href="#h=${h.id}" onclick="return openH('${h.id}')"><b>${esc(h.nm)}</b></a>${stOf(h.id)==='fin'?'<em class="stt fin">최종</em>':''}</div>
+ const O=rankSorted(L),pos={};O.forEach((h,k)=>pos[h.id]=k+1);const cost=RSORT==='cost';
+ const R=cost?L.slice().sort((a,b)=>(fxT(a)||9e9)-(fxT(b)||9e9)):O;
+ const one=(h,i)=>{const k=pos[h.id],x=fxB(h),a=fxT(h),p=h.p8||0,tot=a&&p?a+p:0;
+  return `<div class="rkr" data-rk="${h.id}"><div class="rkh"><span class="rkn">${k}위</span><a href="#h=${h.id}" onclick="return openH('${h.id}')"><b>${esc(h.nm)}</b></a>${stOf(h.id)==='fin'?'<em class="stt fin">최종</em>':''}</div>
 <div class="rkc">${x?`<span>${esc(x.ap)} 공항</span>`:''}<span>항공+교통 <b>${a?won(a):'-'}</b></span><span>숙박 8박 <b>${p?won(p):'한 집으로는 안 됨'}</b></span>${tot?`<span class="t">합계 <b>${won(tot)}</b></span>`:''}</div>
-${memoLine(h.id)}<div class="rkb">${Array.from({length:N},(_,i)=>`<button type="button" class="${k===i+1?'on':''}" onclick="setRk('${h.id}',${i+1})">${i+1}위</button>`).join('')}</div></div>`};
- const top=L.find(h=>rkOf(h.id)===1),fin=L.filter(h=>stOf(h.id)==='fin');
- return `<div class="rkx" id="rankbox"><div class="rkt">최종 정하기<span>우선 ${N}곳 · 1~${N}위로 순위를 매긴 뒤 최종을 정해요</span></div>
-<div class="rks"><button type="button" class="${RSORT!=='cost'?'on':''}" onclick="setRs('rank')">순위대로</button><button type="button" class="${RSORT==='cost'?'on':''}" onclick="setRs('cost')">싼 순으로</button></div>
+${memoLine(h.id)}${cost?'':`<div class="rkb rkmvb"><button type="button" ${i===0?'disabled':''} onclick="rkMove('${h.id}',-1)">▲ 위로</button><button type="button" ${i===N-1?'disabled':''} onclick="rkMove('${h.id}',1)">▼ 아래로</button></div>`}</div>`};
+ const top=O[0],fin=L.filter(h=>stOf(h.id)==='fin'),saved=L.every(h=>rkOf(h.id)>0);
+ return `<div class="rkx" id="rankbox"><div class="rkt">최종 정하기<span>우선 ${N}곳 · 위로·아래로 옮겨서 놓인 순서대로 1~${N}위예요</span></div>
+<div class="rks"><button type="button" class="${!cost?'on':''}" onclick="setRs('rank')">순위대로</button><button type="button" class="${cost?'on':''}" onclick="setRs('cost')">싼 순으로</button></div>
+${cost?'<p class="legend" style="margin-top:6px">싼 순으로 보는 중이에요 · 순서를 바꾸려면 «순위대로»를 눌러 주세요</p>':(saved?'':'<p class="legend" style="margin-top:6px">아직 옮기지 않아서 지금은 항공+교통 싼 순으로 놓여 있어요 · 한 번 옮기면 이 순서가 1위부터 저장돼요</p>')}
 <div class="rkl">${R.map(one).join('')}</div>
-${fin.length?`<p class="rkf">최종으로 정한 집 · <b>${fin.map(h=>esc(h.nm)).join(' · ')}</b></p>`:top?`<button type="button" class="rkgo" onclick="setSt('${top.id}','fin')">1위를 최종으로 정하기 · ${esc(top.nm)}</button>`:`<p class="legend" style="margin-top:8px">집마다 아래 1위~${N}위를 눌러 순위를 매기면 1위를 최종으로 정할 수 있어요.</p>`}
-<p class="legend" style="margin-top:6px">항공+교통은 2명 왕복(구글 항공권 12/6 직항 최저가 + 짐 15kg · 공항↔숙소 대중교통) · 숙박은 12/29~1/6 8박 한 집 2명 값(12/5 기준) · 이미 다른 집이 가진 순위를 누르면 둘이 자리를 바꾸고, 누른 순위를 다시 누르면 빠져요</p></div>`}
-
+${fin.length?`<p class="rkf">최종으로 정한 집 · <b>${fin.map(h=>esc(h.nm)).join(' · ')}</b></p>`:`<button type="button" class="rkgo" onclick="setSt('${top.id}','fin')">1위를 최종으로 정하기 · ${esc(top.nm)}</button>`}
+<p class="legend" style="margin-top:6px">항공+교통은 2명 왕복(구글 항공권 12/6 직항 최저가 + 짐 15kg · 공항↔숙소 대중교통) · 숙박은 12/29~1/6 8박 한 집 2명 값(12/5 기준) · 옮긴 순서는 구글 로그인하면 둘이 같이 봐요</p></div>`}
+function rkMove(id,d){{const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('memo'))ae.blur()}
+ const R=rankSorted(cands()),i=R.findIndex(h=>h.id===id),j=i+d;if(i<0||j<0||j>=R.length)return;
+ const el=document.querySelector(`[data-rk="${id}"]`),y0=el?el.getBoundingClientRect().top:null;
+ const now=Date.now(),prev={};R.forEach(h=>prev[h.id]=Object.assign({},MARK[h.id]));
+ const O=R.slice();[O[i],O[j]]=[O[j],O[i]];
+ O.forEach((h,k)=>{if(rkOf(h.id)!==k+1)MARK[h.id]=Object.assign({},MARK[h.id],{r:k+1,t:now,by:ME||''})});
+ saveM();draw();push();
+ const e2=document.querySelector(`[data-rk="${id}"]`);if(e2){if(y0!=null)window.scrollBy(0,e2.getBoundingClientRect().top-y0);e2.classList.add('rkmv');setTimeout(()=>e2.classList.remove('rkmv'),700)}
+ const h=D.H.find(z=>z.id===id);toast(`${h.nm} · ${j+1}위로`,()=>{const t2=Date.now();for(const k in prev)MARK[k]=Object.assign({},prev[k],{t:t2,by:ME||''});saveM();draw();push()})}
 function fxB(h){return h.fx&&h.fxb>=0?h.fx[h.fxb]:null}
 function flt(f,lab,ap,out){if(!f)return `<li><b>${lab}</b> 직항 없음</li>`;const w=out?`${esc(f.sp)} ${f.dep} → ${esc(ap)} ${f.arr}`:`${esc(ap)} ${f.dep} → ${esc(f.sp)} ${f.arr}`;
  return `<li><b>${lab}</b> ${esc(f.air)} · ${w}<br><span class="fxs">1명 ${won(f.p)}${f.inc?' · 짐 포함 운임':' + 짐 15kg '+won(f.bag)+(f.est?'(추정)':'')}</span></li>`}
