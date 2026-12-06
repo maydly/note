@@ -8,6 +8,8 @@
 (function(){
 'use strict';
 var KP={on:false, dom:false, cat:'all', items:[], layer:null, lbl:null, hi:null, rend:null, sel:null, vis:[], timer:null, went:{}};
+/* 261206 ?r=지역 으로 열면(예: 허브 «지난 여행 · 오사카 10월») 내 위치보다 그 지역을 먼저 보여 준다 */
+KP.rq=new URLSearchParams(location.search).get('r')||''; KP.rqHold=false;
 window.KP=KP;
 var CATROW=[['all','전체'],['photo','촬영지'],['stay','숙소'],['rice','밥'],['cafe','카페'],['drink','술'],['see','볼 것'],['shop','쇼핑']];
 var CATNAME={stay:'숙소',rice:'밥',cafe:'카페',drink:'술',see:'볼 것',todo:'할 것',shop:'쇼핑',photo:'촬영지',studio:'촬영장'};
@@ -332,6 +334,7 @@ function openMore(){
     +'<button type="button" class="kp-mrow" data-a="sync">구글 내 지도 연동</button>'
     +'<button type="button" class="kp-mrow" data-a="old">촬영지·추천지 겹쳐 보기<small>예전 내 지도 화면으로 바꿔요</small></button>'
     +'<button type="button" class="kp-mrow" data-a="gev">이 자리를 3D 지구본으로</button>'
+    +'<button type="button" class="kp-mrow" data-a="osk">지난 여행 · 오사카 10월<small>장소는 여기 «오사카·교토·고베»에 들어 있어요 · 누르면 그때 일정·날씨·항공 페이지</small></button>'
     +'<div class="kp-info">네이버·구글 저장 '+nMine+'곳 · 네이버에 저장하면 매일 아침 자동으로 들어와요(마지막으로 새로 들어온 날 '+d(window.SEED_AT||meta.myplacesAt)+')<br>'
     +'숙소 장부·여행 때 정리한 곳 '+nKnown+'곳 · '+d(meta.made)+' 반영'
     +(KP.added?'<br>이번에 새로 들어온 네이버 저장 '+KP.added+'곳':'')
@@ -345,6 +348,7 @@ function openMore(){
     else if(a==='list' && window.openPList) openPList();
     else if(a==='sync' && window.openSync) openSync();
     else if(a==='old') toOld();
+    else if(a==='osk') location.href='https://maydly.github.io/note/osaka-trip/';
     else if(a==='gev' && window.gevHref){ var c=visCenter(); window.open(gevHref(c.lat,c.lng,1500),'_blank','noopener'); }
   };
 }
@@ -361,10 +365,10 @@ function goMe(){
 /* ── 켜고 끄기 ── */
 function restoreView(){ restoreView0(); KP.ready=true; }
 function restoreView0(){
-  var q=new URLSearchParams(location.search).get('r');
+  var q=KP.rq; KP.rq='';
   if(q){
     var list=KP.items.filter(function(o){ var r=regionOf(o.la,o.ln); return r && r.n.indexOf(q)>=0; });
-    if(list.length){ fitItems(list); return; }
+    if(list.length){ KP.rqHold=true; fitItems(list); return; }
   }
   var v=ls('maydly_kp_view');
   /* 적어 둔 점은 «보이는 칸 가운데»라서 다시 열 때도 보이는 칸 가운데에 놓는다(지도 가운데에 놓으면 열 때마다 북쪽으로 밀렸다) */
@@ -383,7 +387,7 @@ function kpOn(){
   var z0=map.getZoom(), c0=map.getCenter(), again=KP.started; KP.started=true;
   setTimeout(function(){ map.invalidateSize();
     if(again && z0>=9){ showAt(c0.lat,c0.lng,Math.max(z0,11)); KP.ready=true; }
-    else if(window._meLL){ showAt(_meLL.lat,_meLL.lng,13); KP.ready=true; }
+    else if(window._meLL && !KP.rq){ showAt(_meLL.lat,_meLL.lng,13); KP.ready=true; }
     else restoreView();
     refresh(true); },80);
 }
@@ -437,7 +441,7 @@ function locateOnOpen(){
     navigator.geolocation.getCurrentPosition(function(pos){
       var la=pos.coords.latitude, ln=pos.coords.longitude;
       window._meLL={lat:la,lng:ln}; drawMe(la,ln);
-      if(GEO.moved){ if(KP.on) refresh(true); return; }
+      if(GEO.moved || KP.rq || KP.rqHold){ if(KP.on) refresh(true); return; }
       if(window.COUNTRY==='my' && KP.on){ showAt(la,ln,13); KP.sel=null; KP.ready=true; refresh(true); }
       else if(window.COUNTRY==='tv'){ map.setView([la,ln],8); }
     },function(){},{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
