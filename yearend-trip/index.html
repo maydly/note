@@ -224,7 +224,26 @@ textarea.memo:focus{outline:2px solid #b8d4c1;outline-offset:0;background:#fff}
 .leaflet-tooltip.plab.pl2{font-weight:500;color:var(--sub);font-size:11px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.pcs{grid-template-columns:minmax(0,1fr)}.kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.wrap{padding:14px 10px 90px}h1{font-size:19px}.kpi .v{font-size:19px}.tile .bd{padding:7px 8px 9px}.tile .t{font-size:14px}.m .v{font-size:14.5px}.tile .strip span{font-size:0;padding:5px 0}.det .strip span{font-size:9.5px;letter-spacing:-.4px}.bar button{padding:6px 8px;font-size:13px}.ph img{height:230px}}
+@media(max-width:600px){.wrap{padding:14px 12px 90px}h1{font-size:19px}.kpi .v{font-size:19px}.tile .bd{padding:7px 8px 9px}.tile .t{font-size:14px}.m .v{font-size:14.5px}.tile .strip span{font-size:0;padding:5px 0}.det .strip span{font-size:9.5px;letter-spacing:-.4px}.bar button{padding:6px 8px;font-size:13px}.ph img{height:230px}}
+
+.lh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:22px 0 0}.lh b{font-size:17px;font-weight:800}.lh span{font-size:13px;color:var(--sub)}
+.grid.rows{grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:760px){.grid.rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(min-width:1100px){.grid.rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid.rows .tc .tile{flex-direction:row;align-items:flex-start;gap:12px;padding:12px 12px 8px}
+.grid.rows .tile .im{flex:none;width:92px}
+.grid.rows .tile img{width:92px;height:92px;aspect-ratio:auto;border-radius:6px}
+.grid.rows .tile .bd{padding:0;gap:4px;flex:1;min-width:0}
+.grid.rows .tile .t{font-size:15.5px;line-height:1.3}
+.kv{display:flex;flex-wrap:wrap;gap:1px 12px;font-size:13px;color:var(--sub)}.kv span{word-break:keep-all}.kv b{color:var(--ink);font-size:15px;font-weight:800;margin-left:2px}.kv b.na{color:var(--warn);font-size:13.5px}
+.grid.rows .tile .k{font-size:13px;line-height:1.45;word-break:keep-all}.grid.rows .tile .k b.g{color:var(--gd)}
+.grid.rows .tile .k.vw{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid.rows .ta{align-items:center;padding:0 12px 12px 116px;gap:6px;flex-wrap:nowrap}
+.grid.rows .ta button{flex:0 1 96px;min-height:40px;font-size:13px}
+.grid.rows .ta .more{margin-left:auto;font-size:13px;font-weight:700;color:var(--gd);text-decoration:none;white-space:nowrap;padding:10px 2px}
+.bar{margin-top:6px}
+@media(max-width:699px){.rg4{grid-template-columns:minmax(0,1fr);gap:0;background:#f5f8f3;border-radius:6px;padding:4px 10px;margin:10px 0 6px}.rgc{display:grid;grid-template-columns:44px 64px minmax(0,1fr);align-items:baseline;background:none;border-radius:0;padding:4px 0}.rgh{display:contents}.rgh span{font-size:12.5px;color:var(--sub)}.rgh b{font-size:13.5px}.rgs{margin-top:0;font-size:13px}}
+@media(max-width:600px){.bar{position:static;padding:4px 0 0}.gh{flex-wrap:wrap;row-gap:2px}.gh .ghs{flex-basis:100%;padding-left:18px}}
 </style>
 </head>
 <body>
@@ -239,9 +258,8 @@ let SORT=sessionStorage.getItem('p7sort')||'g';let VIEW=sessionStorage.getItem('
 function strip(h){return '<div class="strip">'+h.strip.map((o,i)=>`<span class="${o?'o':''}${i===2?' ny':''}" title="${D.N[i]} 밤${o?' 비어 있음':''}">${D.N[i]}</span>`).join('')+'</div>'}
 function r0(h){return h.rt[0]}
 function head(){return `<p class="hubback"><a href="https://maydly.github.io/note/hub/">← 명진허브</a></p>
-<h1>연말 숙소 대시보드 — 지역별 ${D.H.length}곳</h1>
-<p class="lead">기준: 12/31 밤을 숙소에서(일몰·새해 일출) · 값은 2명 총액 · 12/5 저녁 에어비앤비 검색 기준 · 교통비는 2명 편도(100엔 ≈ ${Math.round(D.YEN*100)}원)</p>
-<p class="lead">고른 집 ${cnt('pick')}곳 · 지난 후보 ${cnt('past')}곳 · 새로 찾은 집 ${cnt('new')}곳을 지역마다 모았어요. 안 되는 곳은 맨 아래 다음 여행 때 볼 곳으로 옮겼어요.</p>`+pickLine()}
+<h1>연말 숙소 대시보드</h1>
+<p class="lead">12/29~1/6 8박 · 2명 · 값은 2명 총액(12/5 기준)</p>`+pickLine()}
 function cnt(t){return D.H.filter(h=>h.src===t).length}
 function ghc(hs){const a=hs.filter(h=>h.src==='pick').length,b=hs.filter(h=>h.src==='past').length,c=hs.filter(h=>h.src==='new').length;const p=[];if(a)p.push('고른 집 '+a);if(b)p.push('지난 후보 '+b);if(c)p.push('새로 찾은 집 '+c);return p.length>1?` <span class="ghs">${p.join(' · ')}</span>`:''}
 function smk(h){return h.src!=='pick'?`<div class="srcmk ${h.src}">${esc(h.mark)}</div>`:''}
@@ -294,7 +312,7 @@ window.__ytSetMe=w=>{ME=w};
 window.__ytSync=(t,need,f)=>{SYNC={t,need:!!need};SYNCF=need?f:null;updSync()};
 function pickLine(){const c={fin:0,pri:0,'':0,out:0};D.H.forEach(h=>c[stOf(h.id)]++);
  return `<div class="pk"><span class="f">최종<b>${c.fin}</b></span><span class="p">우선<b>${c.pri}</b></span><span>후보<b>${c['']}</b></span><span>탈락<b>${c.out}</b></span><button type="button" id="sync" class="sync${SYNC.need?' need':''}" onclick="syncClick()">${esc(SYNC.t)}</button></div>
-${c.fin+c.pri+c.out?'':'<p class="legend">마음에 드는 집은 우선으로 올리고, 안 갈 것 같은 집은 탈락을 눌러 맨 아래로 치워 두세요. 우선 후보 중에서 최종을 정해요. 우선으로 올린 집은 맨 위 최종 정하기 칸에서 순위를 매겨요.</p>'}`}
+${c.fin+c.pri+c.out?'':'<p class="legend">마음에 드는 집은 우선으로 올리면 아래 최종 정하기 칸에서 순위를 매겨요 · 안 갈 집은 탈락</p>'}`}
 function topSecs(S,fn,wrap){let x='';const W=a=>wrap?wrap(a):`<div class="grid">${a.map(fn).join('')}</div>`;
  if(S.f.length)x+=`<div class="gh sel fin">최종 ${S.f.length}곳${S.f.length>1?'<span class="ghs">나눠 묵기</span>':''}</div>`+W(S.f);
  if(S.p.length)x+=`<div class="gh sel pri">우선 후보 ${S.p.length}곳<span class="ghs">여기서 최종을 정해요</span></div>`+W(S.p);
@@ -388,14 +406,13 @@ function renderTable(){const th=`<thead><tr><th>집</th><th>12/31 하루</th><th
  if(SORT==='g'){D.G.forEach(g=>{const hs=S.r.filter(h=>h.g===g[0]);if(!hs.length)return;b+=gr(g[1],g[2],hs,ghc(hs))})}
  else if(S.f.length||S.p.length)b+=gr('나머지 후보','#c9d3c6',S.r);else b+=S.r.map(trow).join('');
  return `<div class="tw"><table class="tbl">${th}<tbody>${b}</tbody></table></div><p class="legend" style="margin-top:6px">줄을 누르면 그 집 자세히 보기 · 우선·최종·탈락은 자세히 보기에서도 바꿀 수 있어요</p>`}
-function tile(h){const c=GC[h.g][2],r=r0(h);return `<div class="tc ${stOf(h.id)}"><a class="tile" href="#h=${h.id}" onclick="return openH('${h.id}')">
-<div class="im"><img src="${im(h.pics[0],480)}" alt="" loading="lazy"><span class="rg" style="background:${c}">${esc(r?r.ap:'')} 공항</span></div>
+function tile(h){const r=r0(h),f=fxB(h);return `<div class="tc ${stOf(h.id)}"><a class="tile" href="#h=${h.id}" onclick="return openH('${h.id}')">
+<div class="im"><img src="${im(h.pics[0],240)}" alt="" loading="lazy"></div>
 <div class="bd"><div class="t">${esc(h.nm)}</div>${mline(h)}${smk(h)}
-<div class="m2"><div class="m"><div class="l">12/31 하루</div><div class="v${h.p31?'':' na'}">${esc(h.p31t)}</div></div>
-<div class="m"><div class="l">공항→숙소</div><div class="v">${esc(r?r.t:'-')}</div><div class="s">2명 ${r?won(r.c2):'-'}</div><div class="s">갈아타기 ${r?r.tr:'-'}번</div></div></div>
-${strip(h)}
-${fxB(h)&&fxB(h).tot?`<div class="k fxk">항공+교통 2명 왕복 <b>${won(fxB(h).tot)}</b></div>`:''}<div class="k"><b>연박 최대 ${h.long}박</b> · ${esc(h.view?'경치 '+h.view:h.shop)}</div>${h.same?`<div class="pastmk">${esc(h.same)}</div>`:''}
-${memoLine(h.id)}<div class="more">자세히 ›${h.old?' <span style="font-weight:500;color:var(--sub);font-size:12px">11월 판 정리 있음</span>':''}</div></div></a><div class="ta">${acts(h)}</div></div>`}
+<div class="kv"><span>${h.p31?`12/31 1박 <b>${esc(h.p31t)}</b>`:`12/31 <b class="na">${esc(h.p31t)}</b>`}</span><span>${r?esc(r.ap)+' 공항에서 ':''}<b>${esc(r?r.t:'-')}</b></span></div>
+<div class="k vw"><b>연박 최대 ${h.long}박</b> · ${esc(h.view?'경치 '+h.view:h.shop)}</div>
+${f&&f.tot?`<div class="k">항공+교통 2명 왕복 <b class="g">${won(f.tot)}</b></div>`:''}${h.same?`<div class="pastmk">${esc(h.same)}</div>`:''}
+${memoLine(h.id)}</div></a><div class="ta">${acts(h)}<a class="more" href="#h=${h.id}" onclick="return openH('${h.id}')">자세히 ›</a></div></div>`}
 function oldNote(){return `<p class="note">· 비슷한 집은 고른 집 근처(시골은 반경 약 35km)에서 집 전체 · 침대 2개 이상 · 평점 4.7 이상(후기 5개 이상)인 집을 모은 뒤 사진을 보고 골랐어요. 지난 후보 중 방 하나짜리는 그렇게 적어 두었어요.<br>· 값은 그 기간 2명 총액, 12/5 밤 에어비앤비 검색 기준이에요. 비슷한 집의 공항 가는 길은 아직 안 찾았어요.<br>· 조건 맞는 집이 없는 곳은 가까운 시내 호텔(아고다)로 메우는 쪽으로 적었어요.</p><a class="oldlink" href="before1205.html"><b>지난 판 그대로 보기(조합·교통) ›</b><br><span style="color:var(--sub);font-size:13px">12/4까지의 판은 지우지 않고 그대로 두었어요.</span></a>`}
 function altRow(a){return `<a class="alt" href="${a.url}" target="_blank" rel="noopener"><img src="${im(a.pic,240)}" alt="" loading="lazy"><div class="ab"><b>${esc(a.nm)}</b>${a.past?'<em>지난 후보</em>':''}<span>${esc(a.note)}${a.km!=null?` · 고른 집에서 ${a.km}km`:''}</span><span>${esc(a.star)}</span></div><div class="ap">${won(a.t)}</div></a>`}
 function pcol(h,P){const lab=P==='P1'?'앞 2박 · 12/29~12/31':'뒤 5박 · 1/1~1/6';const L=h.alt[P];let s=`<div class="pc"><div class="pch">${lab}</div>`;
@@ -430,15 +447,17 @@ function nbSpotBox(h){return `<div class="box"><h3>해넘이·해돋이 볼 곳<
 function nbShopBox(h){const n=h.nb;const cv=n.cvt?esc(n.cvt):n.cv.map(c=>`${esc(c[0])} ${c[1]}분`).join(' · ');const sm=n.sm.length?n.sm.map(c=>`${esc(c[0])} ${c[1]}분`).join(' · '):'걸어서 갈 슈퍼 없음';
  return `<div class="box"><h3>걸어서 가게<small>걷는 분 · 직선 80m = 1분</small></h3><ul><li><b>편의점</b> ${cv}${n.cvn?` · 10분 안 ${n.cvn}곳`:''}</li><li><b>슈퍼</b> ${sm}${n.smn?` · 10분 안 ${n.smn}곳`:''}</li><li><b>밥집·카페</b> ${n.eat?`10분 안 ${n.eat}곳`:'걸어서 갈 곳 없음'}</li></ul>${n.shopnote?`<p class="legend" style="margin-top:4px">${esc(n.shopnote)}</p>`:''}<p class="legend" style="margin-top:4px">오픈스트리트맵 기준이라 빠진 가게가 있을 수 있어요.</p></div>`
   +`<div class="box"><h3>2nd STREET · 스탠다드<small>숙소에서 가는 길</small></h3><ul>${n.st.map(x=>`<li><b>${esc(x.k)}</b> ${esc(x.nm)} <small style="color:var(--sub)">직선 ${x.km}km</small><br><span style="font-size:13px;color:var(--sub)">${esc(x.how)}</span> <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--gd)">지도</a></li>`).join('')}</ul>${n.stnote?`<p class="legend" style="margin-top:4px">${esc(n.stnote)}</p>`:''}<p class="legend" style="margin-top:4px">전차·버스 시간은 12/30 오전 야후 환승 검색 기준이에요.</p></div>`}
-function renderDash(){let x=head()+rankBox()+kpis()+bar('dash')+`<p class="legend">빈 밤 칸<i style="background:#d6ead8"></i>비어 있음 확인<i style="background:#eceeea"></i>찼거나 그 날짜로는 안 나옴<i style="background:#fff;outline:2px solid #e3a84a;outline-offset:-2px"></i>12/31 밤 · 칸은 12/29~1/5 밤 · 집을 누르면 사진·날짜별 값·가는 길</p>`;
- if(VIEW==='period'){x+=renderPeriod()+renderOut();x+=oldNote();$('#app').innerHTML=x;return}
+function renderDash(){const LEG=`<p class="legend">빈 밤 칸<i style="background:#d6ead8"></i>비어 있음 확인<i style="background:#eceeea"></i>찼거나 그 날짜로는 안 나옴<i style="background:#fff;outline:2px solid #e3a84a;outline-offset:-2px"></i>12/31 밤 · 칸은 12/29~1/5 밤 · 집을 누르면 사진·날짜별 값·가는 길</p>`;
+ const C=cands().length,R0=D.H.filter(h=>!stOf(h.id)).length;
+ let x=head()+rankBox()+`<div class="lh" id="listtop"><b>${C?'나머지 후보':'후보'} ${C?R0:D.H.filter(h=>stOf(h.id)!=='out').length}곳</b>${C?`<span>우선 ${C}곳은 위 최종 정하기 칸에 있어요</span>`:''}</div>`+bar('dash');
+ if(VIEW==='period'){x+=LEG+renderPeriod()+renderOut();x+=oldNote();$('#app').innerHTML=x;return}
  if(VIEW==='table')x+=renderTable();
- else{const S=secs((SORT==='g'?D.H:sorted()).filter(h=>stOf(h.id)!=='out'));x+=topSecs(S,tile);
-  if(SORT==='g'){D.G.forEach(g=>{const hs=S.r.filter(h=>h.g===g[0]);if(!hs.length)return;x+=`<div class="gh"><i style="background:${g[2]}"></i>${g[1]} · ${hs.length}곳${ghc(hs)}</div><div class="grid">${hs.map(tile).join('')}</div>`})}
-  else x+=`<div class="grid" style="margin-top:6px">${S.r.map(tile).join('')}</div>`}
+ else{const S=secs((SORT==='g'?D.H:sorted()).filter(h=>stOf(h.id)!=='out'));
+  if(SORT==='g'){D.G.forEach(g=>{const hs=S.r.filter(h=>h.g===g[0]);if(!hs.length)return;x+=`<div class="gh"><i style="background:${g[2]}"></i>${g[1]} · ${hs.length}곳${ghc(hs)}</div><div class="grid rows">${hs.map(tile).join('')}</div>`})}
+  else x+=`<div class="grid rows" style="margin-top:6px">${S.r.map(tile).join('')}</div>`}
  x+=renderOut()+renderPlans()+renderNext();
  x+=`<a class="oldlink" href="before1205.html"><b>지난 판 그대로 보기(조합·교통) ›</b><br><span style="color:var(--sub);font-size:13px">12/4까지의 판은 지우지 않고 그대로 두었어요.</span></a>
-<p class="note">· 메모는 쓰는 대로 이 기기에 저장되고, 구글 로그인하면 둘이 같이 보고 저장소에도 남아요. 이번에 못 가는 집도 메모는 그대로 남아 다음 여행 때 다시 볼 수 있어요.<br>· 우선 · 최종 · 탈락은 이 기기에 먼저 저장되고, 구글 로그인하면 명진·수빈 둘이 같은 판을 봐요. 같은 집을 둘이 다르게 누르면 나중에 누른 쪽이 남아요.<br>· 새로 찾은 집은 12/5 밤, 고른 집이 있는 동네(지난 후보 동네 포함)에서 12/31 밤이 비는 집 전체를 다시 검색해 평점 4.7 이상(후기 5개 이상) · 침대 2개 이상 · 온천 마을·게스트하우스·호스텔·글램핑이 아닌 곳만 남긴 뒤 사진을 보고 골랐어요. 후쿠오카·사세보·시모노세키·이부스키·마에바시 쪽은 조건 맞는 새 집이 없었어요.<br>· 공항→숙소는 12/30 낮 12시에 공항을 나선다고 치고 야후 환승 검색으로 찾은 가장 빠른 길이에요(첫 차를 탄 때부터 도착까지). 비행기 도착 시각에 따라 기다리는 시간이 달라져요.<br>· 숙소 위치는 예약 전이라 수백 m 흐려져 있어 걷는 시간은 대략이에요. 가게·역은 오픈스트리트맵 기준이라 시골·섬은 빠졌을 수 있어요.<br>· 값과 빈 밤은 12/5 저녁·밤 기준이에요. 예약 전에 에어비앤비에서 다시 확인해 주세요.</p>`;
+<details class="nx"><summary>기준과 주의<span>값·시간을 어떻게 셌는지 · 눌러서 펼치기</span></summary><p class="note" style="margin-top:6px">· 고른 집 ${cnt('pick')}곳 · 지난 후보 ${cnt('past')}곳 · 새로 찾은 집 ${cnt('new')}곳을 지역마다 모았어요. 이번 연말에 안 되는 곳은 다음 여행 때 볼 곳으로 옮겼어요.<br>· 12/31 밤을 숙소에서 보내는 기준(일몰·새해 일출)이에요. 값은 2명 총액, 12/5 저녁 에어비앤비 검색 기준 · 공항→숙소 교통비는 2명 편도(100엔 ≈ ${Math.round(D.YEN*100)}원)예요.<br>· 메모는 쓰는 대로 이 기기에 저장되고, 구글 로그인하면 둘이 같이 보고 저장소에도 남아요. 이번에 못 가는 집도 메모는 그대로 남아 다음 여행 때 다시 볼 수 있어요.<br>· 우선 · 최종 · 탈락은 이 기기에 먼저 저장되고, 구글 로그인하면 명진·수빈 둘이 같은 판을 봐요. 같은 집을 둘이 다르게 누르면 나중에 누른 쪽이 남아요.<br>· 새로 찾은 집은 12/5 밤, 고른 집이 있는 동네(지난 후보 동네 포함)에서 12/31 밤이 비는 집 전체를 다시 검색해 평점 4.7 이상(후기 5개 이상) · 침대 2개 이상 · 온천 마을·게스트하우스·호스텔·글램핑이 아닌 곳만 남긴 뒤 사진을 보고 골랐어요. 후쿠오카·사세보·시모노세키·이부스키·마에바시 쪽은 조건 맞는 새 집이 없었어요.<br>· 공항→숙소는 12/30 낮 12시에 공항을 나선다고 치고 야후 환승 검색으로 찾은 가장 빠른 길이에요(첫 차를 탄 때부터 도착까지). 비행기 도착 시각에 따라 기다리는 시간이 달라져요.<br>· 숙소 위치는 예약 전이라 수백 m 흐려져 있어 걷는 시간은 대략이에요. 가게·역은 오픈스트리트맵 기준이라 시골·섬은 빠졌을 수 있어요.<br>· 값과 빈 밤은 12/5 저녁·밤 기준이에요. 예약 전에 에어비앤비에서 다시 확인해 주세요.</p></details>`;
  $('#app').innerHTML=x}
 function renderDet(id){const h=D.H.find(z=>z.id===id);if(!h){renderDash();return}
  const ro=h.rt.map((r,i)=>`<div class="ro"><div class="h">${i?'다른 길 · ':''}${esc(r.ap)} 공항 → 숙소 ${esc(r.t)}</div><div class="d">${esc(r.legs)} · 갈아타기 ${r.tr}번 · 1인 ${r.yen.toLocaleString()}엔 · 2명 약 ${won(r.c2)}${r.dep?` · 12시 이후 첫 차 ${r.dep}`:''}</div>${r.warn?`<div class="w">${esc(r.warn)}</div>`:''}</div>`).join('');
