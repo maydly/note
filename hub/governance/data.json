@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-07T00:10:06.779782",
+  "updated": "2026-12-11T00:10:06.581527",
   "log": [
+    {
+      "id": "biweekly-20261211",
+      "type": "biweekly",
+      "date": "2026-12-11",
+      "status": "warn",
+      "summary": "동기화 이상 1건 · 에이전트 16개"
+    },
     {
       "id": "weekly-20261207",
       "type": "weekly",
