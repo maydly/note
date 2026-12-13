@@ -257,6 +257,21 @@ textarea.memo:focus{outline:2px solid #b8d4c1;outline-offset:0;background:#fff}
 .nw.no{color:#a5432f}.nw.no::before{background:#c2564b}
 .rkfull .rg4,.rkfull .ck,.rkfull .rkm2,.rkfull .rksum,.rkfull .rkim{opacity:.45}
 .nwb{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;margin:10px 0 8px;font-size:13.5px;line-height:1.6}.nwb>b{font-size:14px}.nwb p{margin:3px 0 0}.nwb b.g{color:var(--gd)}.nwb a{color:var(--gd);font-weight:700;text-decoration:none}
+
+.bsx{background:#fff;border:2px solid var(--gd);border-radius:10px;padding:12px 14px 10px;margin:12px 0}
+.bsn{font-size:13.5px;color:var(--sub);margin:4px 0 8px}.bsn b{color:var(--gd)}
+.bso{background:#f5f8f3;border-radius:8px;padding:10px 12px;margin:6px 0 4px}
+.bsh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.bsh b{font-size:17px;font-weight:800}.bsh span{font-size:13px;color:var(--sub)}.bsh em{font-style:normal;font-weight:800;color:var(--gd);font-size:14.5px;flex-basis:100%}
+.bsl{list-style:none;padding:0;margin:6px 0}.bsl li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.bsl li:last-child{border-bottom:0}
+.bl1{min-width:0;font-size:14px;line-height:1.45;word-break:keep-all}.bl1 span{display:block;font-size:12.5px;color:var(--sub)}.bl1 span.bx{color:var(--ink)}
+.bl2{flex:none;text-align:right;font-size:14px;line-height:1.5}.bl2 b{font-weight:800;display:block}.bl2 a{color:var(--gd);font-weight:700;text-decoration:underline;font-size:13px;display:inline-block;padding:4px 0 0 4px}
+.bsp{font-size:12.5px;color:var(--sub);line-height:1.55;margin:6px 0 0;word-break:keep-all}
+.bsrows>li{flex-wrap:wrap;padding:10px 0}.bsrows>li.bsono{background:#f5f8f3;margin:0 -8px;padding:10px 8px;border-radius:8px}
+.bl2 small{display:block;font-size:11.5px;color:var(--sub);font-weight:400}.bl2 b.bt{color:var(--gd);font-size:15.5px}.bl2 b.bna{font-size:12.5px;color:var(--sub);font-weight:600}
+.bl2 a{display:block;padding:5px 0 0}
+.bsrows>li>.bl1{flex:1 1 0}.bsrows>li>.bl2{flex:0 0 auto;max-width:42%}
+.bcd{flex-basis:100%;margin:2px 0 0;font-size:12px;color:var(--sub)}
+.bsd{flex-basis:100%;margin-top:6px}.bsd summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--gd);padding:6px 0;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -284,6 +299,7 @@ function oldShop(h){const o=h.old;if(!o||!o.shop)return '';const s=o.shop;const 
 function oldAsk(h){const o=h.old;if(!o||!o.ask.length)return '';return `<div class="box old"><h3>호스트에게 물을 것<small>11월 판</small></h3><ul>${o.ask.map(a=>`<li>· ${esc(a)}</li>`).join('')}</ul></div>`}
 function renderPlans(){if(!D.PL||!D.PL.length)return '';return `<details class="nx"><summary>지난번 짠 나눠 묵기 조합 ${D.PL.length}가지<span>11월 판에서 이어 옴 · 눌러서 펼치기</span></summary><p class="legend">값은 11/29~30에 본 2명 총액이에요. 묵는 곳마다 오늘(12/5) 다시 본 빈 밤을 붙였어요. 가노야 조합은 다음 여행 때 볼 곳으로 옮겼어요. 집 이름을 누르면 그 집 자세히 보기.</p>${D.PL.map(p=>`<div class="pln"><div class="plh"><b>${esc(p.t)}</b><span>${esc(p.sub)} · ${esc(p.tag)} · 2명 ${esc(p.pm)}(11/29~30)</span></div><ul>${p.legs.map(l=>`<li>${l.id?`<a href="#h=${l.id}" onclick="return openH('${l.id}')">${esc(l.nm)}</a>${stTagId(l.id)}`:`<b>${esc(l.nm)}</b>`} · ${esc(l.d)} · ${l.n}박 ${esc(l.pm)}<br><span class="${l.c}">${esc(l.st)}</span></li>`).join('')}</ul><p>${esc(p.why)}</p><p><b>새해</b> ${esc(p.ny)}</p><p class="og"><b>좋은 점</b> ${esc(p.good)}</p><p class="ow"><b>걸리는 점</b> ${esc(p.warn)}</p></div>`).join('')}</details>`}
 // ── 고르기(우선 · 최종 · 탈락) — 이 기기 기록이 원본, 로그인하면 둘이 같이 보는 문서에 합치기만 ──
+const BASE={"ono": {"legs": [{"id": "38076937", "nm": "원룸 A 상쾌한 바다", "d": "12/29 1박", "ci": "2026-12-29", "co": "2026-12-30", "p": 59190, "bed": "이층 침대 2개 · 이름과 달리 바다는 안 보여요", "why": "11월 8점"}, {"id": "38077156", "nm": "원룸 B", "d": "12/30~1/2 3박", "ci": "2026-12-30", "co": "2027-01-02", "p": 157840, "bed": "침실 1 · 침대 2개 · 3층이라 짐 들고 계단", "why": "11월 8점 · 거점"}, {"id": "38077888", "nm": "오노미치 아파트", "d": "1/2~1/6 4박", "ci": "2027-01-02", "co": "2027-01-06", "p": 210453, "bed": "침대 2개", "why": "12/5 고름"}], "air": 637706, "tr": 180072, "tot": 1245261}, "rows": [{"id": "38077156", "nm": "오노미치 · 같은 건물 세 집", "area": "히로시마현 오노미치시 · 센코지 로프웨이 2분 · 편의점 2분", "ap": "다카마쓰", "apt": "3시간 7분", "p3": 157840, "tot": 1245261, "cond": "세 집 8박 + 항공·교통", "ext": "앞뒤도 같은 건물 · 12/29 원룸 A 5.9만 · 1/2~1/6 아파트 21.0만 · 방 옮기기 2번", "note": "", "inb": false, "ono": 1}, {"id": "921979759460039033", "nm": "다카마쓰 단독주택", "area": "가가와현 다카마쓰시 동쪽", "note": "", "p3": 258956, "ext": "앞뒤 같은 집 · 12/29부터 33.7만(4박) · 1/6까지 50.6만(7박)", "ap": "다카마쓰", "apt": "1시간 29분", "inb": true, "tot": 1274109, "cond": "1/6까지 이 집 + 12/29 호텔 1박 + 항공·교통", "ono": 0}, {"id": "902693776053460669", "nm": "야바케이 산속 옛집", "area": "오이타현 나카쓰시 혼야바케이", "note": "", "p3": 369936, "ext": "앞뒤 같은 집 · 1/6까지 69.1만(7박)", "ap": "기타큐슈", "apt": "2시간 19분", "inb": true, "tot": 1500480, "cond": "1/6까지 이 집 + 12/29 호텔 1박 + 항공·교통", "ono": 0}, {"id": "1528659479353517729", "nm": "시라이시섬 주택", "area": "오카야마현 가사오카시 시라이시섬", "note": "", "p3": 276220, "ext": "앞뒤 같은 집 · 12/29부터 33.5만(4박) · 1/6까지 51.3만(7박)", "ap": "오카야마", "apt": "3시간 22분", "inb": true, "tot": 1559688, "cond": "1/6까지 이 집 + 12/29 호텔 1박 + 항공·교통", "ono": 0}, {"id": "1610599008846912814", "nm": "마루가메 앞바다 섬 정원 옛집", "area": "가가와현 마루가메시 히로시마섬(히로시마시와 다른 곳)", "note": "", "p3": 448651, "ext": "앞뒤 같은 집 · 12/29부터 57.7만(4박) · 1/6까지 87.8만(7박)", "ap": "다카마쓰", "apt": "2시간 40분", "inb": true, "tot": 1658284, "cond": "1/6까지 이 집 + 12/29 호텔 1박 + 항공·교통", "ono": 0}, {"id": "1589414946237299757", "nm": "고쓰 자연 속 주택", "area": "시마네현 고쓰시", "note": "", "p3": 401176, "ext": "앞뒤 같은 집 · 1/6까지 80.5만(7박)", "ap": "요나고", "apt": "3시간", "inb": true, "tot": 1670670.0, "cond": "1/6까지 이 집 + 12/29 호텔 1박 + 항공·교통", "ono": 0}, {"id": "1499823631863609527", "nm": "가노야 바다 앞 방갈로", "area": "가고시마 가노야 · 방 하나, 욕실은 같이 씀", "note": "11/22 둘이 고른 1순위 · 11/25 갇혀 있을까 봐 이번엔 패스", "p3": 213740, "ext": "앞뒤 같은 집 · 12/29부터 28.3만(4박) · 1/6까지 43.8만(7박)", "ap": "", "apt": "", "inb": false, "tot": 0, "cond": "항공·공항 교통을 아직 안 알아봐서 계산 안 함", "ono": 0}, {"id": "955651014065098174", "nm": "다부세 바닷가 옛 민박 별채", "area": "야마구치현 다부세정", "note": "", "p3": 440717, "ext": "앞뒤 같은 집 · 12/29부터 56.8만(4박)", "ap": "히로시마", "apt": "2시간 29분", "inb": true, "tot": 0, "cond": "1/2 뒤 숙소를 아직 안 붙여서 계산 안 함", "ono": 0}, {"id": "1787436354206772403", "nm": "가노야 해변 앞 집 전체", "area": "가고시마 가노야", "note": "내가 찾은 집", "p3": 777689, "ext": "앞뒤 같은 집 · 12/29부터 102.3만(4박) · 1/6까지 180.0만(7박)", "ap": "", "apt": "", "inb": false, "tot": 0, "cond": "항공·공항 교통을 아직 안 알아봐서 계산 안 함", "ono": 0}], "full": ["사세보 바다 전망 메조넷", "구마모토 시내 아파트", "구마모토 옛집 메조넷", "아마쿠사 사키쓰 마을 집", "이부스키 베이스", "오노미치 아파트", "이마바리 코지 벨로", "히카리 바닷가 전통가옥", "가이즈카 전통 가옥", "마에바시 아파트 MYOUGI", "시모나다 바닷가 집", "오시마 어촌 마을 집", "야시마 산기슭 옛집", "센난 쇼와 옛집 NAGISA", "구마모토 스이젠지 공원 옆 집", "벳푸만 전망 방", "오노미치 원룸 A", "지바 바닷가 옛 민가", "삿포로 시로이시 이불 방", "오사카 탄뽀뽀하우스 303", "오사카 탄뽀뽀하우스 301"], "gone": ["후쿠오카 니시구 아파트", "시모노세키 고구시 옛집 와노야", "에타지마 단체 숙소", "구레 타이니 하우스 젠", "세이요 어항 위 2층 방", "고고시마 섬 집", "혼지마 150년 민가 방", "다카마쓰 바닷가 원룸", "하마다 고쿠후 해변 숙소", "하마다 선셋 힐스 발코니 방", "오노미치 언덕 빌라", "가노야 창가 바다 방", "이토시마 별채", "오사카 다이코쿠초 일본식 단독주택"], "nok": 9, "nall": 44};
 const MK='maydly_yearend2612_mark',NAME={mj:'명진',sb:'수빈'},SL={pri:'우선',fin:'최종',out:'탈락','':'후보'};
 const MSG={pri:'우선 후보로 올렸어요',fin:'최종으로 정했어요',out:'탈락으로 옮겼어요','':'후보로 돌려놨어요'};
 function ldm(){try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return {}}}
@@ -367,6 +383,23 @@ const NBS=[['set','해넘이'],['rise','해돋이'],['shop','가게'],['ss','2nd
 function nbGuide(L){const on=new Set(L.map(h=>h.id)),q=NBQ.filter(r=>r[1].some(id=>on.has(id)));if(!q.length)return '';
  return `<div class="nbq"><b>이런 걸 먼저 원하면</b>${q.map(r=>`<p>${esc(r[0])} → ${r[1].filter(id=>on.has(id)).map(id=>{const h=D.H.find(z=>z.id===id);return `<a href="#h=${id}" onclick="return openH('${id}')">${esc(h.nm)}</a>`}).join(' · ')}</p>`).join('')}</div>`}
 function ctot(h){return h.cost?h.cost.tot:0}
+function abUrl(id,ci,co){return `https://www.airbnb.co.kr/rooms/${id}?adults=2&check_in=${ci}&check_out=${co}`}
+function baseBox(){const o=BASE.ono,hs=o.legs.reduce((a,l)=>a+l.p,0);
+ const leg=l=>`<li><div class="bl1"><b>${esc(l.d)}</b> ${esc(l.nm)} <span>${esc(l.bed)} · ${esc(l.why)}</span></div><div class="bl2"><b>${won(l.p)}</b> <a href="${abUrl(l.id,l.ci,l.co)}" target="_blank" rel="noopener">예약 ›</a></div></li>`;
+ const onoMore=`<details class="bsd"><summary>오노미치 세 집 · 비행기 · 해돋이 자세히</summary>
+<ul class="bsl">${o.legs.map(leg).join('')}</ul>
+<div class="ck"><span>집 8박 <b>${won(hs)}</b></span><span>항공·짐 <b>${won(o.air)}</b></span><span>공항 교통 <b>${won(o.tr)}</b></span></div>
+<p class="bsp">비행기는 다카마쓰 공항으로(12/29 에어서울 08:45 → 10:30 · 1/6 진에어 16:50) · 공항 11:10 버스 → 기차 갈아타기 2번 → 오노미치 14:17 · 1인 5,490엔 · 히로시마 공항은 1시간 10분이지만 2명 항공만 94.4만이라 뺐어요</p>
+<p class="bsp">새해 해돋이 = 센코지 공원(집 앞 로프웨이 · 1/1은 아침 6:30 특별 운행 · 해 뜨는 때 7:10쯤) · 12/31 해넘이 = 같은 공원 전망대에서 바다·섬 쪽 노을(해가 바다에 잠기는 자리는 아님) · 상점가 카페</p>
+<p class="bsp">원룸 두 곳 다 낮은 탁자뿐이라 둘이 일할 높은 탁자는 없어요(11월 확인)</p></details>`;
+ const row=b=>`<li${b.ono?' class="bsono"':''}><div class="bl1"><b>${esc(b.nm)}</b><span>${esc(b.area)}${b.note?' · '+esc(b.note):''}</span><span>${b.ap?esc(b.ap)+' 공항에서 '+esc(b.apt):'공항·가는 길 아직 안 알아봄'}</span><span class="bx">${esc(b.ext)}</span></div>
+<div class="bl2"><small>3박</small><b>${won(b.p3)}</b>${b.tot?`<small>8박 여행 합계</small><b class="bt">${won(b.tot)}</b>`:`<small>합계</small><b class="bna">계산 안 함</b>`}<a href="${abUrl(b.id,'2026-12-30','2027-01-02')}" target="_blank" rel="noopener">3박 예약 ›</a>${b.inb?`<a href="#h=${b.id}" onclick="return openH('${b.id}')">자세히</a>`:''}</div>
+<p class="bcd">${b.tot?'합계 = ':''}${esc(b.cond)}${b.tot?' · 2명':''}</p>${b.ono?onoMore:''}</li>`;
+ return `<div class="bsx" id="basebox"><div class="rkt">거점 12/30~1/2<span>이 3박이 되는 곳 = 여행지 · 앞뒤는 호텔이나 다른 집 · 12/14 확인</span></div>
+<p class="bsn">모은 집 ${BASE.nall}곳 중 이 3박이 비어 있는 곳 <b>${BASE.nok}곳</b> · 8박 여행 합계가 싼 순, 합계를 못 낸 곳은 맨 아래</p>
+<ul class="bsl bsrows">${BASE.rows.map(row).join('')}</ul>
+<details class="nx" style="margin-top:6px"><summary>이 3박이 안 되는 곳 ${BASE.nall-BASE.nok}곳<span>눌러서 펼치기</span></summary><p class="legend"><b>찼음 ${BASE.full.length}곳</b> · ${BASE.full.map(esc).join(' · ')}</p><p class="legend"><b>2월로도 검색에 안 나옴 ${BASE.gone.length}곳</b>(달력이 닫혔거나 내려갔을 수 있어요) · ${BASE.gone.map(esc).join(' · ')}</p></details>
+<p class="legend" style="margin-top:6px">값은 12/14 에어비앤비 공개 검색(2명 총액) · 항공은 구글 항공권 12/14(짐 15kg 포함) · 해돋이·로프웨이는 오노미치시·로프웨이 공식 안내 · 예약 화면에서 날짜·값을 한 번 더 확인해 주세요</p></div>`}
 function bookUrl(h){const n=h.now;return `https://www.airbnb.co.kr/rooms/${h.id}?adults=2&check_in=${n.ci}&check_out=${n.co}`}
 function nowTag(h,nl){const n=h.now;if(!n)return '';
  if(n.st==='ok')return `<div class="nw ok">지금 비어 있어요 · ${n.d} ${won(n.p)} · 12/14 확인${nl?'':` <a href="${bookUrl(h)}" target="_blank" rel="noopener">에어비앤비에서 예약 ›</a>`}</div>`;
@@ -478,7 +511,7 @@ function nbShopBox(h){const n=h.nb;const cv=n.cvt?esc(n.cvt):n.cv.map(c=>`${esc(
   +`<div class="box"><h3>2nd STREET · 스탠다드<small>숙소에서 가는 길</small></h3><ul>${n.st.map(x=>`<li><b>${esc(x.k)}</b> ${esc(x.nm)} <small style="color:var(--sub)">직선 ${x.km}km</small><br><span style="font-size:13px;color:var(--sub)">${esc(x.how)}</span> <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--gd)">지도</a></li>`).join('')}</ul>${n.stnote?`<p class="legend" style="margin-top:4px">${esc(n.stnote)}</p>`:''}<p class="legend" style="margin-top:4px">전차·버스 시간은 12/30 오전 야후 환승 검색 기준이에요.</p></div>`}
 function renderDash(){const LEG=`<p class="legend">빈 밤 칸<i style="background:#d6ead8"></i>비어 있음 확인<i style="background:#eceeea"></i>찼거나 그 날짜로는 안 나옴<i style="background:#fff;outline:2px solid #e3a84a;outline-offset:-2px"></i>12/31 밤 · 칸은 12/29~1/5 밤 · 집을 누르면 사진·날짜별 값·가는 길</p>`;
  const C=cands().length,R0=D.H.filter(h=>!stOf(h.id)).length;
- let x=head()+rankBox()+`<div class="lh" id="listtop"><b>${C?'나머지 후보':'후보'} ${C?R0:D.H.filter(h=>stOf(h.id)!=='out').length}곳</b>${C?`<span>우선 ${C}곳은 위 최종 정하기 칸에 있어요</span>`:''}</div>`+bar('dash');
+ let x=head()+baseBox()+rankBox()+`<div class="lh" id="listtop"><b>${C?'나머지 후보':'후보'} ${C?R0:D.H.filter(h=>stOf(h.id)!=='out').length}곳</b>${C?`<span>우선 ${C}곳은 위 최종 정하기 칸에 있어요</span>`:''}</div>`+bar('dash');
  if(VIEW==='period'){x+=LEG+renderPeriod()+renderOut();x+=oldNote();$('#app').innerHTML=x;return}
  if(VIEW==='table')x+=renderTable();
  else{const S=secs((SORT==='g'?D.H:sorted()).filter(h=>stOf(h.id)!=='out'));
