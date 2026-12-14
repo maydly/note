@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>우리 가족 · 넘겨 보기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff;color:#111;font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%;overflow:hidden}
+#app{position:fixed;inset:0;max-width:520px;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.prog{position:absolute;top:calc(10px + env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:4px;z-index:5}
+.prog i{flex:1;height:2px;background:#e2e2e2;position:relative;overflow:hidden}
+.prog i b{position:absolute;inset:0;background:#111;transform-origin:left;transform:scaleX(0)}
+.prog i.done b{transform:scaleX(1)}
+.top{position:absolute;top:calc(22px + env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:5;font-size:14px}
+.top .who{font-weight:500}
+.top .who span{color:#8a8a8a;font-weight:400;margin-left:6px}
+.top button{border:0;background:none;font:inherit;font-size:14px;color:#111;cursor:pointer;padding:6px 0 6px 10px}
+.slide{position:absolute;inset:0;padding:calc(58px + env(safe-area-inset-top)) 0 calc(74px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-start;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.ph{width:100%;aspect-ratio:4/5;overflow:hidden;background:#f1f1f1;max-height:62dvh}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 6s ease-out}
+.slide.on .ph img{transform:scale(1)}
+.ph.wide{aspect-ratio:3/2}
+.txt{padding:20px 22px 0}
+.txt h1{font-size:44px;font-weight:300;letter-spacing:-.03em;line-height:1.1}
+.txt h2{font-size:24px;font-weight:400;letter-spacing:-.02em;line-height:1.35}
+.txt p{margin-top:8px;font-size:15.5px;color:#555;line-height:1.65}
+.txt .meta{margin-top:10px;font-size:15px;color:#555}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.slide.mid{justify-content:center}
+.quote{padding:0 26px}
+.quote p{font-size:28px;font-weight:300;line-height:1.45;letter-spacing:-.02em}
+.quote span{display:block;margin-top:18px;font-size:15px;color:#666}
+.vid{position:relative}
+.vid .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer}
+.vid .play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vid .len{position:absolute;right:12px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.btns{padding:22px 22px 0;display:grid;gap:8px}
+.btns a{display:block;padding:15px;text-align:center;font-size:15.5px;text-decoration:none;color:#111;border:1px solid #111}
+.btns a.k{background:#111;color:#fff}
+.credit{padding:16px 22px 0;font-size:11px;color:#aaa;line-height:1.6}
+.tapL,.tapR{position:absolute;top:60px;bottom:74px;z-index:3}
+.tapL{left:0;width:32%}.tapR{right:0;width:68%}
+.foot{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 16px calc(12px + env(safe-area-inset-bottom));font-size:15px}
+.foot button{border:0;background:none;font:inherit;font-size:15px;color:#111;padding:8px 4px;cursor:pointer;min-width:70px;text-align:left}
+.foot button:last-child{text-align:right}
+.foot button:disabled{color:#c8c8c8}
+.foot .mid{font-size:12px;color:#999}
+.hint{position:absolute;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#777;z-index:4;transition:opacity .4s}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;font-size:13.5px;padding:10px 16px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.slide a,.slide button{position:relative;z-index:6}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="prog" id="prog"></div>
+  <div class="top"><div class="who">우리 가족<span>2026. 12</span></div><button id="auto" type="button">자동 넘김 끄기</button></div>
+
+  <section class="slide">
+    <div class="ph"><img src="img2/trio.jpg" alt=""></div>
+    <div class="txt"><h1>우리 가족</h1><div class="meta">2026년 12월 · 사진 24장 · 영상 1개</div></div>
+  </section>
+  <section class="slide">
+    <div class="ph wide"><img src="img2/group.jpg" alt=""></div>
+    <div class="txt"><h2>다 같이</h2><p>넷이 한 번에 웃은 건 이 한 장뿐이에요.</p></div>
+  </section>
+  <section class="slide">
+    <div class="pair"><img src="img2/piggy.jpg" alt=""><img src="img2/plane.jpg" alt=""></div>
+    <div class="txt"><h2>아빠 차지</h2><p>업어 주고, 태워 주고. 오늘은 아빠가 제일 바빴어요.</p></div>
+  </section>
+  <section class="slide">
+    <div class="ph"><img src="img2/hug.jpg" alt=""></div>
+    <div class="txt"><h2>찍기 전, 쉬는 시간</h2><p>제일 좋은 사진은 늘 쉬는 시간에 나와요.</p></div>
+  </section>
+  <section class="slide">
+    <div class="ph wide vid"><img src="img2/reach.jpg" alt=""><button class="play" type="button" data-toast="목업이라 영상은 없어요" aria-label="영상 보기"></button><span class="len">0:42</span></div>
+    <div class="txt"><h2>찍던 날</h2><p>사진 사이사이 찍어 둔 짧은 영상. 소리도 같이 나와요.</p></div>
+  </section>
+  <section class="slide">
+    <div class="ph"><img src="img2/swing.jpg" alt=""></div>
+    <div class="txt"><h2>한 번만 더</h2><p>열 번은 더 했어요.</p></div>
+  </section>
+  <section class="slide mid">
+    <div class="quote"><p>엄마 웃는 사진이<br>제일 좋아요.</p><span>막내가 남긴 말</span></div>
+  </section>
+  <section class="slide">
+    <div class="ph wide"><img src="img2/walk.jpg" alt=""></div>
+    <div class="txt"><h2>다음에 또 같이</h2></div>
+    <div class="btns"><a class="k" href="#" data-toast="목업이라 받기는 없어요">원본 사진 받기</a><a href="#" id="again">처음부터 다시 보기</a></div>
+    <div class="credit">목업용 예시 사진: StockSnap (CC0). 실제 앨범에는 우리 가족사진이 들어가요.</div>
+  </section>
+
+  <div class="tapL" id="tapL"></div><div class="tapR" id="tapR"></div>
+  <div class="hint" id="hint">화면 오른쪽을 누르면 다음 장으로 넘어가요</div>
+  <div class="foot"><button id="bPrev" type="button">‹ 이전</button><span class="mid">목업 · 예시 사진</span><button id="bNext" type="button">다음 ›</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var S=[].slice.call(document.querySelectorAll('.slide')),prog=document.getElementById('prog'),i=0,autoOn=true,T=5200,start=0,raf,held=false,pausedAt=0;
+prog.innerHTML=S.map(function(){return '<i><b></b></i>'}).join('');
+var bars=[].slice.call(prog.children);
+function show(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+  bars.forEach(function(b,k){b.classList.toggle('done',k<i);b.firstChild.style.transform=k<i?'scaleX(1)':'scaleX(0)'});
+  document.getElementById('bPrev').disabled=i===0;document.getElementById('bNext').disabled=i===S.length-1;
+  start=performance.now();pausedAt=0;
+}
+function tick(now){
+  if(autoOn&&!held&&i<S.length-1){
+    var p=Math.min(1,(now-start)/T);bars[i].firstChild.style.transform='scaleX('+p+')';
+    if(p>=1)show(i+1);
+  }else if(held){start+=now-(pausedAt||now);}
+  pausedAt=held?now:0;
+  raf=requestAnimationFrame(tick);
+}
+function next(){hideHint();show(i+1)}if((location.hash||"").length>1)setTimeout(hideHint,0);function prev(){show(i-1)}
+function hideHint(){document.getElementById('hint').style.opacity=0}
+document.getElementById('tapR').onclick=next;document.getElementById('tapL').onclick=prev;
+document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;
+document.getElementById('auto').onclick=function(){autoOn=!autoOn;this.textContent=autoOn?'자동 넘김 끄기':'자동 넘김 켜기';if(!autoOn)bars[i].firstChild.style.transform='scaleX(0)';start=performance.now()};
+document.getElementById('again').onclick=function(e){e.preventDefault();show(0)};
+var app=document.getElementById('app'),sx=null;
+app.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;held=true},{passive:true});
+app.addEventListener('touchend',function(e){held=false;if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){dx<0?next():prev()}sx=null});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+var toast=document.getElementById('toast'),tt;
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toast]');if(!b)return;e.preventDefault();toast.textContent=b.dataset.toast;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1600)});
+var h=parseInt((location.hash||'').slice(1),10);show(h?h-1:0);
+if(location.search.indexOf('still')>=0)autoOn=false;
+raf=requestAnimationFrame(tick);
+</script>
+</body>
+</html>

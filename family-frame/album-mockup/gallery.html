@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>우리 가족 · 갤러리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{background:#fff;color:#111;font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto}
+header.hero{padding:calc(40px + env(safe-area-inset-top)) 20px 26px}
+.hero .d{font-size:14px;color:#777;letter-spacing:.02em}
+.hero h1{margin-top:10px;font-size:46px;font-weight:300;letter-spacing:-.035em;line-height:1.08}
+.hero .meta{margin-top:12px;font-size:15px;color:#555}
+.cover img{display:block;width:100%;height:auto}
+.tabs{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid #ececec}
+.tabs .in{display:flex;gap:22px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;padding:15px 0 13px;font-size:15px;color:#888;text-decoration:none;border-bottom:2px solid transparent}
+.tabs a.on{color:#111;border-bottom-color:#111}
+.sec{padding:38px 0 6px}
+.sec .h{padding:0 20px 14px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h2{font-size:22px;font-weight:400;letter-spacing:-.02em}
+.sec .n{font-size:13.5px;color:#888}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.grid figure{position:relative;cursor:zoom-in;overflow:hidden;background:#f1f1f1}
+.grid figure img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .5s}
+.grid figure.w{grid-column:1/-1}
+.grid figure.w img{aspect-ratio:3/2}
+@media (hover:hover){.grid figure:hover img{transform:scale(1.02)}}
+@media (min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.grid figure.w{grid-column:span 2}.grid figure.w img{aspect-ratio:auto;height:100%}}
+.vid{position:relative;cursor:pointer}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vid .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92)}
+.vid .play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vid .len{position:absolute;right:12px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.vcap{padding:10px 20px 0;font-size:14.5px;color:#666}
+.words{padding:0 20px}
+.words li{list-style:none;padding:18px 0;border-top:1px solid #ececec}
+.words li:last-child{border-bottom:1px solid #ececec}
+.words p{font-size:18px;font-weight:300;line-height:1.6}
+.words span{display:block;margin-top:6px;font-size:14px;color:#888}
+.end{padding:46px 20px calc(110px + env(safe-area-inset-bottom))}
+.end .btn{display:block;padding:16px;text-align:center;font-size:15.5px;text-decoration:none;color:#fff;background:#111}
+.end .btn.o{background:#fff;color:#111;border:1px solid #111;margin-top:8px}
+.end .s{margin-top:22px;font-size:14px;color:#777;line-height:1.75}
+.end .credit{margin-top:14px;font-size:11px;color:#aaa}
+.mk{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;color:#777;background:rgba(255,255,255,.92);padding:6px 12px;border:1px solid #e6e6e6;z-index:9;white-space:nowrap}
+/* 크게 보기 */
+#lb{position:fixed;inset:0;z-index:40;background:#fff;display:none;flex-direction:column}
+#lb.on{display:flex}
+#lb .lt{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;font-size:14.5px}
+#lb .lt span{color:#777;font-variant-numeric:tabular-nums}
+#lb .lt button{border:0;background:none;font:inherit;font-size:15px;color:#111;cursor:pointer;padding:6px 0 6px 12px}
+#lb .stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#lb .stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;transition:opacity .25s}
+#lb .lf{display:flex;justify-content:space-between;align-items:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
+#lb .lf button,#lb .lf a{border:0;background:none;font:inherit;font-size:15.5px;color:#111;cursor:pointer;padding:8px 4px;text-decoration:none}
+#lb .lf a{border-bottom:1px solid #111;padding:2px 0}
+#lb .lf button:disabled{color:#ccc}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;font-size:13.5px;padding:10px 16px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="d">2026. 12</div>
+    <h1>우리 가족</h1>
+    <div class="meta">사진 24장 · 영상 1개</div>
+  </header>
+  <div class="cover"><img src="img2/group.jpg" alt=""></div>
+
+  <nav class="tabs"><div class="in" id="tabs">
+    <a href="#all" class="on">다 같이</a><a href="#two">둘이서, 셋이서</a><a href="#play">웃다가</a><a href="#film">영상</a><a href="#words">남긴 말</a>
+  </div></nav>
+
+  <section class="sec" id="all">
+    <div class="h"><h2>다 같이</h2><span class="n">4장</span></div>
+    <div class="grid">
+      <figure class="w"><img src="img2/picnic.jpg" alt=""></figure>
+      <figure><img src="img2/four.jpg" alt=""></figure>
+      <figure><img src="img2/kids.jpg" alt=""></figure>
+      <figure class="w"><img src="img2/dog.jpg" alt=""></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="two">
+    <div class="h"><h2>둘이서, 셋이서</h2><span class="n">4장</span></div>
+    <div class="grid">
+      <figure><img src="img2/trio.jpg" alt=""></figure>
+      <figure><img src="img2/piggy.jpg" alt=""></figure>
+      <figure class="w"><img src="img2/close.jpg" alt=""></figure>
+      <figure class="w"><img src="img2/plane.jpg" alt=""></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="play">
+    <div class="h"><h2>웃다가</h2><span class="n">4장</span></div>
+    <div class="grid">
+      <figure class="w"><img src="img2/hug.jpg" alt=""></figure>
+      <figure><img src="img2/swing.jpg" alt=""></figure>
+      <figure><img src="img2/bubble.jpg" alt=""></figure>
+      <figure class="w"><img src="img2/walk.jpg" alt=""></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="film">
+    <div class="h"><h2>영상</h2><span class="n">0:42</span></div>
+    <div class="vid" data-toast="목업이라 영상은 없어요"><img src="img2/reach.jpg" alt=""><span class="play"></span><span class="len">0:42</span></div>
+    <div class="vcap">찍던 날, 사진 사이사이 찍어 둔 영상이에요.</div>
+  </section>
+
+  <section class="sec" id="words">
+    <div class="h"><h2>남긴 말</h2><span class="n">3개</span></div>
+    <ul class="words">
+      <li><p>다 같이 모인 게 얼마 만인지. 이 사진은 오래오래 보자.</p><span>큰아들</span></li>
+      <li><p>엄마 웃는 사진이 제일 좋아요.</p><span>막내</span></li>
+      <li><p>내년에도 이렇게 또 찍어요.</p><span>둘째</span></li>
+    </ul>
+  </section>
+
+  <div class="end">
+    <a class="btn" href="#" data-toast="목업이라 받기는 없어요">원본 사진 전부 받기</a>
+    <a class="btn o" href="#top" id="toTop">맨 위로</a>
+    <div class="s">사진은 원본 그대로 폰이나 컴퓨터에 받아 두세요.<br>만든 사람 · 명진</div>
+    <div class="credit">목업용 예시 사진: StockSnap (CC0). 실제 앨범에는 우리 가족사진이 들어가요.</div>
+  </div>
+</div>
+<div class="mk">목업 · 예시 사진 · 사진을 누르면 크게 보여요</div>
+
+<div id="lb">
+  <div class="lt"><span id="cnt"></span><button id="close" type="button">닫기 ✕</button></div>
+  <div class="stage" id="stage"><img id="big" alt=""></div>
+  <div class="lf"><button id="lp" type="button">‹ 이전</button><a href="#" data-toast="목업이라 받기는 없어요">이 사진 받기</a><button id="ln" type="button">다음 ›</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var figs=[].slice.call(document.querySelectorAll('.grid figure')),lb=document.getElementById('lb'),big=document.getElementById('big'),k=0;
+function open(n){k=Math.max(0,Math.min(figs.length-1,n));big.src=figs[k].querySelector('img').src;document.getElementById('cnt').textContent=(k+1)+' / '+figs.length;document.getElementById('lp').disabled=k===0;document.getElementById('ln').disabled=k===figs.length-1;lb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('on');document.body.style.overflow=''}
+figs.forEach(function(f,n){f.onclick=function(){open(n)}});
+document.getElementById('close').onclick=close;
+document.getElementById('lp').onclick=function(){open(k-1)};document.getElementById('ln').onclick=function(){open(k+1)};
+var sx=null,st=document.getElementById('stage');
+st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)open(k+(dx<0?1:-1));sx=null});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='ArrowRight')open(k+1);if(e.key==='ArrowLeft')open(k-1);if(e.key==='Escape')close()});
+document.getElementById('toTop').onclick=function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
+// 지금 보는 묶음 표시
+var tabs=[].slice.call(document.querySelectorAll('#tabs a')),secs=tabs.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function mark(){var y=window.scrollY+120,on=0;secs.forEach(function(s,n){if(s.offsetTop<=y)on=n});tabs.forEach(function(a,n){a.classList.toggle('on',n===on)});var bx=document.getElementById('tabs');bx.scrollLeft=Math.max(0,tabs[on].offsetLeft-20)}
+var mt;window.addEventListener('scroll',function(){clearTimeout(mt);mt=setTimeout(mark,80)},{passive:true});
+var toast=document.getElementById('toast'),tt;
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toast]');if(!b)return;e.preventDefault();toast.textContent=b.dataset.toast;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1600)});
+if(location.hash==='#lb')open(0);
+</script>
+</body>
+</html>

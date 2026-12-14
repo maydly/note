@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>우리 가족 · 한 편의 글</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111;font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+.col{max-width:620px;margin:0 auto;padding:0 24px}
+.open{padding:calc(56px + env(safe-area-inset-top)) 0 34px}
+.open .d{font-size:13.5px;color:#888;letter-spacing:.04em}
+.open h1{margin-top:22px;font-size:34px;font-weight:300;line-height:1.38;letter-spacing:-.03em}
+.open .by{margin-top:22px;font-size:14.5px;color:#666}
+.full{max-width:980px;margin:0 auto}
+.full img{display:block;width:100%;height:auto}
+.cap{max-width:980px;margin:0 auto;padding:9px 24px 0;font-size:13px;color:#888;text-align:right}
+.para{padding:44px 0}
+.para p{font-size:17px;line-height:1.85;color:#333}
+.para p+p{margin-top:14px}
+.duo{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.duo img{display:block;width:100%;object-fit:cover}
+.duo .a{aspect-ratio:3/4}
+.duo .b{aspect-ratio:3/4}
+.big-q{padding:64px 0}
+.big-q p{font-size:30px;font-weight:300;line-height:1.45;letter-spacing:-.025em}
+.big-q span{display:block;margin-top:16px;font-size:14.5px;color:#777}
+.inset{max-width:980px;margin:0 auto;padding:0 24px 0 64px}
+.inset img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.vid{position:relative;max-width:980px;margin:0 auto;cursor:pointer}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vid .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92)}
+.vid .play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vid .len{position:absolute;right:12px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.strip{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.strip img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.end{padding:54px 0 calc(110px + env(safe-area-inset-bottom))}
+.end h2{font-size:30px;font-weight:300;letter-spacing:-.025em}
+.end .btn{display:block;margin-top:26px;padding:16px;text-align:center;font-size:15.5px;text-decoration:none;color:#fff;background:#111}
+.end .btn.o{background:#fff;color:#111;border:1px solid #111;margin-top:8px}
+.end .credit{margin-top:22px;font-size:11px;color:#aaa;line-height:1.6}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.mk{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;color:#777;background:rgba(255,255,255,.92);padding:6px 12px;border:1px solid #e6e6e6;z-index:9;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;font-size:13.5px;padding:10px 16px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="col open">
+  <div class="d">2026. 12 · 우리 가족</div>
+  <h1>토요일 오후 세 시,<br>동네 공원에서<br>넷이 같이 찍었어요.</h1>
+  <div class="by">사진 24장 · 영상 1개 · 엮은 사람 명진</div>
+</header>
+
+<div class="full rv"><img src="img2/group.jpg" alt=""></div>
+<div class="cap">다 같이</div>
+
+<div class="col para rv">
+  <p>약속보다 일찍 모였어요. 옷 색을 맞추자고 한 건 엄마, 끝까지 싫다던 건 아빠.</p>
+  <p>그래도 사진은 아빠가 제일 잘 나왔어요.</p>
+</div>
+
+<div class="duo rv"><img class="a" src="img2/piggy.jpg" alt=""><img class="b" src="img2/trio.jpg" alt=""></div>
+
+<div class="col big-q rv"><p>“엄마 웃는 사진이<br>제일 좋아요.”</p><span>막내가 남긴 말</span></div>
+
+<div class="full rv"><img src="img2/hug.jpg" alt=""></div>
+<div class="cap">찍기 전, 쉬는 시간</div>
+
+<div class="col para rv"><p>제일 좋은 사진은 쉬는 시간에 나와요. 카메라를 내려놓자 다들 진짜로 웃었어요.</p></div>
+
+<div class="strip rv"><img src="img2/swing_t.jpg" alt=""><img src="img2/bubble_t.jpg" alt=""><img src="img2/kids_t.jpg" alt=""></div>
+
+<div class="col para rv"><p>사진 사이사이 짧은 영상도 찍었어요. 소리까지 남아 있어요.</p></div>
+
+<div class="vid rv" data-toast="목업이라 영상은 없어요"><img src="img2/reach.jpg" alt=""><span class="play"></span><span class="len">0:42</span></div>
+<div class="cap">찍던 날 · 0:42</div>
+
+<div class="full rv"><img src="img2/walk.jpg" alt=""></div>
+
+<div class="col end rv">
+  <h2>다음에 또 같이.</h2>
+  <a class="btn" href="#" data-toast="목업이라 받기는 없어요">원본 사진 전부 받기</a>
+  <a class="btn o" href="#" id="toTop">처음부터 다시 읽기</a>
+  <div class="credit">목업용 예시 사진: StockSnap (CC0). 실제 앨범에는 우리 가족사진이 들어가요.</div>
+</div>
+<div class="mk">목업 · 예시 사진 · 아래로 내려 읽어요</div>
+<div class="toast" id="toast"></div>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+[].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+if(location.search.indexOf('still')>=0)[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in')});
+document.getElementById('toTop').onclick=function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
+var toast=document.getElementById('toast'),tt;
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toast]');if(!b)return;e.preventDefault();toast.textContent=b.dataset.toast;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1600)});
+</script>
+</body>
+</html>
