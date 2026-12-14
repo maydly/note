@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>디자인 공부 — 예쁨의 원리·색·포스터 스타일 — maydly Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../note.css">
+  <style>
+    .src { font-size: 13px; color: #6e6e73; margin-top: 12px; }
+    .src a { color: inherit; }
+    .ratio { display: flex; height: 64px; border-radius: 12px; overflow: hidden; margin: 6px 0 8px; border: 1px solid rgba(0,0,0,.08); }
+    .ratio span { display: flex; align-items: flex-end; padding: 6px 8px; font-size: 12px; font-weight: 700; }
+    .ratio-legend { font-size: 13px; color: #6e6e73; }
+    .compare td:first-child { white-space: nowrap; font-weight: 700; }
+    @media (max-width: 640px) {
+      .compare.poster tr:first-child { display: none; }
+      .compare.poster tr { display: block; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+      .compare.poster td { display: block; border: 0; padding: 2px 0; }
+      .compare.poster td:nth-child(2) { color: #6e6e73; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    누적 노트: 새 디자인 공부 거리는 이 페이지에 장을 하나 더 붙인다(새 페이지 금지).
+    장을 붙이면 nav-links 와 section id 를 맞추고, footer 날짜와 index.html 카드 설명을 고친다.
+    남의 게시물 글·사진·프롬프트 원문은 옮기지 않는다 — 제 말로 줄이고 원본 링크만.
+  -->
+  <div class="topbar">
+    <nav class="nav" aria-label="페이지 목차">
+      <div class="brand"><span class="brand-mark">←</span> <a href="../index.html" style="text-decoration:none">Study Archive</a></div>
+      <div class="nav-links">
+        <a href="#intro">개요</a>
+        <a href="#beauty">예쁨 8원리</a>
+        <a href="#ratio">색 비율</a>
+        <a href="#logo-color">로고 색</a>
+        <a href="#poster">포스터 8스타일</a>
+      </div>
+    </nav>
+  </div>
+
+  <header>
+    <div class="hero-copy">
+      <p class="eyebrow">Design · maydly</p>
+      <h1>디자인 공부<br>예쁨의 원리 · 색 · 포스터 스타일</h1>
+      <p class="lead">인스타·릴스에서 보고 “정리해 두자” 한 디자인 공부 거리를 한 곳에 쌓는 노트. 왜 예뻐 보이는지, 색은 어떻게 고르는지, 포스터는 어떤 틀로 만드는지.</p>
+      <div class="meta-row">
+        <span class="pill">원리</span>
+        <span class="pill">색</span>
+        <span class="pill">포스터</span>
+        <span class="pill">2026.12 기준</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro">
+      <div class="section-head">
+        <h2>이 노트를 읽고 나면</h2>
+        <p class="section-note">원본 게시물은 각 장 끝에 링크로 남겨 둠. 글은 내 말로 다시 정리.</p>
+      </div>
+      <ul class="checklist">
+        <li><span class="check">✓</span><span>“예쁘다”를 8가지 질문으로 나눠 스스로 점검할 수 있다.</span></li>
+        <li><span class="check">✓</span><span>마음에 드는 장면의 색을 “몇 가지 색 × 얼마만큼”으로 읽을 수 있다.</span></li>
+        <li><span class="check">✓</span><span>브랜드 색은 예쁨보다 “처음 받는 느낌”으로 고른다는 걸 기억한다.</span></li>
+        <li><span class="check">✓</span><span>사진 한 장으로 포스터를 만들 때 고를 수 있는 틀 8가지와, AI 티가 나지 않게 하는 공통 조건을 안다.</span></li>
+      </ul>
+    </section>
+
+    <section id="beauty">
+      <div class="section-head">
+        <h2>01 — “예쁘다”를 판단하는 8가지 원리</h2>
+        <p class="section-note">예쁘다는 느낌은 사람마다 다르지만, 대부분 아래 여덟 가지 중 몇 개가 잘 맞아떨어졌을 때 생긴다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card"><span class="tag green">1 균형</span><h3>무게가 한쪽으로 쏠리지 않았나</h3><p>크고 진한 것은 무겁게, 작고 옅은 것은 가볍게 보인다. 좌우가 똑같지 않아도 무게가 맞으면 안정적이다. 사진이라면 인물이 한쪽에 있을 때 반대쪽의 빛·소품이 무게를 받쳐 주는지 본다.</p></div>
+        <div class="card"><span class="tag teal">2 비례</span><h3>크기끼리의 관계가 알맞나</h3><p>제목과 본문, 사진과 여백, 인물과 배경의 크기 차이. 차이가 너무 작으면 밋밋하고, 너무 크면 하나만 보인다. 작은 비율 조정만으로 완성도가 확 달라진다.</p></div>
+        <div class="card"><span class="tag blue">3 조화</span><h3>서로 다른 것들이 한 분위기로 묶이나</h3><p>색·질감·글꼴·사진 톤이 따로 놀지 않고 하나의 무드를 만드는지. 하나하나 예쁜 것보다 함께 있을 때의 통일감이 먼저다.</p></div>
+        <div class="card"><span class="tag coral">4 대비</span><h3>차이로 눈길을 끄나</h3><p>크고 작음, 밝고 어두움, 굵고 가늚, 차갑고 따뜻함. 대비가 있어야 어디부터 볼지 정해진다. 다만 대비할 곳은 한두 군데로 아껴 쓴다.</p></div>
+        <div class="card"><span class="tag gold">5 리듬</span><h3>눈이 자연스럽게 흘러가나</h3><p>같은 요소가 간격을 두고 반복되거나, 크기가 점점 변하면 시선이 따라 움직인다. 화면을 넘겨 보는 캐러셀·갤러리에서도 장과 장 사이 리듬이 있다.</p></div>
+        <div class="card"><span class="tag violet">6 여백</span><h3>비워 둔 자리도 설계했나</h3><p>여백은 남은 공간이 아니라 주인공을 숨 쉬게 하는 공간이다. 빈 곳을 채우고 싶을 때가 오히려 덜어 낼 때인 경우가 많다.</p></div>
+        <div class="card"><span class="tag teal">7 형태</span><h3>모양 자체에 매력이 있나</h3><p>선의 굵기, 곡선과 직선, 덩어리의 실루엣. 글자를 지워도 모양만으로 기억에 남는지 본다. 인물 사진이라면 몸과 옷이 만드는 실루엣이 여기에 해당한다.</p></div>
+        <div class="card"><span class="tag coral">8 색채</span><h3>색끼리의 관계가 매력적인가</h3><p>한 색이 예쁜지보다 옆의 색과 어떻게 어울리는지. 몇 가지 색을 얼마만큼 쓰는지(다음 장)까지 함께 본다.</p></div>
+      </div>
+      <div class="callout teal" style="margin-top:14px;"><strong>핵심 —</strong> 여덟 가지를 다 지켜야 예쁜 건 아니다. 일부러 깨도 된다. 다만 “왜 예쁜지, 왜 깼는지”를 말할 수 있는 것이 감각이다.</div>
+      <p class="src">원본: <a href="https://www.instagram.com/reel/Dfgvxi3z4Gq/" target="_blank" rel="noopener">디자이너는 무엇을 보고 “예쁘다”고 판단할까 (hinidio 릴스)</a> — 디자인 스튜디오의 실제 작업물로 여덟 원리를 보여 주는 영상. 위 설명은 내 말로 다시 씀.</p>
+    </section>
+
+    <section id="ratio">
+      <div class="section-head">
+        <h2>02 — 색은 “비율”로 본다</h2>
+        <p class="section-note">같은 세 가지 색도 어느 색을 넓게 쓰느냐에 따라 전혀 다른 느낌이 된다.</p>
+      </div>
+      <div class="timeline">
+        <div class="step"><div class="step-num">1</div><div><h3>예쁘다고 느낀 장면 하나를 고른다</h3><p>영화 한 장면, 잘 꾸민 방, 마음에 든 옷차림. “예쁘다”에서 멈추지 말고 그 장면을 재료로 쓴다.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><h3>색을 3~5개만 뽑는다</h3><p>가장 넓은 색, 그다음 색, 작지만 눈에 띄는 색. 색 이름 대신 색 값(예: #6d4b51)으로 적어 두면 어디서든 똑같이 다시 쓸 수 있다.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><h3>얼마만큼 쓰였는지 본다</h3><p>넓게 깔린 “메인”, 받쳐 주는 “서브”, 조금만 쓰인 “포인트”. 막대로 그려 보면 한눈에 보인다.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div><h3>같은 비율로 옮겨 쓴다</h3><p>옷이면 코트·이너·가방, 방이면 벽·소파·쿠션, 화면이면 바탕·글자·버튼에 그 비율대로. 색만 따라 하지 말고 비율까지 따라 해야 그 장면의 느낌이 난다.</p></div></div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <span class="tag gold">예시</span>
+        <h3>maydly 브랜드 사이트를 비율로 읽으면</h3>
+        <div class="ratio" role="img" aria-label="바탕 약 70퍼센트, 글자 약 25퍼센트, 자두색 약 5퍼센트">
+          <span style="flex:70;background:#f7f6f3;color:#55534f">바탕 #f7f6f3</span>
+          <span style="flex:25;background:#171717;color:#f7f6f3">글자 #171717</span>
+          <span style="flex:5;background:#6d4b51;color:#f7f6f3" title="자두색 #6d4b51"></span>
+        </div>
+        <p class="ratio-legend">밝은 바탕이 대부분 · 검정 글자가 받쳐 주고 · 자두색(#6d4b51)은 도장·태그 같은 아주 작은 자리에만. 비율은 눈대중 예시.</p>
+      </div>
+      <p class="src">원본: <a href="https://www.instagram.com/reel/DgCSgJLiQc1/" target="_blank" rel="noopener">책 『컬러의 감각』 소개 (aemiga_ 릴스)</a> — 웨스 앤더슨 감독 작품 장면에서 뽑은 색 조합을 색 값과 비중까지 정리한 책. 공부 자료로 찾아볼 것.</p>
+    </section>
+
+    <section id="logo-color">
+      <div class="section-head">
+        <h2>03 — 로고 색이 느낌을 정한다</h2>
+        <p class="section-note">사람들은 로고 글자를 읽기 전에 색부터 본다. 색이 먼저 “우리는 이런 곳”이라고 말해 버린다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><span class="tag blue">1</span><h3>느낌을 한 단어로</h3><p>손님이 처음 봤을 때 받았으면 하는 느낌을 한 단어로 정한다. 믿음, 친근함, 고급, 편안함…</p></div>
+        <div class="card"><span class="tag teal">2</span><h3>그 느낌의 색 후보</h3><p>색과 느낌을 짝지은 표는 출발점일 뿐. 업종에 따라 같은 색도 다르게 읽힌다(음식에서 파랑은 순하고 덜 맛있어 보일 수 있다).</p></div>
+        <div class="card"><span class="tag coral">3</span><h3>정한 값은 어디서나 같게</h3><p>로고·프로필·게시물·페이지에 같은 색 값으로 똑같이 쓴다. 조금씩 다른 색이 섞이면 “같은 브랜드”로 안 읽힌다.</p></div>
+      </div>
+      <div class="callout teal" style="margin-top:14px;"><strong>핵심 —</strong> 색은 예쁜지보다 “내 손님에게 맞는 느낌인지”가 먼저. 큰 브랜드일수록 색을 쉽게 바꾸지 않고, 바꿀 때는 이유를 내건다.</div>
+      <p class="src">원본: <a href="https://www.instagram.com/p/DgKxl62mBEf/" target="_blank" rel="noopener">로고 색깔이 느낌을 결정해요 (stone._.pd 게시물)</a> — 익숙한 브랜드 로고에 색만 바꿔 입힌 예시로 설명. 같은 원리로 maydly도 정해 둔 자두색 값을 그대로 쓴다.</p>
+    </section>
+
+    <section id="poster">
+      <div class="section-head">
+        <h2>04 — 사진 한 장으로 만드는 포스터 8스타일</h2>
+        <p class="section-note">사진 한 장과 원하는 스타일을 정해 AI(챗GPT 등)에게 포스터를 만들게 할 때 고를 수 있는 틀. 프롬프트 원문은 원본 게시물에.</p>
+      </div>
+      <table class="compare poster">
+        <tr><th>스타일</th><th>이럴 때</th><th>어떻게 생겼나</th></tr>
+        <tr><td>1 에디토리얼</td><td>향수·화장품처럼 고급스럽게</td><td>해외 잡지 화보처럼 넓은 여백. 한쪽에서 들어오는 빛과 긴 그림자. 획 굵기 차이가 큰 세리프 영문, 짧은 문구 반복. 아이보리 바탕에 포인트 1~2색.</td></tr>
+        <tr><td>2 분해형 그래픽</td><td>재료가 많은 음식(버거·샌드위치)</td><td>재료를 층층이 공중에 띄워 펼쳐 보임. 굵고 큰 영문 제목이 배경을 채우고 재료와 겹침. 대비 강한 2~3색.</td></tr>
+        <tr><td>3 볼드 미니멀</td><td>한눈에 들어오는 깔끔함</td><td>주인공 하나를 크게, 소품은 빼고. 굵은 영문 짧은 문구를 가로·세로로 섞음. 밝은 단색 바탕과 충분한 여백.</td></tr>
+        <tr><td>4 반복 글자</td><td>제품 하나로 화면을 꽉</td><td>주인공을 가운데 크게 두고, 뒤에 짧은 영문 단어를 5~9줄 반복. 속이 찬 글자와 윤곽선 글자를 섞어 리듬.</td></tr>
+        <tr><td>5 레트로 팝 광고</td><td>평범한 메뉴를 더 신나게</td><td>주인공을 공중에 띄우고 관련 소재를 주변에 흩뿌림. 곡선·둥근 도형 배경, 곡선으로 흐르는 글줄. 대비 강한 2~3색.</td></tr>
+        <tr><td>6 모듈러 그리드</td><td>인물 사진 한 장을 여러 컷처럼</td><td>사진을 칸으로 나누거나 일부를 확대해 사각·원 틀에. 전체 모습과 클로즈업을 함께. 정돈된 격자 안의 과감한 비대칭. 얼굴은 비틀지 않음.</td></tr>
+        <tr><td>7 라이프스타일 광고</td><td>제품 사진뿐이라 배경이 아쉬울 때</td><td>제품에 어울리는 공간·소품(테이블·천·식물)을 새로 만들어 실제 촬영처럼. 영문 서체 1~2종, 제목과 카피의 크기 차이. 배경이 주인공보다 튀지 않게.</td></tr>
+        <tr><td>8 키네틱 팝</td><td>신메뉴·이벤트처럼 확실히 눈길</td><td>주인공에 흰 테두리를 둘러 스티커처럼 붙이고 크기·각도를 바꿔 반복. 글자 크기·각도를 자유롭게, 별·화살표 같은 작은 그래픽. 요소가 많아도 읽는 순서는 지킨다.</td></tr>
+      </table>
+      <div class="card" style="margin-top:14px;">
+        <span class="tag coral">공통</span>
+        <h3>8개 모두에 들어 있는 “AI 티 빼기” 조건</h3>
+        <ul class="checklist">
+          <li><span class="check">✓</span><span>원본 사진의 모양·색·질감은 그대로 둔다.</span></li>
+          <li><span class="check">✓</span><span>없는 브랜드 정보·가격·주소를 지어내지 않는다.</span></li>
+          <li><span class="check">✓</span><span>색은 2~3개로 줄인다.</span></li>
+          <li><span class="check">✓</span><span>과한 장식·그라데이션·번들거리는 빛 효과를 뺀다.</span></li>
+          <li><span class="check">✓</span><span>“전문 디자이너의 포트폴리오처럼”이라는 완성 기준을 준다.</span></li>
+        </ul>
+      </div>
+      <p class="src">원본: <a href="https://www.instagram.com/p/DgpNJO0I_cs/" target="_blank" rel="noopener">AI 냄새 싹 빼는 포스터 프롬프트 8종 (nal._.aram 게시물, 20장)</a> — 스타일마다 예시 포스터와 그대로 붙여 쓰는 프롬프트가 있음. 위 표는 내 말로 줄인 것.</p>
+    </section>
+
+    <div class="footer">
+      <span>maydly study archive</span>
+      <span>2026.12</span>
+    </div>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

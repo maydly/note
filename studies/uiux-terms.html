@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI/UX 용어 — 화면 만들 때 듣는 말 — maydly Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../note.css">
+  <style>
+    .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+    .demo-box { border: 1px solid rgba(0,0,0,.08); border-radius: 14px; padding: 14px; background: #fff; min-height: 236px; }
+    .demo-label { font-size: 12px; font-weight: 700; color: #6e6e73; margin: 0 0 10px; }
+    .sk { background: #e9e9ec; border-radius: 8px; position: relative; overflow: hidden; }
+    .sk::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: shimmer 1.3s infinite; }
+    @keyframes shimmer { to { transform: translateX(100%); } }
+    @media (prefers-reduced-motion: reduce) { .sk::after { animation: none; } }
+    .sk-img { height: 120px; margin-bottom: 12px; }
+    .sk-line { height: 12px; margin-bottom: 8px; }
+    .real-img { height: 120px; border-radius: 8px; margin-bottom: 12px; background: linear-gradient(135deg,#cfe3d4,#9cc5a8); }
+    .real h4 { margin: 0 0 6px; font-size: 15px; }
+    .real p { margin: 0; font-size: 13px; color: #55534f; line-height: 1.5; }
+    .spinner { width: 34px; height: 34px; border: 4px solid #e9e9ec; border-top-color: #8b8882; border-radius: 50%; margin: 80px auto; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    .replay { margin-top: 12px; height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(0,0,0,.15); background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+    @media (max-width: 560px) { .demo { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!--
+    누적 노트: 새 UI/UX 용어는 이 페이지에 장을 하나 더 붙이고, 맨 아래 “용어 한눈에” 표에도 한 줄 더한다(새 페이지 금지).
+  -->
+  <div class="topbar">
+    <nav class="nav" aria-label="페이지 목차">
+      <div class="brand"><span class="brand-mark">←</span> <a href="../index.html" style="text-decoration:none">Study Archive</a></div>
+      <div class="nav-links">
+        <a href="#intro">개요</a>
+        <a href="#skeleton">스켈레톤 스크린</a>
+        <a href="#glossary">한눈에</a>
+      </div>
+    </nav>
+  </div>
+
+  <header>
+    <div class="hero-copy">
+      <p class="eyebrow">Design · maydly</p>
+      <h1>UI/UX 용어<br>화면 만들 때 듣는 말</h1>
+      <p class="lead">화면을 만들거나 고칠 때 나오는 말을 하나씩 쉬운 말로 쌓아 두는 사전. 뜻, 왜 쓰는지, 언제 쓰지 않는지까지.</p>
+      <div class="meta-row">
+        <span class="pill">UI</span>
+        <span class="pill">UX</span>
+        <span class="pill">용어 1개</span>
+        <span class="pill">2026.12 기준</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro">
+      <div class="section-head">
+        <h2>UI와 UX부터</h2>
+        <p class="section-note">두 말은 자주 붙어 다니지만 보는 곳이 다르다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card"><span class="tag blue">UI</span><h3>눈에 보이고 손이 닿는 것</h3><p>버튼, 글자, 색, 칸, 아이콘 — 화면의 생김새. “이 버튼 어디 있지?”는 UI 이야기.</p></div>
+        <div class="card"><span class="tag teal">UX</span><h3>쓰면서 겪는 느낌</h3><p>기다림이 답답한지, 헷갈리지 않는지, 다시 쓰고 싶은지. “왜 이렇게 불편하지?”는 UX 이야기.</p></div>
+      </div>
+    </section>
+
+    <section id="skeleton">
+      <div class="section-head">
+        <h2>01 — 스켈레톤 스크린</h2>
+        <p class="section-note">내용이 오기 전에 “뼈대”를 먼저 보여 주는 화면.</p>
+      </div>
+      <div class="card">
+        <span class="tag green">뜻</span>
+        <h3>불러오는 동안 글·사진 자리에 회색 상자를 먼저 그려 두는 것</h3>
+        <p>사진이 들어갈 자리엔 회색 네모, 글이 들어갈 자리엔 회색 줄을 먼저 보여 주고, 내용이 도착하면 그 자리에 그대로 바꿔 끼운다. 회색 상자 위로 빛이 스치듯 지나가게 해 “지금 불러오는 중”임을 알리는 경우가 많다. 인스타·유튜브 피드가 처음 열릴 때 보이는 그 회색 칸들이 바로 이것.</p>
+      </div>
+
+      <div class="demo" aria-live="polite">
+        <div class="demo-box">
+          <p class="demo-label">스켈레톤 스크린</p>
+          <div id="sk-area"></div>
+        </div>
+        <div class="demo-box">
+          <p class="demo-label">빙글빙글 도는 표시(스피너)</p>
+          <div id="sp-area"></div>
+        </div>
+      </div>
+      <button class="replay" id="replay" type="button">다시 불러오기 보기</button>
+
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="card"><span class="tag teal">왜 쓰나 1</span><h3>기다림이 짧게 느껴진다</h3><p>무엇이 어디에 나올지 미리 보이니, 빈 화면이나 도는 표시만 볼 때보다 덜 답답하다.</p></div>
+        <div class="card"><span class="tag teal">왜 쓰나 2</span><h3>화면이 덜컹거리지 않는다</h3><p>자리를 미리 잡아 두어서, 내용이 도착해도 글이 아래로 밀리거나 누르려던 버튼이 움직이지 않는다.</p></div>
+        <div class="card"><span class="tag coral">안 쓰는 때</span><h3>금방 뜨는 화면</h3><p>1초도 안 걸리는 화면에 넣으면 회색이 번쩍 지나가 오히려 깜빡이는 느낌. 뼈대와 실제 모양이 다르면 더 어색하다.</p></div>
+      </div>
+      <div class="callout teal" style="margin-top:14px;"><strong>핵심 —</strong> 뼈대는 실제 내용과 같은 크기·같은 자리로. 그래야 바뀌는 순간이 자연스럽다.</div>
+    </section>
+
+    <section id="glossary">
+      <div class="section-head">
+        <h2>용어 한눈에</h2>
+      </div>
+      <table class="compare">
+        <tr><th>용어</th><th>쉬운 말 풀이</th></tr>
+        <tr><td>스켈레톤 스크린</td><td>불러오는 동안 내용 자리에 회색 상자(뼈대)를 먼저 보여 주는 화면.</td></tr>
+        <tr><td>스피너</td><td>빙글빙글 도는 “기다려 주세요” 표시. 무엇이 나올지는 알려 주지 않는다.</td></tr>
+      </table>
+    </section>
+
+    <div class="footer">
+      <span>maydly study archive</span>
+      <span>2026.12</span>
+    </div>
+  </main>
+
+  <script src="../note.js"></script>
+  <script>
+    (function () {
+      var sk = document.getElementById('sk-area'), sp = document.getElementById('sp-area');
+      var real = '<div class="real"><div class="real-img"></div><h4>오늘의 사진</h4><p>내용이 도착하면 회색 뼈대 자리에 그대로 들어온다. 글과 사진의 자리가 움직이지 않는다.</p></div>';
+      var bones = '<div class="sk sk-img"></div><div class="sk sk-line" style="width:45%"></div><div class="sk sk-line"></div><div class="sk sk-line" style="width:80%"></div>';
+      var timer;
+      function play() {
+        clearTimeout(timer);
+        sk.innerHTML = bones;
+        sp.innerHTML = '<div class="spinner" role="img" aria-label="불러오는 중"></div>';
+        timer = setTimeout(function () { sk.innerHTML = real; sp.innerHTML = real; }, 2600);
+      }
+      document.getElementById('replay').addEventListener('click', play);
+      play();
+    })();
+  </script>
+</body>
+</html>
