@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>화면 배치 이름 — 첫 화면·레이아웃·반응형 — maydly Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../note.css">
+  <link rel="stylesheet" href="./ui-terms.css?v=261218a">
+</head>
+<body class="mv-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5h3.2v15H7zM13.8 4.5H17v15h-3.2z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-kebab" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+<symbol id="i-bento" viewBox="0 0 24 24"><rect x="4" y="4" width="3.4" height="3.4" rx=".6"/><rect x="10.3" y="4" width="3.4" height="3.4" rx=".6"/><rect x="16.6" y="4" width="3.4" height="3.4" rx=".6"/><rect x="4" y="10.3" width="3.4" height="3.4" rx=".6"/><rect x="10.3" y="10.3" width="3.4" height="3.4" rx=".6"/><rect x="16.6" y="10.3" width="3.4" height="3.4" rx=".6"/><rect x="4" y="16.6" width="3.4" height="3.4" rx=".6"/><rect x="10.3" y="16.6" width="3.4" height="3.4" rx=".6"/><rect x="16.6" y="16.6" width="3.4" height="3.4" rx=".6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8h16v-8M12 3v12M7 8l5-5 5 5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5L5 20"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L21 7.5H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+</defs></svg>
+
+<button class="mv-fab" type="button" aria-label="목차 열기"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>목차</span></button><div class="mv-dim2"></div><aside class="mv-drawer" aria-label="목차"><div class="mv-dh"><p style="margin:0"><b>목차</b><span>묶음 4 · 이름 34</span></p><button class="mv-x" type="button" aria-label="목차 닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="mv-ds"><p class="mv-pgh">분야 바꾸기</p><nav class="mv-pg"><a href="./ui-motion.html">화면 움직임</a><a href="./ui-parts.html">화면 부품</a><a href="./ui-layout.html" class="on">화면 배치</a><a href="./design-rules.html">디자인 규칙·스타일</a><a href="./ai-tool-terms.html">AI 도구·스킬</a><a href="./uiux-terms.html#find">전체 이름 찾기</a></nav><ol class="mv-tocl"><li data-g="g1"><a class="mv-tg" href="#g1"><span>배치 기본</span><small>10</small></a><div class="mv-ti"><a href="#m69"><b>1</b>히어로 섹션</a><a href="#m70"><b>2</b>반응형 레이아웃</a><a href="#m71"><b>3</b>카드 레이아웃</a><a href="#m72"><b>4</b>벤토 그리드</a><a href="#m73"><b>5</b>사이드바 레이아웃</a><a href="#m74"><b>6</b>분할 레이아웃</a><a href="#m207"><b>7</b>매거진</a><a href="#m208"><b>8</b>대시보드</a><a href="#m209"><b>9</b>Z 패턴</a><a href="#m210"><b>10</b>풀블리드</a></div></li><li data-g="g2"><a class="mv-tg" href="#g2"><span>첫 화면 모양</span><small>7</small></a><div class="mv-ti"><a href="#m184"><b>11</b>풀스크린 히어로</a><a href="#m185"><b>12</b>가운데 정렬 히어로</a><a href="#m186"><b>13</b>검색창 중심</a><a href="#m187"><b>14</b>영상 배경</a><a href="#m188"><b>15</b>슬라이드 배너</a><a href="#m189"><b>16</b>카드 그리드형</a><a href="#m245"><b>17</b>거대한 글자 히어로</a></div></li><li data-g="g3"><a class="mv-tg" href="#g3"><span>창의적인 배치</span><small>10</small></a><div class="mv-ti"><a href="#m242"><b>18</b>떠 있는 섬</a><a href="#m243"><b>19</b>벌집 그리드</a><a href="#m244"><b>20</b>흩어진 콜라주</a><a href="#m246"><b>21</b>모자이크 셔플</a><a href="#m247"><b>22</b>모양 감싸기</a><a href="#m248"><b>23</b>어안 독</a><a href="#m249"><b>24</b>궤도 갤러리</a><a href="#m250"><b>25</b>패럴랙스 레이어</a><a href="#m251"><b>26</b>마퀴 행</a><a href="#m252"><b>27</b>전후 비교</a></div></li><li data-g="g4"><a class="mv-tg" href="#g4"><span>화면 크기 맞추기(반응형)</span><small>7</small></a><div class="mv-ti"><a href="#m308"><b>28</b>모바일 퍼스트</a><a href="#m309"><b>29</b>뷰포트</a><a href="#m310"><b>30</b>최대 폭</a><a href="#m311"><b>31</b>12단 그리드</a><a href="#m312"><b>32</b>모바일 숨김</a><a href="#m313"><b>33</b>세이프 에어리어</a><a href="#m314"><b>34</b>유동 폭</a></div></li></ol></div></aside>
+  <div class="topbar">
+    <nav class="nav" aria-label="분야와 목차">
+      <div class="brand"><span class="brand-mark">←</span> <a href="../index.html" style="text-decoration:none">Study Archive</a></div>
+      <div class="nav-links mv-fields">
+        <a href="./uiux-terms.html">처음(입구)</a>
+        <a href="./ui-motion.html">화면 움직임 <small>153</small></a>
+        <a href="./ui-parts.html">화면 부품 <small>73</small></a>
+        <a href="./ui-layout.html" class="is-current" aria-current="page">화면 배치 <small>34</small></a>
+        <a href="./design-rules.html">디자인 규칙·스타일 <small>39</small></a>
+        <a href="./ai-tool-terms.html">AI 도구·스킬 <small>15</small></a>
+      </div>
+      <div class="mv-toc"><p class="mv-toch"><a href="#terms">이 페이지 묶음 4</a><span>보고 있는 묶음은 이름까지 펼쳐져요</span></p><ol class="mv-tocl"><li data-g="g1"><a class="mv-tg" href="#g1"><span>배치 기본</span><small>10</small></a><div class="mv-ti"><a href="#m69"><b>1</b>히어로 섹션</a><a href="#m70"><b>2</b>반응형 레이아웃</a><a href="#m71"><b>3</b>카드 레이아웃</a><a href="#m72"><b>4</b>벤토 그리드</a><a href="#m73"><b>5</b>사이드바 레이아웃</a><a href="#m74"><b>6</b>분할 레이아웃</a><a href="#m207"><b>7</b>매거진</a><a href="#m208"><b>8</b>대시보드</a><a href="#m209"><b>9</b>Z 패턴</a><a href="#m210"><b>10</b>풀블리드</a></div></li><li data-g="g2"><a class="mv-tg" href="#g2"><span>첫 화면 모양</span><small>7</small></a><div class="mv-ti"><a href="#m184"><b>11</b>풀스크린 히어로</a><a href="#m185"><b>12</b>가운데 정렬 히어로</a><a href="#m186"><b>13</b>검색창 중심</a><a href="#m187"><b>14</b>영상 배경</a><a href="#m188"><b>15</b>슬라이드 배너</a><a href="#m189"><b>16</b>카드 그리드형</a><a href="#m245"><b>17</b>거대한 글자 히어로</a></div></li><li data-g="g3"><a class="mv-tg" href="#g3"><span>창의적인 배치</span><small>10</small></a><div class="mv-ti"><a href="#m242"><b>18</b>떠 있는 섬</a><a href="#m243"><b>19</b>벌집 그리드</a><a href="#m244"><b>20</b>흩어진 콜라주</a><a href="#m246"><b>21</b>모자이크 셔플</a><a href="#m247"><b>22</b>모양 감싸기</a><a href="#m248"><b>23</b>어안 독</a><a href="#m249"><b>24</b>궤도 갤러리</a><a href="#m250"><b>25</b>패럴랙스 레이어</a><a href="#m251"><b>26</b>마퀴 행</a><a href="#m252"><b>27</b>전후 비교</a></div></li><li data-g="g4"><a class="mv-tg" href="#g4"><span>화면 크기 맞추기(반응형)</span><small>7</small></a><div class="mv-ti"><a href="#m308"><b>28</b>모바일 퍼스트</a><a href="#m309"><b>29</b>뷰포트</a><a href="#m310"><b>30</b>최대 폭</a><a href="#m311"><b>31</b>12단 그리드</a><a href="#m312"><b>32</b>모바일 숨김</a><a href="#m313"><b>33</b>세이프 에어리어</a><a href="#m314"><b>34</b>유동 폭</a></div></li></ol></div>
+    </nav>
+  </div>
+
+  <header>
+    <div class="hero-copy">
+      <p class="eyebrow">Design · maydly</p>
+      <h1>화면 배치 이름<br>첫 화면·레이아웃·반응형</h1>
+      <p class="lead">화면에 «어디에 무엇을 놓느냐»를 부르는 이름. 기본 배치, 첫 화면 모양, 눈에 띄는 창의적인 배치, 화면 크기에 맞추는 말까지.</p>
+      <div class="meta-row">
+        <span class="pill">이름 34개</span>
+        <span class="pill">묶음 4개</span>
+        <span class="pill">2026.12 기준</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="terms">
+      <div class="section-head"><h2>01 — 화면 배치 이름 34개</h2>
+      <p class="section-note">그림은 전부 실제로 움직이는 모습이다. 문장은 눌러서 그대로 복사해 쓴다.</p></div>
+      <div class="callout teal"><strong>쓰는 법 —</strong> 이름만 말하지 말고 «어디에 + 어떤 상황에서 + 이름»으로. 예: “저장 끝나면 화면 아래에서 토스트가 올라왔다가 사라지게 해줘”. <a href="./uiux-terms.html#fields">다른 분야 보기</a></div>
+      <div class="mv-tools"><label class="mv-find"><span>이 페이지에서 이름 찾기</span><input type="search" id="mv-q" placeholder="예: 히어로, bento, 반응형" autocomplete="off"></label>
+      <nav class="mv-cats" aria-label="묶음 바로가기"><a href="#g1">배치 기본 <small>10</small></a>
+<a href="#g2">첫 화면 모양 <small>7</small></a>
+<a href="#g3">창의적인 배치 <small>10</small></a>
+<a href="#g4">화면 크기 맞추기(반응형) <small>7</small></a></nav></div>
+<div class="mv-g" id="g1"><h3 class="mv-gh">배치 기본 <small>10개 · 1~10번</small></h3><div class="mv-list"><article class="mv" id="m69" data-q="히어로 섹션 hero section"><div class="st d69"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="nv"><b>maydly</b><span>전시 · 작가 · 방문</span></div>
+<div class="hs p2"><div class="ht"><b>바다를 그린 사람들</b><span>호쿠사이부터 휘슬러까지</span><i>전시 보기</i></div></div>
+<div class="nx"><span class="p4"></span><span class="p8"></span><span class="p9"></span></div></div></div></div><div class="mv-t"><p class="mv-n">1 · 배치 기본</p><h3>히어로 섹션<span>Hero Section</span></h3><p class="mv-q">“페이지 맨 위에 큰 제목과 대표 사진이 있는 히어로 섹션을 만들어줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m70" data-q="반응형 레이아웃 responsive layout"><div class="st d70"><div class="rsp"><div class="br"><div class="br-t"><i></i><i></i><i></i></div><div class="br-m"><div class="nv"><b>maydly</b><span>메뉴</span></div><div class="rg"><span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span><span class="p8"></span><span class="p6"></span></div></div></div></div>
+<p class="rl"><span class="out">컴퓨터 — 3칸</span><span class="in">폰 — 1칸</span></p></div><div class="mv-t"><p class="mv-n">2 · 배치 기본</p><h3>반응형 레이아웃<span>Responsive Layout</span></h3><p class="mv-q">“화면 크기에 맞춰 배치가 달라지는 반응형 레이아웃으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m71" data-q="카드 레이아웃 card layout"><div class="st d71"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery/전시</span></div><div class="br-m"><div class="nv"><b>maydly</b><span>이번 달 전시</span></div>
+<div class="cl"><div class="cc"><span class="p4"></span><b>인상, 해돋이</b><em>모네</em></div><div class="cc"><span class="p8"></span><b>녹턴</b><em>휘슬러</em></div><div class="cc"><span class="p6"></span><b>실내</b><em>함메르쇠이</em></div><div class="cc"><span class="p9"></span><b>소나기</b><em>히로시게</em></div><div class="cc"><span class="p2"></span><b>큰 파도</b><em>호쿠사이</em></div><div class="cc"><span class="p1"></span><b>진주 귀고리</b><em>페르메이르</em></div></div></div></div></div><div class="mv-t"><p class="mv-n">3 · 배치 기본</p><h3>카드 레이아웃<span>Card Layout</span></h3><p class="mv-q">“정보를 카드 형태로 정리한 카드 레이아웃으로 보여줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m72" data-q="벤토 그리드 bento grid"><div class="st d72"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="bg5"><span class="b1 p2"><b>바다를 그린 사람들</b></span><span class="b2"><b>12,480</b>올해 다녀간 사람</span><span class="b3 p4"></span><span class="b4">오늘 10시 – 18시</span><span class="b5 p8"></span><span class="b6"><b>작가 9명</b></span></div></div></div></div><div class="mv-t"><p class="mv-n">4 · 배치 기본</p><h3>벤토 그리드<span>Bento Grid</span></h3><p class="mv-q">“크기가 다른 블록을 채우는 벤토 그리드로 배치해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m73" data-q="사이드바 레이아웃 sidebar layout"><div class="st d73"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery/관리</span></div><div class="br-m"><div class="sbl"><div class="side"><b>maydly</b><span class="on1"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> 홈</span><span class="on2"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> 그림</span><span class="on3"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> 작가</span><span><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg> 설정</span></div><div class="mn"><div class="f1"><b>홈</b><div class="kv"><span>오늘 방문</span><em>412</em></div><div class="kv"><span>새 그림</span><em>3</em></div></div><div class="f2"><b>그림</b><div class="mg"><span class="p4"></span><span class="p8"></span><span class="p6"></span><span class="p9"></span></div></div><div class="f3"><b>작가</b><div class="kv"><span>모네</span><em>12점</em></div><div class="kv"><span>호쿠사이</span><em>8점</em></div></div></div></div></div></div></div><div class="mv-t"><p class="mv-n">5 · 배치 기본</p><h3>사이드바 레이아웃<span>Sidebar Layout</span></h3><p class="mv-q">“왼쪽 메뉴와 본문이 나뉜 사이드바 레이아웃으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m74" data-q="분할 레이아웃 split layout"><div class="st d74"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery/작가</span></div><div class="br-m"><div class="spl"><div class="L p6"></div><div class="R"><span class="s">이번 달 작가</span><b>빌헬름 함메르쇠이</b><p>회색과 흰빛만으로 조용한 방을 그린 덴마크 화가.</p><i>그림 보기</i></div></div></div></div></div><div class="mv-t"><p class="mv-n">6 · 배치 기본</p><h3>분할 레이아웃<span>Split Layout</span></h3><p class="mv-q">“화면을 둘로 나눠 한쪽은 사진, 한쪽은 글로 보여줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m207" data-q="매거진 magazine layout"><div class="st d207"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.magazine</span></div><div class="br-m"><div class="mg"><div class="mgi"><span class="p1 big"></span><div class="co"><span class="k">인터뷰</span><b>빛은 창문에서 온다</b><i></i><i></i><i class="subA"></i><q>“그림 속 빛은 늘 왼쪽 창에서 들어온다”</q><i></i><i class="subA"></i></div>
+<div class="row3"><span class="p6"></span><div class="txA"><i></i><i></i><i class="subA"></i></div><div class="txA"><i></i><i></i><i class="subA"></i></div></div></div></div></div></div></div><div class="mv-t"><p class="mv-n">7 · 배치 기본 · <span class="mv-src">참고: 우디 릴스</span></p><h3>매거진<span>Magazine Layout</span></h3><p class="mv-q">“매거진 레이아웃으로 배치해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m208" data-q="대시보드 dashboard"><div class="st d208"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.admin</span></div><div class="br-m"><div class="db"><div class="sd"><b>m</b><i class="on2"></i><i></i><i></i><i></i></div><div class="mn"><div class="kp2"><div><span>예약</span><b data-js="count" data-to="12" data-suf="건">0건</b></div><div><span>방문</span><b data-js="count" data-to="340" data-suf="명">0명</b></div><div><span>문의</span><b data-js="count" data-to="5" data-suf="건">0건</b></div></div>
+<div class="ch"><div class="bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i><i style="--h:95%"></i></div><svg viewBox="0 0 50 30" preserveAspectRatio="none"><path class="ln2" d="M2 24 L10 18 L18 21 L26 12 L34 14 L42 6 L48 8"/></svg></div></div></div></div></div></div><div class="mv-t"><p class="mv-n">8 · 배치 기본 · <span class="mv-src">참고: 우디 릴스</span></p><h3>대시보드<span>Dashboard</span></h3><p class="mv-q">“대시보드 화면으로 만들어줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m209" data-q="z 패턴 z-pattern"><div class="st d209"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="zp"><b class="z1">maydly</b><span class="z2">전시 · 방문 · 문의</span><span class="p2 im"></span><p class="z3">파도를 그린 사람<br><small>3월까지 2층에서</small></p><i class="z4">예매하기</i>
+<svg viewBox="0 0 122 96" preserveAspectRatio="none"><polyline class="zl" points="12,8 108,8 14,80 106,82"/></svg><span class="dot"></span></div></div></div></div><div class="mv-t"><p class="mv-n">9 · 배치 기본 · <span class="mv-src">참고: 우디 릴스</span></p><h3>Z 패턴<span>Z-pattern</span></h3><p class="mv-q">“시선이 Z자로 흐르는 Z 패턴으로 배치해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m210" data-q="풀블리드 full bleed"><div class="st d210"><div class="ph"><div class="ph-s">9:41</div><div class="ph-b"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><b>전시</b><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></div><div class="ph-m"><span class="xtag">이미지가 화면 끝까지</span>
+<span class="fb p8"></span><b class="nm">밤의 강</b><p class="ds">불빛이 물에 번지는 밤 풍경. 화면 끝까지 꽉 채우면 그림 속에 들어간 느낌이 난다.</p></div></div></div><div class="mv-t"><p class="mv-n">10 · 배치 기본 · <span class="mv-src">참고: 우디 릴스</span></p><h3>풀블리드<span>Full Bleed</span></h3><p class="mv-q">“이미지가 화면 끝까지 차는 풀블리드로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article></div></div>
+<div class="mv-g" id="g2"><h3 class="mv-gh">첫 화면 모양 <small>7개 · 11~17번</small></h3><div class="mv-list"><article class="mv" id="m184" data-q="풀스크린 히어로 fullscreen hero"><div class="st d184"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="fh p2"><div class="nv2"><b>maydly</b><span>전시 · 방문</span></div><div class="fht"><b>바다를 그린 사람들</b><i>전시 보기</i></div><span class="cue2"></span></div></div></div></div><div class="mv-t"><p class="mv-n">11 · 첫 화면 모양</p><h3>풀스크린 히어로<span>Fullscreen Hero</span></h3><p class="mv-q">“첫 화면을 꽉 채우는 풀스크린 히어로로 만들어줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m185" data-q="가운데 정렬 히어로 centered hero"><div class="st d185"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="nv"><b>maydly</b><span>전시 · 방문</span></div>
+<div class="ch2"><span class="s">2026 겨울 전시</span><b>고요한 방</b><p>함메르쇠이가 그린 빛과 회색</p><i>예매하기</i><div class="cimg"><span class="p6"></span><span class="p8"></span><span class="p10"></span></div></div></div></div></div><div class="mv-t"><p class="mv-n">12 · 첫 화면 모양</p><h3>가운데 정렬 히어로<span>Centered Hero</span></h3><p class="mv-q">“제목과 버튼을 가운데 정렬한 첫 화면으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m186" data-q="검색창 중심 search-centered"><div class="st d186"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="nv"><b>maydly</b><span>로그인</span></div>
+<div class="scw"><b>어떤 그림을 찾으세요?</b><div class="sbx" data-js="type" data-s="비 오는 날 그림" data-sp="140" data-t="4400"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span data-x></span><i></i></div><div class="tgs"><span>모네</span><span>바다</span><span>밤</span><span>일본 판화</span></div></div></div></div></div><div class="mv-t"><p class="mv-n">13 · 첫 화면 모양</p><h3>검색창 중심<span>Search-centered</span></h3><p class="mv-q">“검색창이 가운데 있는 첫 화면으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m187" data-q="영상 배경 video background"><div class="st d187"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="vb p9"><div class="rain"></div><div class="nv2"><b>maydly</b><span>영상</span></div><b class="vbt">비 오는 다리</b><span class="vtag">▶ 배경 영상</span></div></div></div></div><div class="mv-t"><p class="mv-n">14 · 첫 화면 모양</p><h3>영상 배경<span>Video Background</span></h3><p class="mv-q">“첫 화면 배경에 영상을 깔아줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m188" data-q="슬라이드 배너 slide banner"><div class="st d188"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="nv"><b>maydly</b><span>전시</span></div>
+<div class="sbn"><div class="sbt"><span class="p2"><b>바다를 그린 사람들</b></span><span class="p8"><b>밤의 화가 휘슬러</b></span><span class="p6"><b>고요한 방</b></span></div><div class="dots2"><i class="a"></i><i class="b"></i><i class="c"></i></div></div>
+<div class="sbl2"><span></span><span></span><span></span></div></div></div></div><div class="mv-t"><p class="mv-n">15 · 첫 화면 모양</p><h3>슬라이드 배너<span>Slide Banner</span></h3><p class="mv-q">“첫 화면 배너가 슬라이드로 넘어가게 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m189" data-q="카드 그리드형 card grid"><div class="st d189"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="nv"><b>maydly</b><span>그림 12점</span></div>
+<div class="cgd"><span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span><span class="p5"></span><span class="p6"></span><span class="p7"></span><span class="p8"></span><span class="p9"></span></div></div></div></div><div class="mv-t"><p class="mv-n">16 · 첫 화면 모양</p><h3>카드 그리드형<span>Card Grid</span></h3><p class="mv-q">“카드를 격자로 배치한 첫 화면으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m245" data-q="거대한 글자 히어로 giant type hero"><div class="st d245"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="zgh"><div class="zhd"><b>maydly</b><span>전시 · 방문</span></div><b class="zbig p1">진주</b><div class="zcp"><span>베르메르 특별전 · 2027 봄<br>3월 2일부터 2층</span><i>보러 가기</i></div></div></div></div></div><div class="mv-t"><p class="mv-n">17 · 첫 화면 모양 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>거대한 글자 히어로<span>Giant Type Hero</span></h3><p class="mv-q">“첫 화면을 거대한 글자가 채우는 히어로로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article></div></div>
+<div class="mv-g" id="g3"><h3 class="mv-gh">창의적인 배치 <small>10개 · 18~27번</small></h3><div class="mv-list"><article class="mv" id="m242" data-q="떠 있는 섬 floating islands"><div class="st d242"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="zsk"><div class="zhd"><b>maydly</b><span>여름 섬 전시</span></div>
+<div class="zis za"><span class="p2"></span><b>파도</b></div>
+<div class="zis zb"><span class="p4"></span><b>해돋이</b></div>
+<div class="zis zc"><span class="p9"></span><b>비</b></div>
+<div class="zis zd"><span class="p3"></span><div><b>붉은 산</b><em>호쿠사이</em></div></div>
+<div class="zis ze">예매 <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></div></div></div></div></div><div class="mv-t"><p class="mv-n">18 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>떠 있는 섬<span>Floating Islands</span></h3><p class="mv-q">“카드들이 섬처럼 떠 있는 레이아웃으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m243" data-q="벌집 그리드 honeycomb grid"><div class="st d243"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="zhc"><div class="zhd"><b>maydly</b><span>소장품 12점</span></div>
+<i class="zx p1" style="left:5.75px;top:14px;--d:.05s"></i><i class="zx p2" style="left:30.75px;top:14px;--d:.1s"></i><i class="zx p4" style="left:55.75px;top:14px;--d:.15s"></i><i class="zx p6" style="left:80.75px;top:14px;--d:.2s"></i>
+<i class="zx p9" style="left:18.25px;top:35.4px;--d:.25s"></i><i class="zx p7" style="left:68.25px;top:35.4px;--d:.35s"></i><i class="zx p8" style="left:93.25px;top:35.4px;--d:.4s"></i>
+<i class="zx p10" style="left:5.75px;top:56.8px;--d:.45s"></i><i class="zx p5" style="left:30.75px;top:56.8px;--d:.5s"></i><i class="zx p1" style="left:55.75px;top:56.8px;--d:.55s"></i><i class="zx p2" style="left:80.75px;top:56.8px;--d:.6s"></i>
+<i class="zdm"></i><i class="zx zhv p3" style="left:43.25px;top:35.4px;--d:.3s"></i>
+<span class="ztp">붉은 산 · 호쿠사이</span>
+<span class="cur zcu"><svg viewBox="0 0 12 16"><path d="M1 1v12.5l3.2-3 2.2 4.8 2-1-2.2-4.6H10.6z" fill="#1d1d1f" stroke="#fff" stroke-width="1"/></svg></span></div></div></div></div><div class="mv-t"><p class="mv-n">19 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>벌집 그리드<span>Honeycomb Grid</span></h3><p class="mv-q">“육각형 벌집 모양 그리드로 배치해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m244" data-q="흩어진 콜라주 scattered collage"><div class="st d244"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.zine</span></div><div class="br-m"><div class="zcl">
+<span class="zp zp1" style="--x:-34px;--y:-26px;--s:-38deg;--r:-7deg;--d:.05s"><i class="p1"></i></span>
+<span class="zp zp2" style="--x:30px;--y:-28px;--s:30deg;--r:5deg;--d:.2s"><i class="p2"></i><u></u></span>
+<span class="zp zp3" style="--x:26px;--y:34px;--s:-24deg;--r:-3deg;--d:.35s"><i class="p9"></i></span>
+<b class="zw1" style="--x:-30px;--y:30px;--s:18deg;--r:-4deg;--d:.5s">여름의<br>기록</b>
+<em class="zw2" style="--x:40px;--y:0px;--s:40deg;--r:4deg;--d:.62s">No.07 · 2026</em>
+<span class="zw3" style="--x:36px;--y:20px;--s:-30deg;--r:-5deg;--d:.72s">바다 · 비 · 산</span>
+<span class="zst" style="--x:20px;--y:30px;--s:60deg;--r:12deg;--d:.82s">전시</span>
+</div></div></div></div><div class="mv-t"><p class="mv-n">20 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>흩어진 콜라주<span>Scattered Collage</span></h3><p class="mv-q">“사진과 글자가 흩어진 콜라주처럼 배치해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m246" data-q="모자이크 셔플 mosaic shuffle"><div class="st d246"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="zms"><div class="zhd"><b>maydly</b><span class="zsh"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>섞기</span></div>
+<i class="za p2"><em>파도</em></i><i class="zb p4"></i><i class="zc p9"></i><i class="zd p3"><em>붉은 산</em></i><i class="ze p6"></i><i class="zf p7"></i></div></div></div></div><div class="mv-t"><p class="mv-n">21 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>모자이크 셔플<span>Mosaic Shuffle</span></h3><p class="mv-q">“모자이크 조각들이 섞이며 바뀌는 레이아웃으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m247" data-q="모양 감싸기 shape wrap"><div class="st d247"><div class="ph"><div class="ph-s">9:41</div><div class="ph-b"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><b>매거진</b><svg class="ic fl" aria-hidden="true"><use href="#i-more"/></svg></div><div class="ph-m"><b class="zt">진주 귀고리 소녀</b><p class="zs">이달의 그림 이야기</p>
+<div class="zar"><span class="zfi p1"></span>어두운 배경 속에서 소녀가 고개를 돌려 우리를 본다. 파란 터번과 노란 옷, 귀에 걸린 진주 하나가 빛을 모은다. 글자는 동그란 그림의 둘레를 따라 흐르며 빈틈 없이 감싼다. 네모로 감싸면 모서리마다 빈자리가 남지만, 모양을 따라가면 글과 그림이 한 덩어리처럼 읽힌다. 화가는 이 그림을 작은 방 창가에서 그렸다고 전해진다.</div>
+<span class="xtag out">네모 상자로 감쌈</span><span class="xtag in">그림 모양 따라 감쌈</span></div></div></div><div class="mv-t"><p class="mv-n">22 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>모양 감싸기<span>Shape Wrap</span></h3><p class="mv-q">“글자가 이미지 모양을 따라 감싸며 흐르게 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m248" data-q="어안 독 fisheye dock"><div class="st d248"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.desktop</span></div><div class="br-m"><div class="zdk p10"><div class="zmn"><b>maydly</b><span>12월 18일 9:41</span></div>
+<div class="zwn"><div class="zwt"><i></i><i></i><i></i><span>사진</span></div><div class="zwg"><span class="p2"></span><span class="p4"></span><span class="p9"></span></div></div>
+<div class="zdb"><i class="za"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></i><i class="zb"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></i><i class="zc"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></i><i class="zd"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></i><i class="ze"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></i><i class="zf"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></i><i class="zg"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></i></div>
+<span class="cur zcu"><svg viewBox="0 0 12 16"><path d="M1 1v12.5l3.2-3 2.2 4.8 2-1-2.2-4.6H10.6z" fill="#1d1d1f" stroke="#fff" stroke-width="1"/></svg></span></div></div></div></div><div class="mv-t"><p class="mv-n">23 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>어안 독<span>Fisheye Dock</span></h3><p class="mv-q">“마우스를 올린 아이콘이 커지는 어안 독으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m249" data-q="궤도 갤러리 orbit gallery"><div class="st d249"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="zob"><div class="zhd"><b>maydly</b><span>소장품 6점</span></div><svg class="zrg" viewBox="0 0 122 95"><ellipse cx="61" cy="54" rx="46" ry="20"/></svg><div class="zct"><b>궤도 갤러리</b><span>그림이 천천히 돌아요</span></div>
+<i class="zo p1" style="animation-delay:0s"></i><i class="zo p2" style="animation-delay:-1.2s"></i><i class="zo p4" style="animation-delay:-2.4s"></i><i class="zo p7" style="animation-delay:-3.6s"></i><i class="zo p9" style="animation-delay:-4.8s"></i><i class="zo p3" style="animation-delay:-6s"></i></div></div></div></div><div class="mv-t"><p class="mv-n">24 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>궤도 갤러리<span>Orbit Gallery</span></h3><p class="mv-q">“사진들이 궤도를 돌듯 배치된 갤러리로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m250" data-q="패럴랙스 레이어 parallax layers"><div class="st d250"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="zpx"><span class="zl1 p3"><em>뒤 · 느리게</em></span>
+<svg class="zl2" viewBox="0 0 122 60" preserveAspectRatio="none"><path d="M0 30 C 18 18, 30 22, 44 27 S 72 10, 90 20 S 112 27, 122 18 V60 H0Z" fill="#d7e0d6"/><path d="M0 44 C 20 34, 36 42, 54 38 S 88 30, 122 40 V60 H0Z" fill="#b2c4b5"/></svg>
+<b class="zl3">붉은 산 전시</b>
+<div class="zl4"><div class="zh4"><b>전시 안내</b><em>앞 · 빠르게</em></div><div class="zcd"><span class="p2"></span><span class="p9"></span><span class="p4"></span></div><p>3월 2일 — 5월 30일 · 2층</p></div>
+<i class="zsb"><i></i></i></div></div></div></div><div class="mv-t"><p class="mv-n">25 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>패럴랙스 레이어<span>Parallax Layers</span></h3><p class="mv-q">“층마다 다른 속도로 움직이는 패럴랙스 레이어로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m251" data-q="마퀴 행 marquee rows"><div class="st d251"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="zmq"><div class="zr zr1"><div><b>maydly 겨울 전시 ✦</b><b>maydly 겨울 전시 ✦</b><b>maydly 겨울 전시 ✦</b><b>maydly 겨울 전시 ✦</b></div><i><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></i></div>
+<div class="zr zr2"><div><span class="p2"></span><span class="p4"></span><span class="p9"></span><span class="p3"></span><span class="p7"></span><span class="p2"></span><span class="p4"></span><span class="p9"></span><span class="p3"></span><span class="p7"></span></div><i><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></i></div>
+<div class="zr zr3"><div><b>파도 · 비 · 밤 · 산 · 빛 · </b><b>파도 · 비 · 밤 · 산 · 빛 · </b><b>파도 · 비 · 밤 · 산 · 빛 · </b><b>파도 · 비 · 밤 · 산 · 빛 · </b></div><i><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></i></div>
+<div class="zr zr4"><div><span class="p6"></span><span class="p1"></span><span class="p10"></span><span class="p8"></span><span class="p5"></span><span class="p6"></span><span class="p1"></span><span class="p10"></span><span class="p8"></span><span class="p5"></span></div><i><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></i></div></div></div></div></div><div class="mv-t"><p class="mv-n">26 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>마퀴 행<span>Marquee Rows</span></h3><p class="mv-q">“여러 줄이 반대 방향으로 흐르는 마퀴 행으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m252" data-q="전후 비교 before after"><div class="st d252"><div class="ph"><div class="ph-s">9:41</div><div class="ph-b"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><b>복원 비교</b><svg class="ic fl" aria-hidden="true"><use href="#i-more"/></svg></div><div class="ph-m"><div class="zba"><span class="zaf p4"></span><span class="zbf p4"></span><i class="zhn"><b><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></b></i><em class="zla">복원 전</em><em class="zlb">복원 후</em><i class="zfg"></i></div>
+<b class="zt">해 뜨는 항구</b><p class="zs">손잡이를 밀어 전과 후를 비교해요</p>
+<div class="zin"><span>누런 때 지움</span><span>색 되살림</span></div></div></div></div><div class="mv-t"><p class="mv-n">27 · 창의적인 배치 · <span class="mv-src">참고: David Mráz 릴스</span></p><h3>전후 비교<span>Before After</span></h3><p class="mv-q">“슬라이더를 밀어 전과 후를 비교하게 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article></div></div>
+<div class="mv-g" id="g4"><h3 class="mv-gh">화면 크기 맞추기(반응형) <small>7개 · 28~34번</small></h3><div class="mv-list"><article class="mv" id="m308" data-q="모바일 퍼스트 mobile first"><div class="st d308"><div class="wr"><span class="xtag out">① 폰 화면부터</span><span class="xtag in">② 큰 화면으로 넓히기</span><div class="fr"><div class="tb2"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="vp"><div class="nvb"><b>maydly</b><span class="mn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></span><span class="lk">전시 · 작품 · 방문</span></div><div class="cs"><span class="p1"></span><span class="p2"></span><span class="p4"></span><span class="p6"></span><span class="p9"></span><span class="p3"></span></div></div></div></div></div><div class="mv-t"><p class="mv-n">28 · 화면 크기 맞추기(반응형) · <span class="mv-src">참고: 곰파트너 릴스</span></p><h3>모바일 퍼스트<span>Mobile First</span></h3><p class="mv-q">“휴대폰 화면부터 그리고 큰 화면으로 넓혀줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m309" data-q="뷰포트 viewport"><div class="st d309"><div class="wr"><span class="xtag">크기 = 화면 폭 기준</span><div class="fr"><div class="tb2"><i></i><i></i><i></i></div><div class="vp"><div class="ru"><b>100vw</b></div><b class="tt">겨울 전시</b><div class="hf"><span class="p4"></span><div class="ru"><b>50vw</b></div></div></div></div>
+<span class="cur"><svg viewBox="0 0 12 16"><path d="M1 1v12.5l3.2-3 2.2 4.8 2-1-2.2-4.6H10.6z" fill="#1d1d1f" stroke="#fff" stroke-width="1"/></svg></span></div></div><div class="mv-t"><p class="mv-n">29 · 화면 크기 맞추기(반응형) · <span class="mv-src">참고: 곰파트너 릴스</span></p><h3>뷰포트<span>Viewport</span></h3><p class="mv-q">“뷰포트 기준으로 크기를 정해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m310" data-q="최대 폭 max width"><div class="st d310"><div class="wr"><span class="xtag">여기서 멈춤 · 최대 폭</span><div class="fr"><div class="tb2"><i></i><i></i><i></i></div><div class="vp"><div class="col"><div class="ru"><b>최대 72</b></div><b class="tt">고요한 방</b><span class="p6 im"></span><i class="l"></i><i class="l"></i><i class="l half"></i></div></div></div>
+<span class="cur"><svg viewBox="0 0 12 16"><path d="M1 1v12.5l3.2-3 2.2 4.8 2-1-2.2-4.6H10.6z" fill="#1d1d1f" stroke="#fff" stroke-width="1"/></svg></span></div></div><div class="mv-t"><p class="mv-n">30 · 화면 크기 맞추기(반응형) · <span class="mv-src">참고: 곰파트너 릴스</span></p><h3>최대 폭<span>Max Width</span></h3><p class="mv-q">“큰 화면에서도 최대 폭에서 멈추게 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m311" data-q="12단 그리드 12-column grid"><div class="st d311"><div class="br"><div class="br-t"><i></i><i></i><i></i><span>maydly.gallery</span></div><div class="br-m"><div class="gw"><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gr"><div class="b hd" style="--d:.25s"><b>maydly</b><em>12칸</em></div><div class="b im p4" style="--d:.5s"><em>8칸</em></div><div class="b txt" style="--d:.75s"><b>겨울 전시</b><i></i><i></i><i class="half"></i><em>4칸</em></div><div class="b cd p2" style="--d:1s"><em>4칸</em></div><div class="b cd p9" style="--d:1.15s"><em>4칸</em></div><div class="b cd p6" style="--d:1.3s"><em>4칸</em></div></div></div></div></div></div><div class="mv-t"><p class="mv-n">31 · 화면 크기 맞추기(반응형) · <span class="mv-src">참고: 곰파트너 릴스</span></p><h3>12단 그리드<span>12-column Grid</span></h3><p class="mv-q">“12단 그리드로 배치해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m312" data-q="모바일 숨김 hide on mobile"><div class="st d312"><div class="wr"><span class="xtag out">PC: 추천 칸 보임</span><span class="xtag in">폰: 추천 칸 숨김</span><div class="fr"><div class="tb2"><i></i><i></i><i></i></div><div class="vp"><div class="ly"><div class="mn"><b>고요한 방</b><span class="p6 im"></span><i class="l"></i><i class="l"></i><i class="l half"></i></div><div class="sd"><em>추천 전시</em><span class="p2"></span><span class="p9"></span><span class="p4"></span></div></div><div class="gh"><svg class="ic" aria-hidden="true"><use href="#i-eyeoff"/></svg> 추천 칸 숨김</div></div></div></div></div><div class="mv-t"><p class="mv-n">32 · 화면 크기 맞추기(반응형) · <span class="mv-src">참고: 곰파트너 릴스</span></p><h3>모바일 숨김<span>Hide on Mobile</span></h3><p class="mv-q">“휴대폰에서는 이 요소를 숨겨줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m313" data-q="세이프 에어리어 safe area"><div class="st d313"><div class="ph"><div class="ph-s">9:41</div><div class="sa"><span class="tm">9:41</span><i class="zt in"></i><i class="zb in"></i>
+<div class="ct"><div class="hd2"><b>오늘의 그림</b></div><span class="p3 im"></span><p class="ds">붉은 후지 · 호쿠사이</p><div class="cta">엽서로 받기</div></div>
+<i class="isl"></i><i class="hb"></i>
+<span class="xtag out">전: 노치·홈 바에 가림</span><span class="xtag in">후: 세이프 에어리어 안</span></div></div></div><div class="mv-t"><p class="mv-n">33 · 화면 크기 맞추기(반응형) · <span class="mv-src">참고: 곰파트너 릴스</span></p><h3>세이프 에어리어<span>Safe Area</span></h3><p class="mv-q">“노치와 홈 바를 피해 세이프 에어리어 안에 넣어줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article>
+<article class="mv" id="m314" data-q="유동 폭 fluid width"><div class="st d314"><div class="wr"><span class="xtag out">고정 폭: 잘려요</span><span class="xtag in">유동 폭: 같이 줄어요</span><div class="fr"><div class="tb2"><i></i><i></i><i></i></div><div class="vp"><div class="o2 out"><div class="cn fx"><b>겨울 전시</b><div class="cr2"><span class="p4"></span><span class="p6"></span></div><i class="l"></i><i class="l half"></i></div><i class="hs"><i></i></i></div><div class="o2 in"><div class="cn fl"><b>겨울 전시</b><div class="cr2"><span class="p4"></span><span class="p6"></span></div><i class="l"></i><i class="l half"></i></div></div></div></div>
+<span class="cur"><svg viewBox="0 0 12 16"><path d="M1 1v12.5l3.2-3 2.2 4.8 2-1-2.2-4.6H10.6z" fill="#1d1d1f" stroke="#fff" stroke-width="1"/></svg></span></div></div><div class="mv-t"><p class="mv-n">34 · 화면 크기 맞추기(반응형) · <span class="mv-src">참고: 곰파트너 릴스</span></p><h3>유동 폭<span>Fluid Width</span></h3><p class="mv-q">“창 크기에 따라 늘고 주는 유동 폭으로 해줘”</p><button class="mv-copy" type="button">문장 복사</button></div></article></div></div>
+      <p class="mv-none" hidden>이 페이지에는 그 이름이 없어요. <a href="./uiux-terms.html#find">전체 이름에서 찾기 →</a></p>
+    </section>
+
+    <section id="names">
+      <div class="section-head"><h2>02 — 이름만 빠르게</h2><p class="section-note">누르면 그 그림으로 간다.</p></div>
+      <ol class="mv-idx"><li><a href="#m69"><b>1</b> 히어로 섹션 <span>Hero Section</span></a></li>
+<li><a href="#m70"><b>2</b> 반응형 레이아웃 <span>Responsive Layout</span></a></li>
+<li><a href="#m71"><b>3</b> 카드 레이아웃 <span>Card Layout</span></a></li>
+<li><a href="#m72"><b>4</b> 벤토 그리드 <span>Bento Grid</span></a></li>
+<li><a href="#m73"><b>5</b> 사이드바 레이아웃 <span>Sidebar Layout</span></a></li>
+<li><a href="#m74"><b>6</b> 분할 레이아웃 <span>Split Layout</span></a></li>
+<li><a href="#m207"><b>7</b> 매거진 <span>Magazine Layout</span></a></li>
+<li><a href="#m208"><b>8</b> 대시보드 <span>Dashboard</span></a></li>
+<li><a href="#m209"><b>9</b> Z 패턴 <span>Z-pattern</span></a></li>
+<li><a href="#m210"><b>10</b> 풀블리드 <span>Full Bleed</span></a></li>
+<li><a href="#m184"><b>11</b> 풀스크린 히어로 <span>Fullscreen Hero</span></a></li>
+<li><a href="#m185"><b>12</b> 가운데 정렬 히어로 <span>Centered Hero</span></a></li>
+<li><a href="#m186"><b>13</b> 검색창 중심 <span>Search-centered</span></a></li>
+<li><a href="#m187"><b>14</b> 영상 배경 <span>Video Background</span></a></li>
+<li><a href="#m188"><b>15</b> 슬라이드 배너 <span>Slide Banner</span></a></li>
+<li><a href="#m189"><b>16</b> 카드 그리드형 <span>Card Grid</span></a></li>
+<li><a href="#m245"><b>17</b> 거대한 글자 히어로 <span>Giant Type Hero</span></a></li>
+<li><a href="#m242"><b>18</b> 떠 있는 섬 <span>Floating Islands</span></a></li>
+<li><a href="#m243"><b>19</b> 벌집 그리드 <span>Honeycomb Grid</span></a></li>
+<li><a href="#m244"><b>20</b> 흩어진 콜라주 <span>Scattered Collage</span></a></li>
+<li><a href="#m246"><b>21</b> 모자이크 셔플 <span>Mosaic Shuffle</span></a></li>
+<li><a href="#m247"><b>22</b> 모양 감싸기 <span>Shape Wrap</span></a></li>
+<li><a href="#m248"><b>23</b> 어안 독 <span>Fisheye Dock</span></a></li>
+<li><a href="#m249"><b>24</b> 궤도 갤러리 <span>Orbit Gallery</span></a></li>
+<li><a href="#m250"><b>25</b> 패럴랙스 레이어 <span>Parallax Layers</span></a></li>
+<li><a href="#m251"><b>26</b> 마퀴 행 <span>Marquee Rows</span></a></li>
+<li><a href="#m252"><b>27</b> 전후 비교 <span>Before After</span></a></li>
+<li><a href="#m308"><b>28</b> 모바일 퍼스트 <span>Mobile First</span></a></li>
+<li><a href="#m309"><b>29</b> 뷰포트 <span>Viewport</span></a></li>
+<li><a href="#m310"><b>30</b> 최대 폭 <span>Max Width</span></a></li>
+<li><a href="#m311"><b>31</b> 12단 그리드 <span>12-column Grid</span></a></li>
+<li><a href="#m312"><b>32</b> 모바일 숨김 <span>Hide on Mobile</span></a></li>
+<li><a href="#m313"><b>33</b> 세이프 에어리어 <span>Safe Area</span></a></li>
+<li><a href="#m314"><b>34</b> 유동 폭 <span>Fluid Width</span></a></li></ol>
+    </section>
+
+    <div class="footer">
+      <span>maydly study archive · 원본: 명진이 모은 릴스 정리</span>
+      <span>2026.12</span>
+    </div>
+  </main>
+
+  <script src="../note.js"></script>
+  <script src="./ui-terms.js?v=261218a"></script>
+</body>
+</html>
