@@ -14,6 +14,7 @@
 #development { --c:#0a63f0; --g1:#5b8cff; --g2:#3fd0e0; }
 #ai          { --c:#7a3df0; --g1:#a874ff; --g2:#ff86c8; }
 #workflow    { --c:#0b8f6b; --g1:#3fd6a4; --g2:#56b9ec; }
+#words       { --c:#b7791f; --g1:#f6c453; --g2:#f59e5b; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -123,3 +124,9 @@ a { color: inherit; text-decoration: none; }
   .hero::before, .hero::after, .hero__scroll { animation: none; }
   .js .note, .js .topic__head { opacity: 1; transform: none; transition: none; }
 }
+
+/* 묶음 카드 안 바로가기 (261219 — 같은 성격 페이지는 카드 하나에) */
+.note__links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.note__links a { padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; font-weight: 500; color: var(--ink); text-decoration: none; transition: color .2s, box-shadow .2s; }
+.note__links a small { margin-left: 3px; font-size: 12px; color: var(--faint); }
+.note__links a:hover { color: var(--c); box-shadow: inset 0 0 0 1px currentColor; }
