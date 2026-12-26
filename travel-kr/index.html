@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=../travel/">
+  <title>여행지도로 이동합니다</title>
+  <!--
+    260919 명진 확정 — 이 주소는 통합 여행지도로 넘긴다.
+
+    왜: 여기는 국내만 담던 옛 지도다. 260912에 국내·일본을 한 지도로 합치면서
+    허브 링크를 통합본(../travel/)으로 옮겼고, 이 주소는 링크가 끊긴 채 남아 있었다.
+    옛 북마크·공유 링크가 있을 수 있어 지우지 않고 넘겨보낸다.
+
+    원본 페이지는 git 이력에 있다(직전 커밋). 되돌리려면 그걸 꺼내면 된다.
+    common.js·common.css·data/ 는 건드리지 않고 그대로 뒀다.
+  -->
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background:#f7f6f1;color:#2f3b33;
+      font-family:'Pretendard',system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+    .box{max-width:420px}
+    .clover{font-size:30px;margin-bottom:10px}
+    h1{font-size:17px;font-weight:800;margin:0 0 8px}
+    p{font-size:14px;line-height:1.7;color:#6b7a6f;margin:0 0 18px}
+    a{display:inline-block;background:#5a9a5f;color:#fff;text-decoration:none;
+      padding:11px 20px;border-radius:10px;font-weight:700;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="clover">🍀</div>
+    <h1>여행지도가 한 곳으로 합쳐졌습니다</h1>
+    <p>국내 지도와 일본 지도를 하나로 모았습니다.<br>잠시 뒤 새 지도로 이동합니다.</p>
+    <a href="../travel/">지금 열기</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- 명진노트는 잠겨 있습니다. 이 파일은 로그인 화면이고 노트 내용은 들어 있지 않습니다. 고치는 법은 저장소 맨 위 README.md 에 있습니다. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>명진노트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%234f9a6a'%3E%3Cpath id='a' d='M20 20C16 14 8 13 8 8 8 4.5 13 3.5 16 6 18 7.5 19.5 9 20 10.5 20.5 9 22 7.5 24 6 27 3.5 32 4.5 32 8 32 13 24 14 20 20Z'/%3E%3Cuse href='%23a' transform='rotate(90 20 20)'/%3E%3Cuse href='%23a' transform='rotate(180 20 20)'/%3E%3Cuse href='%23a' transform='rotate(270 20 20)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="lock/gate.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<script>function late(){var b=document.body,c=document.getElementById('copy');if(!c)return setTimeout(late,50);b.dataset.s='stop';document.getElementById('say').textContent='화면을 덜 받았습니다. 잠시 뒤 다시 열어 주세요.';c.textContent='다시 열기';c.onclick=function(){location.reload()}}</script>
+<script src="lock/core.js" onerror="late()"></script>
+<script src="lock/gate.js" defer onerror="late()"></script>
+</head>
+<body data-s="wait">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="c" viewBox="0 0 40 40"><g fill="currentColor"><path id="p" d="M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z"/><use href="#p" transform="rotate(90 20 20)"/><use href="#p" transform="rotate(180 20 20)"/><use href="#p" transform="rotate(270 20 20)"/></g><path d="M20,20 Q21,29 25,34" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol></svg>
+<main class="gate">
+<svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><use href="#c"/></svg><svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><use href="#c"/></svg><svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><use href="#c"/></svg><svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><use href="#c"/></svg>
+<p class="eyebrow">Personal Study Archive</p>
+<h1 class="mark">maydly<svg aria-hidden="true"><use href="#c"/></svg></h1>
+<p class="sub">Study Archive</p>
+<p class="tag">로그인하면<br>노트가 열립니다</p>
+<div class="act">
+<button class="go" id="go" type="button"><span class="g" aria-hidden="true"><svg viewBox="0 0 48 48" width="16" height="16"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 32 15l5.7-5.7A20 20 0 1 0 44 24c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8A12 12 0 0 1 32 15l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>구글로 로그인</button>
+<button class="copy" id="copy" type="button">주소 복사</button>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="say" id="say" role="status" aria-live="polite"></p>
+</div>
+<noscript><p class="say">자바스크립트를 켜야 로그인할 수 있습니다.</p></noscript>
+</main>
+<a class="hub" href="hub/">← 허브</a>
+</body>
+</html>

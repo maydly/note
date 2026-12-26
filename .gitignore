@@ -1,0 +1,17 @@
+.DS_Store
+
+# Google Drive / Windows 탐색기가 만드는 찌꺼기
+# (.git 내부까지 생성되어 저장소를 깨뜨린 이력 있음 — 260714 수리)
+desktop.ini
+Thumbs.db
+
+# 명진노트는 잠겨 있다(261226) — 맨 글이 섞여 올라가지 않게 새 파일을 막는다. 고치는 법은 README.md
+/studies/*
+/03_AI에이전트운영체계/*
+/07_장비비교자료/*
+/note.css
+/note.js
+/landing.css
+/library.css
+/find-all.js
+/styles.css

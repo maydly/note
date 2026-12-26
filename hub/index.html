@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script>/* 지문 비교(261225) — 공개 코드에 이메일을 글자로 두지 않으려고, 로그인 이메일을 SHA-256 «지문»으로 바꿔 비교한다. 앞뒤 공백·대소문자는 무시한다(지메일 주소는 대소문자를 가리지 않아 같은 계정만 통과). 이상한 글자가 오면 통과시키지 않는다. */window.mdFp=window.mdFp||function(s){var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2],H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],t,L,n,b=[],w=[],i,j;try{t=unescape(encodeURIComponent(String(s==null?'':s).trim().toLowerCase()))}catch(e){t=''}L=t.length;n=(((L+8)>>6)+1)*16;for(i=0;i<n;i++)b[i]=0;for(i=0;i<L;i++)b[i>>2]|=(t.charCodeAt(i)&255)<<(24-(i%4)*8);b[L>>2]|=0x80<<(24-(L%4)*8);b[n-1]=(L*8)|0;b[n-2]=Math.floor(L*8/4294967296)|0;function r(x,k){return(x>>>k)|(x<<(32-k));}for(i=0;i<n;i+=16){var a=H[0],c=H[1],d=H[2],e=H[3],f=H[4],g=H[5],h=H[6],m=H[7];for(j=0;j<64;j++){if(j<16)w[j]=b[i+j]|0;else{var x=w[j-15],y=w[j-2];w[j]=(w[j-16]+(r(x,7)^r(x,18)^(x>>>3))+w[j-7]+(r(y,17)^r(y,19)^(y>>>10)))|0;}var t1=(m+(r(f,6)^r(f,11)^r(f,25))+((f&g)^(~f&h))+K[j]+w[j])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&c)^(a&d)^(c&d)))|0;m=h;h=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0;}H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+d)|0;H[3]=(H[3]+e)|0;H[4]=(H[4]+f)|0;H[5]=(H[5]+g)|0;H[6]=(H[6]+h)|0;H[7]=(H[7]+m)|0;}var o='';for(i=0;i<8;i++)o+=('00000000'+(H[i]>>>0).toString(16)).slice(-8);return o;};</script>
+<script id="cc-default-home">
+/* 261003 명진: 대시보드가 기본 홈 — 이 타일 독바는 대시보드의 «타일 독바»를 골랐을 때만(주소 끝 ?dock).
+   그 밖의 길(즐겨찾기·다른 앱의 «← 허브»·홈 화면 아이콘·옛 주소)은 곧바로 대시보드로 — 방문 기록을 쌓지 않는다(replace) */
+(function(){try{if(!/[?&]dock(?:[=&]|$)/.test(location.search))location.replace('home/'+location.search+location.hash);}catch(e){}})();
+</script>
+<script id="mh-embed">
+/* 261116 명진 «독바가 개인허브에 탭으로» — 홈 대시보드 «타일» 탭 안에 끼워질 때만(?embed=home 이고 홈이 감쌀 때): 머리·홈 타일·바닥 안내를 숨기고 PIN 없이 타일만 보인다.
+   홈 왼쪽 목차에 같은 링크가 이미 PIN 없이 있어 새로 드러나는 것은 없다. PIN 세션 열쇠(maydly_hub_session)는 읽지도 쓰지도 않는다. 주소로 직접 열면 지금처럼 PIN. */
+(function(){try{if(/[?&]embed=home(?:&|$)/.test(location.search)&&window.parent!==window&&/\/hub\/home\//.test(parent.location.pathname))document.documentElement.classList.add('embed');}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f0f6ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="maydly">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-hub-180.png?v=261105"><!-- 261105 브랜드-010 앱 아이콘 규정(C «허브 타일 그대로») — 허브가 기준 아이콘 · 옛 icon-180.png 는 남겨 둠 -->
+<link rel="icon" type="image/png" sizes="32x32" href="icon-hub-32.png?v=261105">
+<link rel="icon" type="image/png" sizes="16x16" href="icon-hub-16.png?v=261105">
+<title>maydly · 개인 허브</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:#f0f6ef url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'112'%20height%3D'112'%3E%3Cg%20fill%3D'%234f9a6a'%20fill-opacity%3D'0.035'%3E%3Cg%20transform%3D'translate(28%2C28)'%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.46)%20rotate(0)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.46)%20rotate(90)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.46)%20rotate(180)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.46)%20rotate(270)'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(84%2C86)'%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.32)%20rotate(0)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.32)%20rotate(90)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.32)%20rotate(180)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.32)%20rotate(270)'%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");color:#2e2a26;font-family:'Pretendard','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+body{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 46px) 20px calc(env(safe-area-inset-bottom) + 50px)}
+
+/* 헤더 */
+.head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.wm{font-size:31px;font-weight:800;letter-spacing:-.7px}
+.wm .d{color:#4f9a6a}
+.who{font-size:12px;color:#a99e8f;padding-bottom:5px}
+
+/* 4열 타일 그리드 (폰 기준) */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{position:relative;text-decoration:none;color:#fff;border-radius:16px;padding:9px;aspect-ratio:1/1;
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  box-shadow:0 5px 13px rgba(90,70,50,.14);transition:transform .16s,box-shadow .16s}
+.tile:active{transform:scale(.96)}
+@media(hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(90,70,50,.22)}}
+.tile .ic{font-size:21px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.42);border-radius:13px;box-shadow:0 2px 7px rgba(70,60,45,.13), inset 0 0 0 1px rgba(255,255,255,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.tile .lb{font-size:11px;font-weight:750;letter-spacing:-.3px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tile .sm{font-size:8px;opacity:.86;margin-top:1px;font-weight:500;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.1);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .arw{position:absolute;top:8px;right:9px;font-size:10px;opacity:.65}
+.tile.wide{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;align-items:center;gap:15px;padding:18px 20px}
+.tile.wide .ic{font-size:29px}
+.tile.wide .wtx{flex:1;min-width:0}
+.tile.wide .arw{position:static;opacity:.75}
+.tile.soon{opacity:.62}
+.tile .soonbadge{position:absolute;top:15px;right:14px;font-size:10px;font-weight:700;background:rgba(255,255,255,.32);
+  padding:3px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+.foot{text-align:center;margin-top:24px;font-size:11.5px;color:#a99e8f;line-height:1.6}
+
+/* PIN 게이트 */
+.gate{position:fixed;inset:0;background:#f0f6ef url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'112'%20height%3D'112'%3E%3Cg%20fill%3D'%234f9a6a'%20fill-opacity%3D'0.035'%3E%3Cg%20transform%3D'translate(28%2C28)'%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.46)%20rotate(0)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.46)%20rotate(90)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.46)%20rotate(180)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.46)%20rotate(270)'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(84%2C86)'%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.32)%20rotate(0)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.32)%20rotate(90)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.32)%20rotate(180)'%2F%3E%3Cpath%20d%3D'M0%200%20C-2.4%2C-10.5%20-17%2C-15.5%20-17%2C-27.5%20C-17%2C-36.5%20-8%2C-40.5%200%2C-32.5%20C8%2C-40.5%2017%2C-36.5%2017%2C-27.5%20C17%2C-15.5%202.4%2C-10.5%200%2C0%20Z'%20transform%3D'scale(0.32)%20rotate(270)'%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+.gate .gw{font-size:34px;font-weight:800;letter-spacing:-.8px}
+.gate .gw .d{color:#4f9a6a}
+.gate .gs{font-size:13px;color:#a2988c;margin-top:-4px}
+.pinrow{display:flex;gap:9px;margin-top:8px;width:100%;max-width:320px}
+.pin{flex:1;min-width:0;font-size:18px;text-align:center;letter-spacing:6px;
+  padding:14px 16px;border:1.5px solid #e2dace;border-radius:14px;background:#fff;color:#2e2a26;outline:none}
+.pin:focus{border-color:#4f9a6a}
+.gobtn{flex:0 0 auto;border:none;background:#4f9a6a;color:#fff;font-size:16px;font-weight:700;
+  padding:14px 22px;border-radius:14px;cursor:pointer}
+.gobtn:active{opacity:.85}
+.err{font-size:12.5px;color:#c2564b;min-height:16px}
+.toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);background:rgba(46,42,38,.9);color:#fff;
+  font-size:13px;font-weight:600;padding:11px 18px;border-radius:22px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88vw;text-align:center}
+.toast.on{opacity:1}
+
+/* ══ v2.5 아이폰 (260930) — 추가만(기존 타일·PIN·디자인 그대로) ══
+   글자 자동 확대 막기 · 타일을 길게 눌러도 글자 선택 안 됨 ·
+   홈 화면 앱에서 maydly 앱을 사파리 겹창(저장소 따로 → PIN·로그인 다시) 대신 이 창 안에서 크게 열고 «‹ 허브»로 돌아오기 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tile{-webkit-user-select:none;user-select:none}
+/* 홈 화면 앱: 타일을 길게 눌러 뜨는 링크 미리보기·메뉴 끄기(거기서 열면 크게 열기를 건너뛰고 사파리 겹창 — 저장소가 따로라 PIN·로그인이 끊긴다) */
+html.standalone .tile{-webkit-touch-callout:none}
+html.ovopen,html.ovopen body{overflow:hidden}
+.ov{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:#f0f6ef;animation:ovIn .24s cubic-bezier(.2,.75,.25,1)}
+.ov[hidden]{display:none}
+.ov:focus{outline:none}
+@keyframes ovIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ovbar{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:calc(env(safe-area-inset-top) + 4px) max(8px,env(safe-area-inset-right)) 4px max(6px,env(safe-area-inset-left));
+  background:rgba(250,253,249,.97);border-bottom:1px solid #e3e9e0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ovback{flex:0 0 auto;display:inline-flex;align-items:center;gap:1px;height:44px;padding:0 12px 0 4px;border:0;border-radius:12px;background:transparent;
+  color:#2d6a3e;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.ovback svg{width:24px;height:24px}
+.ovt{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:750;letter-spacing:-.3px}
+.ovt .oi{width:26px;height:26px;border-radius:8px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 3px 8px -4px rgba(90,70,50,.4)}
+.ovt .onm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ovbtn{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#5d6b5f;cursor:pointer}
+.ovbtn svg{width:20px;height:20px}
+.ovback:active,.ovbtn:active{background:#e6efe3}
+.ovbody{position:relative;flex:1 1 auto;min-height:0;background:#fff;transition:background-color .2s}
+/* 가로 모드: 노치·다이내믹 아일랜드 쪽(좌우 안전 영역)은 비워 둔다 — 끼운 쪽들은 좌우 안전 영역을 스스로 챙기지 않는다.
+   아래: 기본은 홈 막대 위에서 멈춘다. 끼운 쪽이 안전 영역 값을 그대로 받는 기기면(아이폰 사파리) .fullb — 바닥까지 채우고 쪽이 스스로 비운다(두 번 비지 않게).
+   남는 띠는 끼운 쪽 바탕색으로 칠한다(JS) */
+.ovbody iframe{position:absolute;left:env(safe-area-inset-left,0px);top:0;width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+  height:calc(100% - env(safe-area-inset-bottom,0px));border:0;background:#fff}
+.ovbody.fullb iframe{height:100%}
+.ovph{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:12.5px;font-weight:600;color:#7c8a7d;background:#f0f6ef;transition:opacity .3s ease}
+.ovph .oic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 5px 13px rgba(90,70,50,.14);animation:ovp 1.4s ease-in-out infinite}
+.ovph .fpo{display:block;width:64px;height:64px;padding:12px;box-sizing:content-box;border-radius:50%;background:#fff;box-shadow:0 8px 22px -10px rgba(63,143,92,.45),inset 0 0 0 1px #e4ede1}
+.ovph.orbon .oic{display:none}
+.ovph.done{opacity:0;pointer-events:none}
+.ovph .slw{display:none;text-align:center;padding:0 30px;line-height:1.6}
+.ovph.slow .slw{display:block}
+.ovph.slow .ovpt{display:none}
+@keyframes ovp{50%{transform:scale(.92);opacity:.72}}
+@media(prefers-reduced-motion:reduce){ .ov,.ovph .oic{animation:none} }
+
+/* ══ v2.6 아이폰 글씨 (260930) — 추가만(타일 색·아이콘·배치 그대로) ══
+   설명 8→10px 로 키워 폰에서 읽히게 · 이름은 띄어쓰기 자리에서만 꺾이게(「점검/표」처럼 단어 중간 꺾임 없음).
+   타일은 최소 정사각형을 유지하고, 글이 넘칠 때만 세로로 조금 커진다(한 줄 안의 타일 높이는 같게).
+   폰·태블릿(좁은 화면 또는 손가락 입력)에서만 — 데스크톱 모양은 그대로.
+   되돌리기: 이 블록만 지우면 원래대로. */
+@media (max-width:900px), (pointer:coarse){
+  .grid{align-items:stretch}
+  .tile:not(.wide){aspect-ratio:auto;min-height:calc((min(100vw,460px) - 64px)/4);gap:4px}
+  .tile .lb{font-size:11.5px;line-height:1.15;word-break:keep-all;overflow-wrap:anywhere}
+  .tile .sm{font-size:10px;line-height:1.25;margin-top:2px}
+}
+
+/* 261116 홈 «타일» 탭 안(html.embed) — 홈 바탕이 비치게 · 폰은 지금처럼 4칸, 넓은 화면은 칸 수를 늘린다 */
+html.embed,html.embed body{min-height:0;background:transparent}
+html.embed body{max-width:none;margin:0;padding:2px 2px 6px}
+html.embed .head,html.embed .foot,html.embed .gate{display:none!important}
+@media(min-width:600px){html.embed .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}html.embed .tile{padding:12px}html.embed .tile .lb{font-size:13px}html.embed .tile .sm{font-size:10px}html.embed .tile .ic{width:44px;height:44px;font-size:24px}}
+
+/* ══ 261127 묶음(폴더) — 명진 «묶을건 묶어야지 … 너무 다 분리되어서 찾기가 더 어려워» · 그림(목업) «좋아» 받은 그대로.
+   폴더 밖 맨 앞 = grp:'top' · 폴더 6개 = GROUPS · grp 가 없거나 모르는 값이면 맨 끝에 보통 타일로(사라지지 않게).
+   되돌리기: 이 CSS 블록 + 아래 «261127 묶음» JS 블록 + #fp 판 + LINKS 의 grp 칸을 지우면 예전 평평한 격자 */
+.tile.fold{cursor:pointer}
+.fic{width:38px;height:38px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:4px;background:rgba(255,255,255,.55);border-radius:13px;box-shadow:0 2px 7px rgba(70,60,45,.13),inset 0 0 0 1px rgba(255,255,255,.6)}
+.fic span{display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;border-radius:5px;box-shadow:0 1px 2px rgba(70,60,45,.18)}
+@media(min-width:600px){html.embed .fic{width:44px;height:44px}html.embed .fic span{font-size:13px}}
+.fp{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
+.fp[hidden]{display:none}
+.fpb{position:absolute;inset:0;background:rgba(232,240,230,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fpc{position:relative;width:min(100%,640px);max-height:88vh;overflow:auto;background:rgba(255,255,255,.62);border-radius:24px;padding:14px 14px 16px;box-shadow:0 20px 44px -20px rgba(50,80,55,.4),inset 0 0 0 1px rgba(255,255,255,.7)}
+.fpc.anim{animation:fpIn .2s cubic-bezier(.2,.75,.25,1)}
+@keyframes fpIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fpc.anim{animation:none}}
+.fph{display:flex;align-items:center;gap:8px;margin:0 2px 12px}
+.fph b{font-size:19px;font-weight:800;letter-spacing:-.4px;color:#25302a}
+.fph span{font-size:13px;color:#6b746d}
+.fpx{margin-left:auto;width:44px;height:44px;border:0;background:transparent;font-size:28px;font-weight:300;line-height:1;color:#4b564e;cursor:pointer}
+.fpx:focus{outline:none}.fpx:focus-visible{outline:2px solid #4f9a6a;border-radius:10px}
+.grid.fpg{grid-template-columns:repeat(4,1fr)}
+html.fpopen,html.fpopen body{overflow:hidden}
+@media (max-width:900px),(pointer:coarse){.fpg .tile:not(.wide){min-height:calc((min(100vw,640px) - 80px)/4)}}
+/* 홈 «타일» 탭 안(끼운 화면): 판은 타일 탭 자리 안에서 열리고, 끼운 창 높이가 판에 맞춰 늘어난다 */
+html.embed body{position:relative}
+html.embed .fp{position:absolute;inset:0 0 auto 0;min-height:100%;align-items:flex-start;padding:0}
+html.embed .fpb{background:rgba(240,246,239,.6);border-radius:16px}
+html.embed .fpc{max-height:none;width:min(100%,640px)}
+html.embed.fpopen,html.embed.fpopen body{overflow:visible}
+@media(min-width:600px){html.embed .grid.fpg{grid-template-columns:repeat(4,1fr)}}
+/* ══ 261128 «좀더 보기 쉽게» — 폰(좁은 화면)만: 첫 화면·폴더 판을 한 줄 3칸으로 키우고 글씨·아이콘을 키운다. 색·유리 결·순서는 그대로. 되돌리기: 이 블록만 지우면 4칸 */
+@media (max-width:599px){
+  #grid,.grid.fpg{grid-template-columns:repeat(3,1fr);gap:10px}
+  #grid .tile:not(.wide),.fpg .tile:not(.wide){min-height:calc((min(100vw,460px) - 64px)/3);padding:11px;gap:6px}
+  .fpg .tile:not(.wide){min-height:calc((min(100vw,640px) - 76px)/3)}
+  #grid .tile .lb,.fpg .tile .lb{font-size:14px;line-height:1.2}
+  #grid .tile .sm,.fpg .tile .sm{font-size:11px;line-height:1.3}
+  #grid .tile .ic,.fpg .tile .ic{width:44px;height:44px;font-size:24px}
+  #grid .fic{width:50px;height:50px;gap:3px;padding:4px}
+  #grid .fic span{font-size:14px;border-radius:6px}
+  .fph b{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- PIN 게이트 -->
+<div class="gate" id="gate">
+  <div class="gw">maydly<span class="d">.</span></div>
+  <div class="gs">개인 허브 · 명진 &amp; 수빈</div>
+  <div class="pinrow">
+    <input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*"
+      placeholder="PIN" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')tryPin()">
+    <button class="gobtn" onclick="tryPin()">입장</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<!-- 허브 본문 -->
+<div id="app" style="display:none">
+  <div class="head"><div class="wm">maydly<span class="d">.</span><svg width='22' height='22' viewBox='0 0 40 40' style='vertical-align:-3px;margin-left:4px'><g fill='#4f9a6a'><path d='M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z'/><path transform='rotate(90 20 20)' d='M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z'/><path transform='rotate(180 20 20)' d='M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z'/><path transform='rotate(270 20 20)' d='M20,20 C16,14 8,13 8,8 C8,4.5 13,3.5 16,6 C18,7.5 19.5,9 20,10.5 C20.5,9 22,7.5 24,6 C27,3.5 32,4.5 32,8 C32,13 24,14 20,20 Z'/></g><path d='M20,20 Q21,29 25,34' stroke='#4f9a6a' stroke-width='2' fill='none' stroke-linecap='round'/></svg></div><div class="who">명진 · 수빈</div></div>
+  <div class="grid" id="grid"></div>
+  <div class="fp" id="fp" hidden><div class="fpb" id="fpb"></div><div class="fpc" role="dialog" aria-modal="true" aria-labelledby="fpn"><div class="fph"><b id="fpn"></b><span id="fpk"></span><button type="button" class="fpx" id="fpx" aria-label="닫기">×</button></div><div class="grid fpg" id="fpg"></div></div></div>
+  <div class="foot">홈 화면에 추가해 앱처럼 쓰세요<br>명진 · 수빈 전용</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<!-- v2.5 아이폰 홈 화면 앱 전용 «크게 열기» 창 (추가만 · 웹에서는 쓰지 않음) -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ov-n" tabindex="-1" hidden>
+  <div class="ovbar">
+    <button type="button" class="ovback" id="ov-close" aria-label="허브로 돌아가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg>허브</button>
+    <div class="ovt"><span class="oi" id="ov-i" aria-hidden="true"></span><span class="onm" id="ov-n">maydly</span></div>
+    <button type="button" class="ovbtn" id="ov-share" aria-label="주소 보내기" title="주소 보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.8M8.2 7.3 12 3.5l3.8 3.8"/><path d="M8 10.5H6.5a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button>
+    <a class="ovbtn" id="ov-ext" href="https://maydly.github.io/" target="_blank" rel="noopener noreferrer" aria-label="사파리로 열기" title="사파리로 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5h9.5V15M18.5 5.5 6 18"/></svg></a>
+  </div>
+  <div class="ovbody" id="ov-body"></div>
+</div>
+
+<script>
+// 개인 허브 (타일 · 파스텔 뮤트) — 도구는 각자 자리에, 여기선 링크만.
+var LINKS=[
+  // 맨 위: 홈 대시보드로 전환(같은 탭) — 홈 쪽 「▦ 타일 독바」 버튼과 짝 (운영-018)
+  {ic:'📊', g:['#a9cfae','#7fb489'], lb:'홈 대시보드', sm:'오늘 일정 · 돈 · 문의 · 앱 창을 한 화면에 · 구글 🔒', url:'https://maydly.github.io/note/hub/home/', wide:true, self:true},
+  // 1줄
+  {ic:'🌱', g:['#bcd0ac','#a3bd90'], lb:'수빈 앱', sm:'수빈 루틴', url:'https://maydly.github.io/note/subin/', grp:'subin'},
+  {ic:'🔮', g:['#e6c9a8','#d4ad82'], lb:'수빈 사주', sm:'사주·별자리·MBTI 통합', url:'https://subin-routine.web.app/saju/', grp:'subin'},
+  {ic:'🖼️', g:['#d9b8c4','#c59db0'], lb:'촬영 시안', sm:'우중·바다·바다커플·새내기', url:'https://maydly.github.io/note/hub/시안/', grp:'sian'},
+  {ic:'🗺️', g:['#a6c8e2','#80a9cf'], lb:'여행지도', sm:'도시 965 · 촬영지 10,525 · 내 장소', url:'https://maydly.github.io/note/travel/', grp:'trip'},
+  {ic:'🎮', g:['#efc2b3','#dfa28f'], lb:'둘이 할 게임', sm:'2인 협동 · 1인 추리 129개', url:'https://maydly.github.io/note/games/', grp:'subin'},
+  {ic:'📱', g:['#d3bfe0','#b79bd4'], lb:'명진앱', sm:'할일·구매·보유·가계부', url:'https://maydly.github.io/note/myapp/', grp:'top'},
+  // 2줄
+  {ic:'🕐', g:['#e3cf9d','#d0b97e'], lb:'페이용캘린더', sm:'페이 촬영 1시간 타임테이블 · 야외 문의', url:'https://maydly.github.io/maydly-cal/pay.html', grp:'book'},
+  {ic:'🍀', g:['#a8d3a0','#7fb877'], lb:'협업캘린더', sm:'협업 고객에게 보낼 링크', url:'https://maydly.github.io/maydly-cal/', grp:'book'},
+  {ic:'🤝', g:['#ddd0b4','#c3b08c'], lb:'협업 안내', sm:'협업 문의에 보낼 안내서 · 공지 포함', url:'https://maydly.github.io/collab/', grp:'book'},
+  {ic:'📅', g:['#e7bcb4','#dda79d'], lb:'명진 캘린더', sm:'촬영 일정 관리', url:'https://maydly.github.io/maydly-cal/admin.html', grp:'top'},
+  // 3줄
+  {ic:'📸', g:['#ecd3ab','#dcbd8d'], lb:'대표 사진맵', sm:'2024–2026 모델 전체 · 구글 🔒', url:'https://maydly.github.io/note/hub/photomap/', grp:'sian'},
+  {ic:'📋', g:['#cdd9b0','#aec48f'], lb:'설문데이터', sm:'시안 문의 DB · 구글 🔒', url:'https://maydly.github.io/note/hub/설문데이터/', grp:'book'},
+  {ic:'📖', g:['#c6d4bb','#a3b995'], lb:'시안 읽힘', sm:'어디까지 보고 어디서 멈추나 · 구글 🔒', url:'https://maydly.github.io/note/hub/설문데이터/#views', grp:'book'},
+  {ic:'🎞️', g:['#e0b9a0','#caa080'], lb:'빈티지 필름', sm:'도감·구매처·재고·셋팅', url:'https://maydly.github.io/note/film/', grp:'gear'},
+  {ic:'🎥', g:['#a7cdd0','#85b3b7'], lb:'장비 비교자료', sm:'촬영장비 비교', url:'https://maydly.github.io/note/07_장비비교자료/', grp:'gear'},
+  {ic:'💡', g:['#d8cba8','#c2b184'], lb:'조명 셋업 짜기', sm:'결정 13개 → 구매계획', url:'https://maydly.github.io/note/07_장비비교자료/11_조명셋업짜기_latest.html', grp:'gear'},
+  {ic:'🌿', g:['#bcdcb6','#8ac07d'], lb:'단어 여정', sm:'촬영 전, 오늘의 나 다섯 단어', url:'https://maydly.github.io/maydly-hub/word-journey/', grp:'sian'},
+  // 4줄
+  {ic:'📖', g:['#c3c4e4','#a9abd6'], lb:'note 아카이브', sm:'스터디 노트', url:'https://maydly.github.io/note/', grp:'check'},
+  {ic:'✨', g:['#e6b8c8','#d59fb3'], lb:'maydly 시안', sm:'고객에게 보내는 maydly 소개 페이지', url:'https://maydly.github.io/?owner=1', grp:'sian'},
+  {ic:'🧭', g:['#b7c9b0','#94ae8c'], lb:'독립 준비 점검표', sm:'6개 기둥 · 자가진단 18 · 사진대회 · 구글 🔒', url:'https://maydly.github.io/note/prep/', grp:'check'},
+  {ic:'🏛️', g:['#9ab5a8','#7a9e90'], lb:'거버넌스', sm:'주간·격주·4주 점검', url:'https://maydly.github.io/note/hub/governance/', grp:'check'},
+  {ic:'📷', g:['#c3d6b8','#9dbb8e'], lb:'일본 렌즈 직접구매', sm:'올드렌즈 28종 값표 · 지역별 중고점 · 도쿄·후쿠오카 등', url:'https://maydly.github.io/note/osaka/', grp:'trip'},
+  {ic:'🕹️', g:['#c9d6ee','#a7b9df'], lb:'넷이 할 게임', sm:'4인 PC 게임 75개 · 친구들과 같이 고르기', url:'https://maydly.github.io/note/games4/', grp:'subin'},
+  {ic:'🔦', g:['#e0d3b0','#c9b78e'], lb:'3D 조명 테스트', sm:'셋업 미리 보기 · 계획도', url:'https://maydly.github.io/note/light3d/', grp:'gear'},
+   {ic:'🖥️', g:['#c6d3e8','#a3b5d6'], lb:'둘이 갈 PC방', sm:'둘만의 방 · 주차 · 가격 비교 13곳', url:'https://maydly.github.io/note/pcbang/', grp:'subin'},
+  {ic:'🧭', g:['#cfe0c4','#a9c79a'], lb:'관리 개선방향', sm:'검색 결과 관리 · 구글 🔒', url:'https://maydly.github.io/note/hub/관리개선방향/', grp:'sian'},
+  {ic:'🌏', g:['#a3bde0','#7f9ccc'], lb:'신의눈 3D', sm:'촬영지·내 장소를 3D 지구본에서', url:'https://maydly.github.io/gev/', grp:'trip'},
+  {ic:'🌷', g:['#efc6cf','#dfa6b4'], lb:'내 꽃 정하기', sm:'촬영에 들 꽃 고르기 · 고객용 도구', url:'https://maydly.github.io/flower/', grp:'sian'},
+  {ic:'🌐', g:['#d6e4cc','#b2cba3'], lb:'브랜드 사이트', sm:'maydly 새 브랜드 사이트 · 작업 갤러리', url:'https://maydly.github.io/brand/', grp:'sian'},
+  {ic:'🏢', g:['#cfd8cc','#a9b9a4'], lb:'maydly 사무실', sm:'사무실 PC 현황판 · 지시 · 구글 🔒', url:'https://maydly.github.io/note/office/', grp:'check'},
+  {ic:'🗝️', g:['#e3c7b0','#cfa88a'], lb:'방탈출 도장깨기', sm:'전국 839곳 · 넷이 75분+ · 커플 둘이', url:'https://maydly.github.io/note/escape-dojang/', grp:'subin'},
+  {ic:'🤖', g:['#c8c2e2','#aaa1d2'], lb:'AI 에이전트 운영체계', sm:'작업장 에이전트 흐름 · 교육 페이지', url:'https://maydly.github.io/note/03_AI에이전트운영체계/', grp:'check'},
+  {ic:'🏝️', g:['#c9dcc0','#a6c49a'], lb:'연말연시 일본 여행', sm:'12/29~1/6 · 숙소 고르기 · 경치·가게·교통 비교', url:'https://maydly.github.io/note/yearend-trip/', grp:'trip'},
+  {ic:'📖', g:['#e8d6d9','#cdaab1'], lb:'내년 시안 2번', sm:'책으로 보는 목업 · 글 고치기판', url:'https://maydly.github.io/note/sian-2027/?t=2&s=0', grp:'sian'},
+  {ic:'🖼️', g:['#dcd6cc','#bfb6a6'], lb:'가족사진 액자 고르기', sm:'액자 4가지 비교 · 가족 답 모아 보기', url:'https://maydly.github.io/note/family-frame/'},
+  {ic:'💬', g:['#d9e2d4','#b7c7ae'], lb:'카톡 채널 정리', sm:'프로필 사진 · 배경 시안 · 지난 글 정리 순서', url:'https://maydly.github.io/note/kakao-channel/'},
+  {ic:'🖼️', g:['#e3e8de','#c4d0bb'], lb:'대문 사진 시안', sm:'브랜드 사이트 대문 — 올릴 때마다 성격별 최신 사진', url:'https://maydly.github.io/note/brand-home-auto/'},
+  {ic:'📌', g:['#dde3d3','#bcc8ae'], lb:'모아 둔 것 다시 보기', sm:'보낸 릴스·스킬 24개 · 하나씩 보고 응/아니', url:'https://maydly.github.io/note/picks/'},
+  {ic:'🌐', g:['#dfe6dc','#bccbb6'], lb:'사이트 번역 뜻 확인', sm:'브랜드 사이트 영어·일본어 · 외국 손님이 읽는 뜻 확인', url:'https://maydly.github.io/note/brand-translate/'}
+];
+var PW_HASH='9923e00231428d5272881c78ed1ffe7340dd73f4792d45ad24b5ab469fcc1a4b';
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+// ===== 261127 묶음(폴더) — 폴더 밖 맨 앞(grp:'top') → 폴더 6개 → 묶음 없는 타일(맨 끝). 타일 순서·주소·여는 방식은 그대로 =====
+var GROUPS=[{k:'book',name:'예약 · 문의'},{k:'sian',name:'시안 · 브랜드'},{k:'gear',name:'장비 · 필름'},{k:'trip',name:'여행 · 지도'},{k:'check',name:'점검 · 기록'},{k:'subin',name:'수빈'}];
+function tileHTML(l){
+    var g='linear-gradient(150deg,'+l.g[0]+','+l.g[1]+')';
+    if(l.soon){
+      return '<a class="tile soon" href="#" onclick="soon(event)" style="background:'+g+'">'
+        +'<div class="soonbadge">준비중</div><div class="ic">'+l.ic+'</div>'
+        +'<div><div class="lb">'+esc(l.lb)+'</div><div class="sm">'+esc(l.sm)+'</div></div></a>';
+    }
+    if(l.wide){
+      // self: 같은 탭에서 이동(홈 대시보드 전환용). 그 밖의 넓은 타일은 지금처럼 새 탭
+      return '<a class="tile wide" href="'+esc(l.url)+'"'+(l.self?'':' target="_blank" rel="noopener noreferrer"')+' style="background:'+g+'">'
+        +'<div class="ic">'+l.ic+'</div>'
+        +'<div class="wtx"><div class="lb">'+esc(l.lb)+'</div><div class="sm">'+esc(l.sm)+'</div></div>'
+        +'<div class="arw">'+(l.self?'→':'↗')+'</div></a>';
+    }
+    return '<a class="tile" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer" style="background:'+g+'">'
+      +'<div class="arw">↗</div><div class="ic">'+l.ic+'</div>'
+      +'<div><div class="lb">'+esc(l.lb)+'</div><div class="sm">'+esc(l.sm)+'</div></div></a>';
+}
+var FOLDS=[];
+function foldHTML(gi,L){var G=GROUPS[gi],f=L[0];
+  var mini=L.slice(0,4).map(function(l){return '<span style="background:linear-gradient(150deg,'+l.g[0]+','+l.g[1]+')">'+l.ic+'</span>';}).join('');
+  var names=L.length+'개 · '+L.slice(0,3).map(function(l){return l.lb;}).join(' · ')+(L.length>3?' …':'');
+  return '<a class="tile fold" href="#" role="button" aria-haspopup="dialog" data-g="'+gi+'" style="background:linear-gradient(150deg,'+f.g[0]+','+f.g[1]+')">'
+    +'<div class="fic" aria-hidden="true">'+mini+'</div><div><div class="lb">'+esc(G.name)+'</div><div class="sm">'+esc(names)+'</div></div></a>';}
+function render(){
+  var EMB=document.documentElement.classList.contains('embed');
+  var vis=LINKS.filter(function(l){return !(EMB&&l.self);});
+  var known={};GROUPS.forEach(function(G){known[G.k]=1;});
+  var h='';FOLDS=[];
+  vis.forEach(function(l){if(l.wide)h+=tileHTML(l);});                                    // 넓은 타일(홈 대시보드)은 지금처럼 맨 위
+  vis.forEach(function(l){if(!l.wide&&l.grp==='top')h+=tileHTML(l);});                     // 폴더 밖 맨 앞
+  GROUPS.forEach(function(G,gi){var L=vis.filter(function(l){return !l.wide&&l.grp===G.k;});FOLDS[gi]=L;if(L.length)h+=foldHTML(gi,L);});
+  vis.forEach(function(l){if(!l.wide&&l.grp!=='top'&&!known[l.grp])h+=tileHTML(l);});      // 묶음이 없거나 모르는 값 → 맨 끝(사라지지 않게)
+  document.getElementById('grid').innerHTML=h;
+}
+function openFold(gi,from){
+  var G=GROUPS[gi],L=FOLDS[gi]||[];if(!L.length)return;
+  document.getElementById('fpn').textContent=G.name;document.getElementById('fpk').textContent=L.length+'개';
+  document.getElementById('fpg').innerHTML=L.map(tileHTML).join('');
+  var fp=document.getElementById('fp'),c=fp.querySelector('.fpc'),EMB=document.documentElement.classList.contains('embed');
+  fp.hidden=false;fp._t=Date.now();document.documentElement.classList.add('fpopen');
+  if(EMB){var need=c.offsetHeight+16;document.body.style.minHeight=need>document.body.offsetHeight?need+'px':'';}
+  c.classList.remove('anim');
+  if(from){var r=from.getBoundingClientRect(),q=c.getBoundingClientRect();c.style.transformOrigin=(r.left+r.width/2-q.left)+'px '+(r.top+r.height/2-q.top)+'px';}
+  void c.offsetWidth;c.classList.add('anim');
+  if(EMB){try{c.scrollIntoView({block:'nearest'});}catch(e){}}
+}
+function closeFold(){var fp=document.getElementById('fp');if(!fp||fp.hidden)return;fp.hidden=true;document.documentElement.classList.remove('fpopen');document.body.style.minHeight='';}
+document.addEventListener('click',function(ev){
+  var a=ev.target&&ev.target.closest?ev.target.closest('a.fold'):null;
+  if(a){ev.preventDefault();openFold(+a.getAttribute('data-g'),a);return;}
+  if(ev.target&&(ev.target.id==='fpb'||ev.target.id==='fpx')){closeFold();return;}
+  // 폴더 안 타일: PC(마우스)는 판을 열어 둔 채 새 탭 · 폰·홈 화면 앱은 열고 나면 판을 닫아 둔다(돌아오면 첫 화면)
+  var t=ev.target&&ev.target.closest?ev.target.closest('#fpg a.tile'):null;
+  if(t){var desk=false;try{desk=matchMedia('(hover:hover) and (pointer:fine)').matches;}catch(e){}if(!desk)setTimeout(closeFold,0);}
+});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=document.getElementById('ov');if(o&&!o.hidden)return;closeFold();});
+// 폴더를 빠르게 두 번 누르면 두 번째 누름이 막 열린 판 안 타일에 맞는다 — 열린 직후 0.35초는 판 안 누름을 무시(다른 click 처리보다 먼저 붙어 있어 앱 열기도 막힘)
+document.addEventListener('click',function(ev){var fp=document.getElementById('fp');if(fp&&!fp.hidden&&fp._t&&Date.now()-fp._t<350&&ev.target&&ev.target.closest&&ev.target.closest('#fp')){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+// ===== 블록 끝: 261127 묶음(폴더) =====
+function soon(e){e.preventDefault();toast('대표 사진맵은 곧 연결됩니다');}
+var _tt;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(function(){t.classList.remove('on');},2200);}
+function enter(){document.getElementById('gate').style.display='none';document.getElementById('app').style.display='';render();}
+function tryPin(){
+  var v=document.getElementById('pin').value.trim();
+  if(sha256(v)===PW_HASH){try{localStorage.setItem('maydly_hub_session','1');}catch(e){}enter();}
+  else{document.getElementById('err').textContent='PIN이 맞지 않습니다.';document.getElementById('pin').value='';document.getElementById('pin').focus();}
+}
+// 컴팩트 SHA-256 (http/localhost·file 환경에서도 동작)
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var mp=Math.pow,mw=mp(2,32),result='',i,j,words=[],abl=ascii.length*8,hash=[],k=[],pc=0,isC={};
+  for(var c=2;pc<64;c++){if(!isC[c]){for(i=0;i<313;i+=c)isC[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0;}}
+  ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+  for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return;words[i>>2]|=j<<((3-i)%4)*8;}
+  words[words.length]=((abl/mw)|0);words[words.length]=(abl);
+  for(j=0;j<words.length;){var w=words.slice(j,j+=16),oh=hash;hash=hash.slice(0,8);
+    for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=i<16?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;}
+    for(i=0;i<8;i++)hash[i]=(hash[i]+oh[i])|0;}
+  for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?0:'')+b.toString(16);}
+  return result;
+}
+// ===== maydly 통합 로그인 (260929) =====
+// 한 기기에서 한 번(PIN 한 번 또는 구글 로그인 한 번)이면 maydly 앱이 다 열리게 하는 추가 블록.
+//  · 다른 maydly 앱(명진앱 mj_session · 관리자 캘린더 maydly_session)에서 PIN 을 통과했으면 여기도 통과
+//  · 이 기기에 허용 계정(명진·수빈)의 maydly 구글 로그인 기록이 있으면 PIN 없이 통과
+//    (Firebase SDK 없이 기록을 「읽기만」 한다 — localStorage 와 IndexedDB firebaseLocalStorageDb)
+//  · 여기서 PIN 을 통과하면 세 앱 표시(maydly_hub_session·mj_session·maydly_session)를 모두 '1'로
+//  · 구글 로그인으로 통과했을 때는 아무 키도 쓰지 않는다(구글 로그아웃하면 다시 잠기게)
+// 되돌리기: 이 블록(아래 「블록 끝」까지)을 통째로 지우면 원래대로.
+(function(){
+  var SSO_KEYS=['maydly_hub_session','mj_session','maydly_session'];
+  var SSO_ALLOWED_FP=['4b92945e547a0ae243dd55d2f404251d5562c2dbacd965db5646ce7e551fa877','b3ab74436ca2504a4c522355e23ebc5c837c55291c37ddb9122945bfae799e47']; /* 주소 대신 지문 — 261225 */
+  var SSO_PREFIX='firebase:authUser:AIzaSyBfyRE7CNENjgSfe25xHAdr87gOllpYtvM:';
+  function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function gateShown(){var g=document.getElementById('gate');return !!g&&g.style.display!=='none';}
+  function ssoEnter(){if(gateShown())enter();}
+  function okUser(u){
+    var em=u&&typeof u.email==='string'?u.email.trim().toLowerCase():'';
+    return !!em&&SSO_ALLOWED_FP.indexOf(mdFp(em))>=0;
+  }
+  // PIN 통과 → 세 앱 표시 모두 '1' (같은 PIN 이라 보안 수준 동일)
+  var origTryPin=tryPin;
+  window.tryPin=function(){
+    var r=origTryPin.apply(this,arguments);
+    try{if(localStorage.getItem('maydly_hub_session')==='1'){for(var i=0;i<SSO_KEYS.length;i++)localStorage.setItem(SSO_KEYS[i],'1');}}catch(e){}
+    return r;
+  };
+  // 이 앱 표시가 이미 '1'이면 원래 자동 입장 줄이 처리 → 여기선 손대지 않음(두 번 입장 방지)
+  if(ls('maydly_hub_session')==='1')return;
+  // (1) 다른 maydly 앱의 PIN 통과 표시
+  for(var i=1;i<SSO_KEYS.length;i++){if(ls(SSO_KEYS[i])==='1'){ssoEnter();return;}}
+  // (2) localStorage 에 남은 구글 로그인 기록 (browserLocalPersistence 쓰는 앱들)
+  try{
+    for(var j=0;j<localStorage.length;j++){
+      var k=localStorage.key(j);
+      if(k&&k.indexOf(SSO_PREFIX)===0){
+        var u=null;try{u=JSON.parse(localStorage.getItem(k));}catch(e){}
+        if(okUser(u)){ssoEnter();return;}
+      }
+    }
+  }catch(e){}
+  // (3) IndexedDB 에 남은 구글 로그인 기록 (기본 저장 방식 앱들 — 예: 수빈 앱). 읽기 전용.
+  try{
+    if(!window.indexedDB)return;
+    var req=indexedDB.open('firebaseLocalStorageDb');
+    // DB 가 없으면 새로 만들지 않도록 즉시 취소
+    req.onupgradeneeded=function(e){try{e.target.transaction.abort();}catch(x){}};
+    req.onerror=function(e){try{e.preventDefault();}catch(x){}};
+    req.onblocked=function(){};
+    req.onsuccess=function(){
+      var db=req.result;
+      try{
+        if(!db.objectStoreNames.contains('firebaseLocalStorage')){db.close();return;}
+        var tx=db.transaction('firebaseLocalStorage','readonly');
+        var st=tx.objectStore('firebaseLocalStorage');
+        var all=st.getAll();
+        all.onsuccess=function(){
+          var rows=all.result||[],hit=false;
+          for(var n=0;n<rows.length;n++){
+            var row=rows[n]||{};
+            var key=String(row.fbase_key||''),val=row.value;
+            if(typeof val==='string'){try{val=JSON.parse(val);}catch(x){val=null;}}
+            if(key.indexOf(SSO_PREFIX)===0&&okUser(val)){hit=true;break;}
+          }
+          if(hit)ssoEnter();
+        };
+        tx.oncomplete=tx.onerror=tx.onabort=function(){try{db.close();}catch(x){}};
+      }catch(x){try{db.close();}catch(y){}}
+    };
+  }catch(e){}
+})();
+// ===== 블록 끝: maydly 통합 로그인 (260929) =====
+if(document.documentElement.classList.contains('embed')||localStorage.getItem('maydly_hub_session')==='1')enter();
+else document.getElementById('pin').focus();
+// 261116 홈 «타일» 탭 안 — 홈이 아이폰 홈 화면 앱이면(홈이 __mhOpenTile 을 둠) 같은 주소 타일은 홈의 «크게 열기» 창으로. 그 밖(웹)은 지금처럼 새 탭
+document.addEventListener('click',function(ev){
+  if(!document.documentElement.classList.contains('embed')||ev.defaultPrevented)return;
+  var a=ev.target&&ev.target.closest?ev.target.closest('a.tile[target="_blank"]'):null;if(!a)return;
+  var f=null;try{f=parent.__mhOpenTile;}catch(e){}if(typeof f!=='function')return;
+  var u;try{u=new URL(a.href,location.href);}catch(e){return;}if(u.origin!==location.origin)return;
+  ev.preventDefault();f(u.href);
+},true);
+</script>
+<script>
+// ===== v2.5 아이폰 홈 화면 앱 (260930) — 추가 블록. 저장 없음(localStorage·IndexedDB 에 쓰지 않는다) =====
+//  ① 홈 화면 앱(standalone)에서 maydly 타일을 누르면 사파리 겹창 대신 이 창 안에서 크게 연다 — 같은 저장소라 PIN·통합 로그인이 이어진다.
+//     다른 주소(수빈 사주 subin-routine.web.app)·홈 대시보드(같은 창)는 그대로. 웹(데스크톱·사파리 탭)은 지금처럼 새 탭.
+//  ② 앱이 얼어 있다 깨어났을 때 타일 목록이 바뀌었으면(새 타일 추가 등) 페이지를 읽기만 해서 비교한 뒤 다시 불러온다.
+//  ③ 설치된 앱 안에서는 «홈 화면에 추가해…» 안내 줄을 감춘다.
+// 되돌리기: 이 <script> 블록과 위 v2.5 CSS·#ov 블록을 지우면 원래대로.
+(function(){
+  // 폰·패드(손가락)의 홈 화면 앱만 — 데스크톱에 «앱 설치»한 창(크롬·엣지·맥 사파리 Dock)은 지금처럼 새 탭
+  var SA=false;
+  try{var mm=function(q){return !!(window.matchMedia&&matchMedia(q).matches);};
+    SA=navigator.standalone===true||(mm('(display-mode: standalone)')&&mm('(pointer: coarse)'));}catch(e){}
+  if(window.top!==window)SA=false;
+  var $=function(id){return document.getElementById(id);};
+
+  // ③ (+ 홈 화면 앱 표시 — 타일을 길게 눌러 뜨는 미리보기·메뉴 끄기용 CSS)
+  if(SA){document.documentElement.classList.add('standalone');var ft=document.querySelector('.foot');if(ft)ft.textContent='명진 · 수빈 전용';}
+
+  // ② 타일 목록 비교(이름|주소) → 다르면 다시 불러오기. 15분에 한 번까지, 화면에 돌아왔을 때만
+  var sigOf=function(list){return list.map(function(l){return l.lb+'|'+l.url+'|'+(l.grp||'');}).join('\n');};   // 261127 묶음(grp)이 바뀌어도 다시 불러오게
+  var MINE=sigOf(LINKS),lastChk=Date.now();
+  function sigText(t){
+    var i=t.indexOf('var LINKS=['),j=i<0?-1:t.indexOf('];',i);
+    if(j<0)return null;
+    var body=t.slice(i,j),re=/lb:'([^']*)'[^\n]*?url:'([^']*)'(?:[^\n]*?grp:'([^']*)')?/g,m,out=[];
+    while((m=re.exec(body)))out.push(m[1]+'|'+m[2]+'|'+(m[3]||''));
+    return out.length?out.join('\n'):null;
+  }
+  function check(){
+    if(document.visibilityState!=='visible'||Date.now()-lastChk<15*60*1000||navigator.onLine===false||!window.fetch)return;
+    lastChk=Date.now();
+    fetch(location.pathname,{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.text():null;}).then(function(t){
+      var sg=t&&sigText(t);
+      if(sg&&sg!==MINE&&$('ov').hidden&&document.activeElement!==$('pin'))location.reload();
+    }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange',check);
+  window.addEventListener('pageshow',function(e){if(e.persisted)check();});
+
+  if(!SA)return;   // ↓ ① 홈 화면 앱에서만
+  var ov=$('ov'),body=$('ov-body'),on=$('ov-n'),oi=$('ov-i'),ext=$('ov-ext'),share=$('ov-share');
+  var cur='',from=null,timer=0,orb=null,orbMod=null;
+  function info(href){for(var i=0;i<LINKS.length;i++)if(LINKS[i].url===href)return LINKS[i];return null;}
+  function send(){
+    var t=on.textContent;
+    if(navigator.share){navigator.share({title:t,url:cur}).catch(function(){});return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(cur).then(function(){toast('주소를 복사했어요');},function(){toast(cur);});
+  }
+  function close(quiet){
+    if(ov.hidden)return;
+    clearTimeout(timer);
+    if(orb){try{orb.stop();}catch(e){}orb=null;}
+    Array.prototype.slice.call(body.querySelectorAll('iframe')).forEach(function(f){try{f.src='about:blank';}catch(e){}});
+    body.innerHTML='';body.classList.remove('fullb');body.style.backgroundColor='';
+    ov.hidden=true;document.documentElement.classList.remove('ovopen');
+    if(!quiet&&from&&from.isConnected){try{from.focus({preventScroll:true});}catch(e){}}
+    from=null;
+  }
+  // 허브 주소인지 — 'dock'(이 독바 /note/hub/) · 'home'(홈 대시보드 /note/hub/home/) · ''(그 밖)
+  function hubKind(href){
+    var u;try{u=new URL(href,location.href);}catch(e){return '';}
+    if(u.origin!==location.origin&&u.origin!=='https://maydly.github.io')return '';
+    var p=u.pathname.replace(/index\.html$/,'');
+    if(/\/note\/hub\/$/.test(p))return 'dock';
+    if(/\/note\/hub\/home\/(preview\.html)?$/.test(p))return 'home';
+    return '';
+  }
+  // 크게 연 앱 안의 «← 허브»(명진앱 머리 · 필름 · 점검표 · 떠 있는 버튼) = 이 창을 닫고 독바로. 홈 대시보드 링크면 닫고 같은 창에서 홈으로
+  function onHub(k){close();if(k==='home')location.href=new URL('home/',location.href).href;}
+  // 끼운 쪽이 안전 영역 값을 받는지 재 보고(아이폰 사파리는 부모 값을 그대로 넘긴다고 알려짐) 바닥 채움을 정하고, 남는 띠를 쪽 바탕색으로 칠한다
+  function fit(f){
+    try{
+      var d=f.contentDocument,w=f.contentWindow;if(!d||!w)return;
+      var pb=d.createElement('div');
+      pb.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+      (d.body||d.documentElement).appendChild(pb);
+      var cs=w.getComputedStyle(pb),pass=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.paddingLeft)||0)>0;
+      pb.parentNode.removeChild(pb);
+      body.classList.toggle('fullb',pass);
+      var bg=function(el){var c=el?w.getComputedStyle(el).backgroundColor:'';return c&&c!=='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(c)?c:'';};
+      body.style.backgroundColor=bg(d.body)||bg(d.documentElement)||'#fff';
+    }catch(e){}
+  }
+  // 창 안 쪽이 뜰 때마다(첫 쪽뿐 아니라 안에서 다음 쪽으로 넘어가도) — 저장 없음, 끼운 쪽 화면에만 손댄다
+  function embed(f){
+    var d,w;try{d=f.contentDocument;w=f.contentWindow;}catch(e){return false;}
+    if(!d||!w)return false;
+    var k='';try{k=hubKind(w.location.href);}catch(e){}
+    if(k){onHub(k);return true;}   // 스크립트로 허브에 들어와 버린 경우까지 — 독바 안에 독바가 겹치지 않게
+    try{if(d.head&&!d.getElementById('mh-embed-css')){var st=d.createElement('style');st.id='mh-embed-css';st.textContent='#maydlyHubBtn{display:none!important}';d.head.appendChild(st);}}catch(e){}
+    try{if(!d.__mhHub){d.__mhHub=1;d.addEventListener('click',function(ev){
+      if(ev.defaultPrevented||ev.button>0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+      var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+      var k2=hubKind(a.href);if(!k2)return;
+      ev.preventDefault();ev.stopPropagation();onHub(k2);
+    },true);}}catch(e){}
+    fit(f);f.__mhFit=1;
+    return false;
+  }
+  window.addEventListener('resize',function(){if(ov.hidden)return;var f=body.querySelector('iframe');if(f&&f.__mhFit)fit(f);});
+  function open(url,a,l){
+    close(true);
+    cur=url;from=a;
+    var g=l?'linear-gradient(150deg,'+l.g[0]+','+l.g[1]+')':'linear-gradient(150deg,#a9cfae,#7fb489)';
+    var nm=l?l.lb:'maydly';
+    on.textContent=nm;oi.style.background=g;oi.textContent=l?l.ic:'🍀';
+    ext.href=url;share.hidden=!(navigator.share||(navigator.clipboard&&navigator.clipboard.writeText));
+    var ph=document.createElement('div');ph.className='ovph';ph.setAttribute('aria-hidden','true');
+    ph.innerHTML='<span class="oic"></span><span class="ovpt"></span><span class="slw">느리게 열리고 있어요 — 조금 더 기다리거나 오른쪽 위 ↗ 로 사파리에서 열 수 있어요</span>';
+    ph.querySelector('.oic').style.background=g;ph.querySelector('.oic').textContent=l?l.ic:'🍀';
+    ph.querySelector('.ovpt').textContent=nm+' 여는 중…';
+    var f=document.createElement('iframe');f.title=nm;f.setAttribute('allow','clipboard-write; geolocation; fullscreen; accelerometer; gyroscope; magnetometer');
+    body.appendChild(ph);body.appendChild(f);
+    var done=false;
+    f.addEventListener('load',function(){
+      if(!f.getAttribute('src'))return;
+      if(embed(f))return;             // 매번 — 떠 있는 «← 허브» 숨김 · 허브 링크 가로채기 · 안전 영역 맞춤
+      if(done)return;                 // ↓ 자리표시·구슬 치우기는 처음 한 번만
+      done=true;clearTimeout(timer);
+      if(orb){try{orb.stop();}catch(e){}orb=null;}
+      ph.classList.add('done');setTimeout(function(){if(ph.parentNode)ph.parentNode.removeChild(ph);},320);
+    });
+    timer=setTimeout(function(){if(!done)ph.classList.add('slow');},12000);
+    (orbMod||(orbMod=import('./home/orbs.js').catch(function(){return null;}))).then(function(m){
+      if(!m||done||!ph.isConnected)return;
+      var slot=document.createElement('span');slot.className='fpo';ph.insertBefore(slot,ph.firstChild);ph.classList.add('orbon');
+      try{orb=m.mountOrb(slot,{state:'working',size:64,label:nm+' 여는 중'});}catch(e){ph.classList.remove('orbon');}
+    });
+    f.setAttribute('src',url);
+    ov.hidden=false;document.documentElement.classList.add('ovopen');
+    try{ov.focus({preventScroll:true});}catch(e){}
+  }
+  $('ov-close').addEventListener('click',function(){close();});
+  share.addEventListener('click',send);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close();});
+  document.addEventListener('click',function(ev){
+    if(ev.defaultPrevented||ev.button>0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+    var a=ev.target&&ev.target.closest?ev.target.closest('a.tile'):null;
+    if(!a||a.getAttribute('target')!=='_blank')return;
+    var u;try{u=new URL(a.href,location.href);}catch(e){return;}
+    if(u.origin!==location.origin)return;   // 다른 주소 — 지금처럼 겹창
+    ev.preventDefault();ev.stopPropagation();
+    if(typeof closeFold==='function')closeFold();   // 261127 폴더 안 앱을 열면 폴더는 닫아 둔다(돌아오면 첫 화면)
+    open(u.href,a,info(a.getAttribute('href')));
+  },true);
+})();
+// ===== 블록 끝: v2.5 아이폰 홈 화면 앱 (260930) =====
+</script>
+</body>
+</html>

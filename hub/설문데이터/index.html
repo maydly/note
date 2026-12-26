@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><script>/* 지문 비교(261225) — 공개 코드에 이메일을 글자로 두지 않으려고, 로그인 이메일을 SHA-256 «지문»으로 바꿔 비교한다. 앞뒤 공백·대소문자는 무시한다(지메일 주소는 대소문자를 가리지 않아 같은 계정만 통과). 이상한 글자가 오면 통과시키지 않는다. */window.mdFp=window.mdFp||function(s){var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2],H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],t,L,n,b=[],w=[],i,j;try{t=unescape(encodeURIComponent(String(s==null?'':s).trim().toLowerCase()))}catch(e){t=''}L=t.length;n=(((L+8)>>6)+1)*16;for(i=0;i<n;i++)b[i]=0;for(i=0;i<L;i++)b[i>>2]|=(t.charCodeAt(i)&255)<<(24-(i%4)*8);b[L>>2]|=0x80<<(24-(L%4)*8);b[n-1]=(L*8)|0;b[n-2]=Math.floor(L*8/4294967296)|0;function r(x,k){return(x>>>k)|(x<<(32-k));}for(i=0;i<n;i+=16){var a=H[0],c=H[1],d=H[2],e=H[3],f=H[4],g=H[5],h=H[6],m=H[7];for(j=0;j<64;j++){if(j<16)w[j]=b[i+j]|0;else{var x=w[j-15],y=w[j-2];w[j]=(w[j-16]+(r(x,7)^r(x,18)^(x>>>3))+w[j-7]+(r(y,17)^r(y,19)^(y>>>10)))|0;}var t1=(m+(r(f,6)^r(f,11)^r(f,25))+((f&g)^(~f&h))+K[j]+w[j])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&c)^(a&d)^(c&d)))|0;m=h;h=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0;}H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+d)|0;H[3]=(H[3]+e)|0;H[4]=(H[4]+f)|0;H[5]=(H[5]+g)|0;H[6]=(H[6]+h)|0;H[7]=(H[7]+m)|0;}var o='';for(i=0;i<8;i++)o+=('00000000'+(H[i]>>>0).toString(16)).slice(-8);return o;};</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>maydly · 설문데이터</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --bg:#F5F7EF; --card:#FFFFFF; --line:#E4EAD6; --line2:#EEF2E6;
+    --green:#4A7A35; --green-l:#7DAB5A; --mint:#EAF2DC;
+    --ink:#2A3820; --sub:#6A8055; --sub-l:#9CB183; --warn:#B98A3C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Pretendard','Noto Sans KR',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 60px;position:relative;}
+  .clover{position:fixed;color:#CFE0B4;opacity:.5;pointer-events:none;user-select:none;z-index:0;}
+  .c1{top:90px;right:20px;font-size:26px;} .c2{bottom:60px;left:16px;font-size:20px;} .c3{top:46%;right:28px;font-size:15px;opacity:.35;}
+
+  .gate{min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1;padding:20px;}
+  .gate .glogo{font-size:34px;margin-bottom:12px;}
+  .gate h1{font-size:22px;font-weight:800;margin-bottom:8px;}
+  .gate p{font-size:13px;color:var(--sub);margin-bottom:26px;line-height:1.8;}
+  .gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 22px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(42,56,32,.06);}
+  .gbtn:hover{border-color:var(--green-l);}
+  .gbtn .g{font-weight:800;color:#4285F4;}
+  .gate .lock{font-size:11.5px;color:var(--sub-l);margin-top:18px;}
+  .gate .err{color:#c0392b;font-size:12.5px;margin-top:16px;}
+
+  header{padding:26px 0 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative;z-index:1;}
+  .title{display:flex;align-items:baseline;gap:10px;}
+  .title h1{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+  .title .clv{font-size:18px;} .title .tag{font-size:12px;color:var(--sub);font-weight:500;}
+  .whoami{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;}
+  .whoami .dot{width:7px;height:7px;border-radius:50%;background:var(--green-l);}
+  .whoami .out{margin-left:6px;color:var(--sub-l);cursor:pointer;font-size:11.5px;text-decoration:underline;}
+
+  .startline{font-size:11.5px;color:var(--sub);margin-bottom:14px;position:relative;z-index:1;}
+  .startline b{color:var(--green);}
+
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 16px;position:relative;z-index:1;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;}
+  .stat .k{font-size:11.5px;color:var(--sub);margin-bottom:8px;}
+  .stat .v{font-size:26px;font-weight:800;letter-spacing:-1px;}
+  .stat .v small{font-size:13px;font-weight:600;color:var(--sub);margin-left:3px;}
+  .stat .d{font-size:11px;color:var(--green-l);margin-top:4px;}
+  .stat.today{background:var(--mint);border-color:#CFE0B4;}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;position:relative;z-index:1;}
+  .panel h2{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap;}
+  .panel h2 .mut{font-weight:500;color:var(--sub-l);font-size:11.5px;}
+
+  .daily{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:6px;}
+  .day{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;}
+  .day .cnt{font-size:10.5px;color:var(--sub);font-weight:600;}
+  .day .col{width:100%;max-width:26px;background:var(--green-l);border-radius:5px 5px 0 0;min-height:3px;}
+  .day.hi .col{background:var(--green);}
+  .day .dl{font-size:9.5px;color:var(--sub-l);white-space:nowrap;}
+  .day.today .dl{color:var(--green);font-weight:700;}
+
+  .toolbar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;}
+  .search input{border:none;outline:none;flex:1;font-size:13px;font-family:inherit;color:var(--ink);background:transparent;}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;}
+  .fbtn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:12px;color:var(--sub);cursor:pointer;}
+  .fbtn.on{background:var(--green);border-color:var(--green);color:#fff;}
+
+  .tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--line2);border-radius:10px;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px;}
+  thead th{position:sticky;top:0;background:#F8FAF3;text-align:left;font-weight:600;color:var(--sub);font-size:11px;padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1;}
+  td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .nm{font-weight:700;white-space:nowrap;}
+  .keep{color:var(--ink);max-width:300px;}
+  .ig a{color:var(--green);text-decoration:none;white-space:nowrap;}
+  .badge{display:inline-block;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;user-select:none;}
+  .badge:hover{filter:brightness(.97);}
+  .b-신규{background:#FBEED6;color:var(--warn);} .b-상담중{background:#E1EFF8;color:#3B7AA0;}
+  .b-예약{background:var(--mint);color:var(--green);} .b-완료{background:#EEE;color:#888;}
+  .date{color:var(--sub);white-space:nowrap;font-size:11.5px;}
+  .act{text-align:center;}
+  .del{cursor:pointer;font-size:13px;opacity:.4;padding:3px 5px;border-radius:6px;user-select:none;transition:.15s;}
+  .del:hover{opacity:1;background:#f7e3e0;}
+  .empty{text-align:center;color:var(--sub-l);font-size:12.5px;padding:36px 0;line-height:1.9;}
+
+  .note{font-size:11.5px;color:var(--sub);line-height:1.8;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative;z-index:1;}
+  .note b{color:var(--green);}
+  .hint{font-size:11px;color:var(--sub-l);margin:2px 0 0 2px;}
+  @media(max-width:760px){ .stats{grid-template-columns:repeat(2,1fr);} .day .cnt{font-size:9.5px;} .day .dl{font-size:8.5px;} }
+
+  /* ── 탭 ── */
+  .tabs{display:flex;gap:8px;margin:0 0 16px;position:relative;z-index:1;flex-wrap:wrap}
+  .tb{padding:9px 20px;border:1px solid var(--line);border-radius:22px;background:var(--card);
+    font-size:14px;font-weight:600;color:var(--sub);cursor:pointer}
+  .tb.on{background:var(--green);border-color:var(--green);color:#fff}
+  .tabpane[hidden]{display:none}
+  /* ── 시안 읽힘 ── */
+  .vrow{display:grid;grid-template-columns:104px 1fr 80px;gap:12px;align-items:center;padding:7px 0;font-size:13px}
+  .vrow .nm{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vrow .bar{height:11px;background:var(--line);border-radius:6px;overflow:hidden}
+  .vrow .bar i{display:block;height:100%;width:0;background:#7DAB5A;border-radius:6px;transition:width .9s ease}
+  .vrow .bar i.warm{background:#B98A3C}
+  .vrow .bar i.deep{background:var(--green)}
+  .vrow .vl{text-align:right;font-weight:700;font-size:12.5px}
+  .vrow .vl span{color:var(--sub);font-weight:400;font-size:11.5px}
+  .vrow.dim{opacity:.55}
+  /* 한눈에 — 색으로 세 무리를 갈라 보여준다 */
+  .vglance{display:grid;gap:9px;margin:0 0 16px}
+  .vgr{display:grid;grid-template-columns:122px 1fr;gap:12px;align-items:start;
+       padding:12px 14px;border-radius:10px;font-size:12.5px;line-height:1.75}
+  .vgr .k{font-weight:700;white-space:nowrap}
+  .vgr .n{color:var(--ink);font-weight:600}
+  .vgr .w{display:block;margin-top:3px;font-size:11.5px;opacity:.85;font-weight:400}
+  .vgr.ok{background:#F1F8E8;color:var(--green)}
+  .vgr.mid{background:#FBF4E6;color:#8A6520}
+  .vgr.bad{background:#FBEDEB;color:#B0453C}
+
+  /* 분량 대비 읽힘 — 글자 수에 견줘 얼마나 머물렀나 */
+  .vread{padding:12px 0 12px 13px;border-bottom:1px solid var(--line2);
+         border-left:4px solid var(--line);border-radius:3px;margin-bottom:2px}
+  .vread.ok{border-left-color:var(--green-l);background:linear-gradient(90deg,#F1F8E8,transparent 55%)}
+  .vread.mid{border-left-color:var(--warn);background:linear-gradient(90deg,#FBF4E6,transparent 55%)}
+  .vread.bad{border-left-color:#C4675C;background:linear-gradient(90deg,#FBEDEB,transparent 55%)}
+  .vread:last-child{border-bottom:0}
+  .vrh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+  .vrh .nm{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .vj{font-size:12px;font-weight:700;white-space:nowrap}
+  .vj.ok{color:var(--green)} .vj.mid{color:#8A6520} .vj.bad{color:#B0453C}
+  .vread .bar{display:block;height:11px;background:var(--line);border-radius:6px;overflow:hidden}
+  .vread .bar i{display:block;height:100%;width:0;background:var(--green-l);border-radius:6px;transition:width .9s ease}
+  .vread .bar i.mid{background:var(--warn)} .vread .bar i.bad{background:#C4675C}
+  .vrd{margin-top:8px;font-size:11.5px;color:var(--sub);line-height:1.75}
+  .vrd b{color:var(--ink);font-weight:700}
+  .vsum{background:var(--mint);border-radius:10px;padding:14px 16px;margin:-2px 0 16px;
+        font-size:13px;line-height:1.85;color:var(--ink)}
+  .vsum b{color:var(--green)}
+  .vhint{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);line-height:1.85}
+  .vhint b{color:#B98A3C}
+  .vfunnel{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;text-align:center}
+  .vfn{background:#EAF2DC;border-radius:12px;padding:15px 10px}
+  .vfn .n{font-size:20px;font-weight:800;color:var(--green)}
+  .vfn .t{margin-top:4px;font-size:12px;color:var(--sub)}
+  .vfn .p{margin-top:2px;font-size:11px;color:var(--sub)}
+  .vempty{padding:32px;text-align:center;color:var(--sub);font-size:13.5px;line-height:1.9}
+  .vrange{display:flex;gap:7px;margin:0 0 14px;flex-wrap:wrap;align-items:center}
+  .vrg{padding:6px 14px;border:1px solid var(--line);border-radius:17px;background:var(--card);
+    font-size:13px;color:var(--sub);cursor:pointer}
+  .vrg.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+  .vlead{font-size:12.5px;color:var(--sub);margin:-4px 0 12px;line-height:1.75}
+  @media (max-width:720px){ .vfunnel{grid-template-columns:repeat(2,1fr)}
+    .vrow{grid-template-columns:82px 1fr 68px;gap:9px;font-size:12.5px} }
+  /* 260930 아이폰: 입력칸 글씨 16px 미만이면 누를 때 화면이 확대됨 → 모바일에서만 16px (데스크톱 모양 그대로) */
+  @media (max-width:900px), (pointer:coarse){
+    .search input{font-size:16px}
+  }
+</style>
+</head>
+<body>
+  <span class="clover c1">🍀</span><span class="clover c2">🍀</span><span class="clover c3">🍀</span>
+
+  <!-- 로그인 게이트 -->
+  <div class="gate" id="gate">
+    <div class="glogo">🍀🔒</div>
+    <h1>설문데이터</h1>
+    <p>고객 문의 DB · 개인 자료용<br>명진 구글 계정으로만 열 수 있어요.</p>
+    <button class="gbtn" id="loginBtn"><span class="g">G</span> 구글 계정으로 로그인</button>
+    <div class="err" id="gateErr" style="display:none"></div>
+    <div class="lock">명진 계정만 열람 가능</div>
+  </div>
+
+  <!-- 대시보드 -->
+  <div class="wrap" id="dash" style="display:none">
+    <header>
+      <div class="title"><span class="clv">🍀</span><h1>설문데이터</h1><span class="tag">고객 문의 DB · 개인 자료용</span></div>
+      <div class="whoami">🔒 <span class="dot"></span> <span id="who">명진</span> <span class="out" id="logoutBtn">로그아웃</span></div>
+    </header>
+    <div class="tabs" id="tabs">
+      <span class="tb on" data-t="inq">문의 데이터</span>
+      <span class="tb" data-t="views">시안 읽힘</span>
+    </div>
+
+    <div class="tabpane" id="pane-inq">
+    <div class="startline">🧪 <b>검증 모드</b> (테스트 컬렉션) · 실가동 데이터 수집 시작: <b>2026-08-01</b></div>
+    <div class="stats" id="stats"></div>
+    <div class="panel"><h2 id="daily-h">일별 문의 추이</h2><div class="daily" id="daily"></div></div>
+    <div class="panel">
+      <h2><span>문의 목록 <span class="mut" id="cnt-label"></span></span></h2>
+      <div class="toolbar">
+        <div class="search">🔎 <input id="q" type="text" placeholder="성함·인스타·내용 검색"></div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>날짜</th><th>성함</th><th>남기고 싶은 나</th><th>인스타</th><th>상태</th><th></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+      <div class="hint">· 상태 배지를 <b>누르면</b> 신규 → 상담중 → 예약 → 완료 순으로 바뀌어요. · 맨 오른쪽 <b>🗑</b>로 테스트·불필요한 문의를 삭제할 수 있어요.</div>
+    </div>
+    </div>
+
+    <div class="tabpane" id="pane-views" hidden>
+      <div class="startline">📖 고객들이 <b>시안 페이지</b>의 어디를 많이 보고, 어디를 건너뛰고, 어디서 멈추는지예요 ·
+        <b>개인은 식별하지 않아요</b></div>
+      <div class="vrange" id="vrange">
+        <span class="vrg on" data-d="7">최근 7일</span>
+        <span class="vrg" data-d="30">최근 30일</span>
+        <span class="vrg" data-d="0">전체</span>
+      </div>
+      <div class="vrange" id="vwho">
+        <span class="vrg on" data-w="all">전부</span>
+        <span class="vrg" data-w="new">처음 온 사람</span>
+        <span class="vrg" data-w="re">다시 온 사람</span>
+      </div>
+      <div class="vlead" id="vwholead" style="margin:-6px 0 14px"></div>
+      <div class="stats" id="vstats"></div>
+      <div class="panel"><h2>어디까지 봤나</h2>
+        <div class="vlead">각 대목까지 내려온 비율. 막대가 뚝 떨어지는 곳이 그만 보는 지점이에요.</div>
+        <div id="vreach"></div><div class="vhint" id="vreachHint"></div></div>
+      <div class="panel"><h2>분량에 견줘 얼마나 읽혔나</h2>
+        <div class="vlead">대목마다 <b>글자 수가 다릅니다.</b> 그래서 시간을 그냥 견주면
+          짧은 대목이 억울하게 «안 읽음»으로 잡혀요.
+          여기서는 <b>«이만큼 긴데 이만큼 머물렀다»</b>로 봅니다.</div>
+        <div class="vglance" id="vglance"></div>
+        <div class="vsum" id="vreadsum"></div>
+        <div id="vdwell"></div>
+        <div class="vhint">글자 수는 <b>2026년 10월 22일</b> 시안 페이지 기준으로 잰 값이에요(10월 20~22일 촬영 방향·진행 흐름·촬영 공간·필독 공지 글이 바뀌었어요).
+          페이지 글을 크게 고치면 다시 재야 맞습니다.
+          «다 읽으려면»은 <b>1분에 450자</b> 읽는다고 봤을 때입니다.<br>
+          <b>10월 5일 오후</b>부터는 긴 대목(시안 방향 등) 윗부분을 읽는 시간도 그 대목에 제대로 잡혀요.
+          그 전 기록은 그 시간이 바로 위 짧은 대목에 붙어 있어서, «최근 7일» 보기는 <b>10월 12일쯤</b>부터 정확해져요.</div></div>
+
+      <div class="panel"><h2>분량에 비해 가장 안 읽힌 곳</h2>
+        <div class="vlead">지나가긴 했는데, <b>그 분량이면 당연히 더 걸렸어야 할 만큼</b>
+          시간을 안 쓴 대목이에요. <b>줄이거나 뒤로 미뤄도 되는 곳</b>일 수 있어요.</div>
+        <div id="vskim"></div></div>
+
+      <div class="panel"><h2>밖으로 나갔다 오는 곳</h2>
+        <div class="vlead">링크를 타고 <b>다른 탭·앱으로 나간</b> 대목이에요.
+          시안 방향에는 <b>핀터레스트 시안 링크</b>가 있어 나가는 게 정상이고,
+          <b>돌아와서 마저 보는지</b>가 중요합니다.</div>
+        <div id="vout"></div></div>
+
+      <div class="panel"><h2>되돌아와서 다시 본 곳</h2>
+        <div class="vlead">지나갔다가 <b>다시 올라와 본</b> 대목이에요.
+          어렵거나 중요했다는 뜻이라, <b>체류 시간보다 확실한 신호</b>입니다.</div>
+        <div id="vback"></div></div>
+      <div class="panel"><h2>어디서 멈췄나</h2>
+        <div class="vlead">마지막으로 도달한 대목. 여기 몰린 곳이 이탈 지점이에요.</div>
+        <div id="vexit"></div></div>
+      <div class="panel"><h2>펼쳐본 항목</h2>
+        <div class="vlead">접힌 설명을 실제로 열어본 비율. 낮으면 아무도 안 읽고 있다는 뜻이에요.</div>
+        <div id="vacc"></div></div>
+      <div class="panel"><h2>문의까지 가는 길</h2>
+        <div class="vfunnel" id="vfunnel"></div><div class="vhint" id="vfunnelHint"></div>
+        <div class="vhint">«실제로 냄»은 <b>10월 5일 오후</b> 방문부터 기록돼요. 그 전 기록은 기록 코드 오류로 0이에요.</div></div>
+      <div class="panel"><h2>어떻게 보나</h2><div id="vmisc"></div></div>
+    </div>
+
+    <div class="note">🍀 <b>개인 자료용</b> · 고객이 시안 폼을 작성하면 여기에 <b>자동으로</b> 쌓여요(bucket0825 구글 로그인만 열람). 통계·일별건수는 자동 계산.</div>
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc, doc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ── 설정 (subin-routine 재사용, 공개 apiKey는 비밀 아님) ──
+  const cfg = { apiKey:"AIzaSyBfyRE7CNENjgSfe25xHAdr87gOllpYtvM", authDomain:"subin-routine.firebaseapp.com", projectId:"subin-routine" };
+  const ALLOWED_FP = "4b92945e547a0ae243dd55d2f404251d5562c2dbacd965db5646ce7e551fa877"; /* 주소 대신 지문 — 261225 */
+  const COLLECTIONS = ["maydly_inquiries_test", "maydly_inquiries"]; // 두 서랍 합쳐 표시(기존 누적 _test + 260828 갈라진 분) · 폼 저장처는 _test
+  const STATUSES = ['신규','상담중','예약','완료'];
+
+  const app = initializeApp(cfg);
+  const auth = getAuth(app), db = getFirestore(app);
+  setPersistence(auth, browserLocalPersistence);
+
+  // ===== maydly 통합 로그인 (260929) =====
+  // 한 기기에서 구글 로그인 한 번이면 maydly 앱이 다 열리게 하는 «추가» 블록. 위아래 기존 로그인·데이터 코드는 그대로다.
+  //  · 이 페이지(기본 이름표 [DEFAULT])가 로그인 안 된 채로 준비되면, 같은 Firebase 프로젝트의 다른 이름표
+  //    (관리자 캘린더 mjcal · 명진앱 saju · 사진맵 pmview — 이 세 이름표만)에 저장된 로그인을 찾아 이 페이지로 복사한다.
+  //    maydly 사무실(maydly-office)은 일부러 기본 로그인과 섞지 않게 따로 둔 앱이라 가져오지도, 함께 로그아웃하지도 않는다(다른 앱 다리와 같은 목록).
+  //    이 페이지가 [DEFAULT] 라서, 복사되면 홈·독립 준비 점검표도 같은 로그인을 곧바로 쓴다.
+  //  · 이 페이지 허용 계정(ALLOWED_FP, 명진)만 옮긴다. 다른 계정(수빈 등)은 옮기지 않는다 — 옮겨도 아래 기존 코드가 곧바로 로그아웃시킨다.
+  //  · 다른 이름표 기록은 기록이 있던 저장소(localStorage 또는 IndexedDB) 하나만 쓰게 해서 불러온다.
+  //    → 저장 위치를 옮기거나 지우지 않는다(열려 있는 다른 앱 탭의 로그인이 풀리지 않게).
+  //  · 이 페이지에서 「로그아웃」을 누르면(허용 계정일 때만) 같은 계정이 든 다른 이름표도 함께 로그아웃한다.
+  //    (안 그러면 다음에 열 때 다른 이름표에서 다시 로그인돼 버린다.)
+  //    다른 계정을 거절하는 기존 자동 로그아웃(onAuthStateChanged 안 signOut)은 다른 이름표로 퍼뜨리지 않는다.
+  // 되돌리기: 이 블록(「블록 끝」까지)을 통째로 지우면 원래대로.
+  import { getApps as ssoGetApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { initializeAuth as ssoInitAuth, indexedDBLocalPersistence as ssoIdbPersistence, updateCurrentUser as ssoUpdateCurrentUser } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  (function(){
+    const PREFIX = 'firebase:authUser:' + cfg.apiKey + ':';
+    const okUser = (u)=> !!(u && mdFp(u.email) === ALLOWED_FP);            // 아래 기존 판정과 똑같은 기준
+    const insts = {};                                              // 이름표 → 그 이름표 Auth (한 번만 만든다)
+    const NAMES = ['mjcal', 'saju', 'pmview'];                     // 통합 로그인 대상 이름표(찾는 순서). 여기 없는 이름표는 읽지도 건드리지도 않는다
+
+    // IndexedDB(firebaseLocalStorageDb) 로그인 기록을 «읽기만». DB 가 없으면 만들지 않는다.
+    function readIdb(){
+      return new Promise((resolve)=>{
+        const out = []; let done = false;
+        const fin = ()=>{ if(!done){ done = true; resolve(out); } };
+        setTimeout(fin, 3000);
+        try{
+          if(!window.indexedDB) return fin();
+          const req = indexedDB.open('firebaseLocalStorageDb');
+          req.onupgradeneeded = (e)=>{ try{ e.target.transaction.abort(); }catch(x){} };
+          req.onerror = (e)=>{ try{ e.preventDefault(); }catch(x){} fin(); };
+          req.onblocked = ()=> fin();
+          req.onsuccess = ()=>{
+            const idb = req.result;
+            try{
+              if(!idb.objectStoreNames.contains('firebaseLocalStorage')){ idb.close(); return fin(); }
+              const tx = idb.transaction('firebaseLocalStorage', 'readonly');
+              const all = tx.objectStore('firebaseLocalStorage').getAll();
+              all.onsuccess = ()=>{
+                (all.result || []).forEach((row)=>{
+                  const k = String((row && row.fbase_key) || '');
+                  let v = row && row.value;
+                  if(typeof v === 'string'){ try{ v = JSON.parse(v); }catch(x){ v = null; } }
+                  if(k.indexOf(PREFIX) === 0) out.push({ name:k.slice(PREFIX.length), where:'idb', user:v });
+                });
+              };
+              tx.oncomplete = tx.onerror = tx.onabort = ()=>{ try{ idb.close(); }catch(x){} fin(); };
+            }catch(x){ try{ idb.close(); }catch(y){} fin(); }
+          };
+        }catch(e){ fin(); }
+      });
+    }
+    // 이 기기에 저장된 «다른 이름표» 로그인 기록 목록(읽기만). 같은 이름표가 두 곳에 있으면 localStorage 쪽을 쓴다.
+    async function scan(){
+      const recs = [];
+      try{
+        for(let i = 0; i < localStorage.length; i++){
+          const k = localStorage.key(i);
+          if(!k || k.indexOf(PREFIX) !== 0) continue;
+          let u = null; try{ u = JSON.parse(localStorage.getItem(k)); }catch(e){}
+          recs.push({ name:k.slice(PREFIX.length), where:'ls', user:u });
+        }
+      }catch(e){}
+      (await readIdb()).forEach((r)=>{ if(!recs.some((x)=>x.name === r.name)) recs.push(r); });
+      return recs.filter((r)=> NAMES.indexOf(r.name) >= 0).sort((a, b)=> NAMES.indexOf(a.name) - NAMES.indexOf(b.name));
+    }
+    // 다른 이름표의 Auth — 기록이 있던 저장소 하나만 지정(다른 저장소로 옮기거나 지우는 동작이 생기지 않게)
+    function authFor(rec){
+      if(!insts[rec.name]){
+        insts[rec.name] = (async ()=>{
+          const a = ssoGetApps().find((x)=>x.name === rec.name) || initializeApp(cfg, rec.name);
+          const au = ssoInitAuth(a, { persistence: rec.where === 'idb' ? ssoIdbPersistence : browserLocalPersistence });
+          await au.authStateReady();
+          return au;
+        })();
+      }
+      return insts[rec.name];
+    }
+
+    // 이 페이지가 처음 준비됐을 때의 로그인 상태(한 번만 듣고 끊는다). 아래 기존 거절 로그아웃과 순서가 엉켜도 «처음» 값으로 판단한다.
+    const firstState = new Promise((res)=>{
+      let un = null, got = false;
+      un = onAuthStateChanged(auth, (u)=>{ if(got) return; got = true; res(u || null); if(un) un(); });
+      if(got && un) un();
+    });
+
+    // ① 가져오기: 이 페이지가 «로그인 안 된 채로» 준비됐을 때만, 다른 이름표의 명진 로그인을 복사
+    (async ()=>{
+      try{
+        if(await firstState) return;                               // 처음부터 누군가 로그인(다른 계정 포함) → 손대지 않음(판정은 기존 코드 몫)
+        const recs = (await scan()).filter((r)=> okUser(r.user));
+        for(const r of recs){
+          try{
+            const o = await authFor(r);
+            const u = o.currentUser;
+            if(!okUser(u)) continue;                               // 불러오니 만료·다른 계정이면 건너뜀
+            if(auth.currentUser) return;                           // 그사이 직접 로그인했으면 그대로 둔다
+            await ssoUpdateCurrentUser(auth, u);                   // → 기존 onAuthStateChanged 가 평소처럼 대시보드를 연다
+            // #views(시안 읽힘)로 열려 로그인 전에 이미 읽기를 시도했으면, 로그인된 상태로 한 번 더 읽는다
+            try{ if(V_LOADED) loadViews(); }catch(e){}
+            return;
+          }catch(e){}
+        }
+      }catch(e){}
+    })();
+
+    // ② 전체 로그아웃: 「로그아웃」 누를 때(허용 계정일 때만) 같은 계정이 든 다른 이름표도 로그아웃
+    //    capture 단계라 기존 로그아웃(signOut(auth))보다 먼저 지금 계정을 확인한다. 기존 처리는 그대로 이어진다.
+    const outBtn = document.getElementById('logoutBtn');
+    if(outBtn) outBtn.addEventListener('click', ()=>{
+      const me = auth.currentUser;
+      if(!okUser(me)) return;
+      const uid = me.uid;
+      (async ()=>{
+        try{
+          const recs = (await scan()).filter((r)=> r.user && r.user.uid === uid);
+          for(const r of recs){
+            try{ const o = await authFor(r); if(o.currentUser && o.currentUser.uid === uid) await signOut(o); }catch(e){}
+          }
+        }catch(e){}
+      })();
+    }, true);
+  })();
+  // ===== 블록 끝: maydly 통합 로그인 (260929) =====
+
+  // 리다이렉트 로그인에서 돌아온 경우 결과 처리(팝업 폴백 대응)
+  getRedirectResult(auth).catch((e)=>{ showGateErr('로그인 처리 중 문제가 있었어요. 다시 로그인 버튼을 눌러주세요.'); });
+
+  let DATA = [], unsubs = [], bufs = {}, activeFilter = 'all';
+  const $ = (id)=>document.getElementById(id);
+
+  $('loginBtn').addEventListener('click', async ()=>{
+    const provider = new GoogleAuthProvider();
+    try{
+      await signInWithPopup(auth, provider);
+    }catch(e){
+      // 팝업이 서드파티 저장소 차단 등으로 실패 → 전체화면 리다이렉트 로그인으로 폴백
+      try{ await signInWithRedirect(auth, provider); }
+      catch(e2){ showGateErr('로그인에 실패했어요. 크롬 주소창 오른쪽의 눈/쿠키 아이콘에서 이 사이트 쿠키를 허용하거나, 사파리로 열어보세요.'); }
+    }
+  });
+  $('logoutBtn').addEventListener('click', ()=> signOut(auth));
+  $('q').addEventListener('input', render);
+
+  function showGateErr(m){ const e=$('gateErr'); e.textContent=m; e.style.display='block'; }
+
+  onAuthStateChanged(auth, (user)=>{
+    if(user && mdFp(user.email) === ALLOWED_FP){
+      $('gate').style.display='none'; $('dash').style.display='block';
+      $('who').textContent = (user.displayName||'명진');
+      subscribe();
+    } else {
+      unsubs.forEach(u=>u()); unsubs=[];
+      $('dash').style.display='none'; $('gate').style.display='flex';
+      if(user && mdFp(user.email) !== ALLOWED_FP){
+        showGateErr('이 계정('+user.email+')은 열람 권한이 없어요. 명진 계정으로 로그인해주세요.');
+        signOut(auth);
+      }
+    }
+  });
+
+  function subscribe(){
+    unsubs.forEach(u=>u()); unsubs=[]; bufs={};
+    COLLECTIONS.forEach((col)=>{
+      const qy = query(collection(db, col), orderBy('ts','desc'));
+      const u = onSnapshot(qy, (snap)=>{
+        bufs[col] = snap.docs.map(d=>{
+          const x = d.data();
+          const dt = x.ts && x.ts.toDate ? x.ts.toDate() : new Date(0);
+          return { id:d.id, col:col, name:x.name||'', keep:x.keep||'', insta:x.insta||'', status:x.status||'신규', iso: toISO(dt), tsMs: dt.getTime() };
+        });
+        mergeRender();
+      }, (err)=>{ bufs[col] = bufs[col]||[]; mergeRender(); });
+      unsubs.push(u);
+    });
+  }
+  function mergeRender(){
+    const all = [];
+    COLLECTIONS.forEach(c=>{ (bufs[c]||[]).forEach(it=>all.push(it)); });
+    all.sort((a,b)=> b.tsMs - a.tsMs);
+    DATA = all;
+    render();
+  }
+
+  window.cycleStatus = async (id)=>{
+    const e = DATA.find(x=>x.id===id); if(!e) return;
+    const next = STATUSES[(STATUSES.indexOf(e.status)+1)%STATUSES.length];
+    try{ await updateDoc(doc(db, e.col, id), { status: next }); }
+    catch(err){ alert('상태 변경 실패(권한 확인 필요)'); }
+  };
+  window.delEntry = async (id)=>{
+    const e = DATA.find(x=>x.id===id);
+    if(!e) return;
+    const who = e.name||'이 문의';
+    if(!confirm('「'+who+'」 문의를 삭제할까요?\n삭제하면 되돌릴 수 없어요.')) return;
+    try{ await deleteDoc(doc(db, e.col, id)); }
+    catch(err){ alert('삭제 실패(권한 확인 필요)'); }
+  };
+  window.setFilter = (k)=>{ activeFilter=k; render(); };
+
+  function toISO(d){ const z=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+  function todayISO(){ return toISO(new Date()); }
+  function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function computeStats(){
+    const T = todayISO();
+    const today = DATA.filter(x=>x.iso===T).length;
+    const month = DATA.filter(x=>x.iso.slice(0,7)===T.slice(0,7)).length;
+    const total = DATA.length;
+    const days=[], cnts=[];
+    for(let k=13;k>=0;k--){ const dt=new Date(); dt.setDate(dt.getDate()-k); const iso=toISO(dt); days.push(iso); cnts.push(DATA.filter(x=>x.iso===iso).length); }
+    const sum = cnts.reduce((a,b)=>a+b,0), avg=(sum/14).toFixed(1);
+    const booked = DATA.filter(x=>x.status==='예약'||x.status==='완료').length;
+    const rate = total? Math.round(booked/total*100):0;
+    return {today,month,total,avg,booked,rate,days,cnts,T};
+  }
+
+  function render(){
+    const s = computeStats();
+    $('stats').innerHTML =
+      tile('오늘', s.today+'<small>건</small>', s.T.slice(5), true)
+      + tile('이번 달', s.month+'<small>건</small>', (+s.T.slice(5,7))+'월')
+      + tile('일 평균', s.avg+'<small>건</small>', '최근 14일')
+      + tile('전체 문의', s.total+'<small>건</small>', '수집 이후')
+      + tile('예약 전환', s.booked+'<small>건</small>', '전환율 '+s.rate+'%');
+    const max = Math.max(...s.cnts, 1);
+    $('daily-h').innerHTML = '<span>일별 문의 추이 <span class="mut">최근 14일</span></span><span class="mut">일 평균 '+s.avg+'건</span>';
+    $('daily').innerHTML = s.days.map((iso,i)=>{
+      const c=s.cnts[i], h=Math.round(c/max*100), isT=iso===s.T, hi=c>=Math.ceil(max*0.7);
+      return '<div class="day'+(isT?' today':'')+(hi?' hi':'')+'"><span class="cnt">'+c+'</span><div class="col" style="height:'+Math.max(h,3)+'%"></div><span class="dl">'+(isT?'오늘':(+iso.slice(8)))+'</span></div>';
+    }).join('');
+    const counts={all:DATA.length}; STATUSES.forEach(st=>counts[st]=DATA.filter(x=>x.status===st).length);
+    $('filters').innerHTML = fbtn('all','전체',counts.all)+STATUSES.map(st=>fbtn(st,st,counts[st])).join('');
+    const qv=($('q').value||'').trim().toLowerCase();
+    let rows=DATA.slice().filter(x=>{
+      if(activeFilter!=='all' && x.status!==activeFilter) return false;
+      if(!qv) return true; return (x.name+' '+x.keep+' '+x.insta).toLowerCase().indexOf(qv)>=0;
+    });
+    $('cnt-label').textContent='총 '+rows.length+'건'+(qv||activeFilter!=='all'?' (필터됨)':' · 최신순');
+    const tb=$('tbody');
+    if(!DATA.length){ tb.innerHTML='<tr><td colspan="6" class="empty">아직 문의가 없어요.<br>2026-08-01부터 시안 폼 작성분이 여기 쌓여요 🍀</td></tr>'; return; }
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="6" class="empty">조건에 맞는 문의가 없어요.</td></tr>'; return; }
+    tb.innerHTML=rows.map(x=>'<tr>'
+      +'<td class="date">'+x.iso.slice(5)+'</td>'
+      +'<td class="nm">'+esc(x.name)+'</td>'
+      +'<td class="keep">'+esc(x.keep)+'</td>'
+      +'<td class="ig"><a href="https://www.instagram.com/'+esc(x.insta)+'/" target="_blank">@'+esc(x.insta)+'</a></td>'
+      +'<td><span class="badge b-'+x.status+'" onclick="cycleStatus(\''+x.id+'\')" title="눌러서 상태 변경">'+x.status+'</span></td>'
+      +'<td class="act"><span class="del" onclick="delEntry(\''+x.id+'\')" title="삭제">🗑</span></td>'
+      +'</tr>').join('');
+  }
+  function tile(k,v,d,today){ return '<div class="stat'+(today?' today':'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="d">'+d+'</div></div>'; }
+  function fbtn(key,label,n){ return '<span class="fbtn'+(activeFilter===key?' on':'')+'" onclick="setFilter(\''+key+'\')">'+label+' '+n+'</span>'; }
+
+/* ── 시안 읽힘 (maydly_views) ─────────────────────────────────────
+   시안 페이지에서 어디를 보고 어디서 멈추는지. 개인은 식별하지 않는다. */
+const V_SECTIONS = [
+  ['direction','촬영 방향'], ['core','핵심 안내'],   ['concept','시안 방향'],
+  ['structure','촬영 구성'], ['guide','준비 참고'],  ['behind','비하인드'],
+  ['process','진행 흐름'],   ['studio','촬영 공간'], ['notice','필독 공지'],
+  ['cta','문의하기']
+];
+/* 시안 페이지 각 대목의 «보이는» 글자 수 — 2026-09-21 브라우저에서 실측.
+   접혀 있어 안 보이는 글자는 빼고 쟀다(innerText 기준).
+   페이지 글을 크게 고치면 이 숫자도 다시 재야 판정이 맞는다. */
+/* 261020 시안 글 수정(촬영 방향·진행 흐름·촬영 공간·필독 공지)에 맞춰 다시 잼 — 같은 방식으로 재니 나머지 6대목은 9/21과 같았다
+   261021 필독 04 명진 원고로 교체 → 필독 공지 1985 → 2317
+   261028 시안 디자인 개편(편지·책자, 장식 글자 빼기) 뒤 + 촬영 공간 금액 문장 바꿈 → 같은 방식(1200x900 · 파이어베이스 막음 · 7초 뒤)으로 10대목 다시 잼 */
+const V_LEN = { direction:640, core:328, concept:3293, structure:341, guide:808,
+                behind:265, process:188, studio:480, notice:2327, cta:882 };
+const V_CPS = 7.5;                       /* 1분에 450자 = 초당 7.5자 */
+const vneed = id => V_LEN[id] ? V_LEN[id] / V_CPS : 0;
+function vtime(s){
+  s = Math.round(s);
+  if(s < 60) return s + '초';
+  const m = Math.floor(s/60), r = s % 60;
+  return m + '분' + (r ? ' ' + r + '초' : '');
+}
+/* 색 이름표. 절대값(분량의 몇 %)으로 색을 주면 전부 빨강이 된다 —
+   이 페이지는 다 읽는 데 20분인데 다들 3분을 보기 때문에 모든 대목이 10~30%에 몰린다.
+   그래서 색은 «이 페이지 안에서 서로 견준 순위»로 준다. 숫자는 사실 그대로 둔다. */
+const V_GRADE = { ok:'잘 보는 편', mid:'보통', bad:'안 보는 편' };
+function vreadRow(nm, len, avg, need, cnt, g){
+  const ratio = need ? avg/need : 0;
+  const w = Math.max(2, Math.min(100, Math.round(ratio*100)));
+  return '<div class="vread '+g+'">'
+    + '<div class="vrh"><span class="nm">'+nm+'</span><span class="vj '+g+'">'+V_GRADE[g]+'</span></div>'
+    + '<span class="bar"><i class="'+(g==='ok' ? '' : g)+'" data-w="'+w+'"></i></span>'
+    + '<div class="vrd"><b>'+len.toLocaleString()+'자</b> · 평균 <b>'+vtime(avg)+'</b> 머묾'
+    + ' — 다 읽으려면 '+vtime(need)+' · '+cnt+'명 도달</div></div>';
+}
+let V_ROWS = [], V_DAYS = 7, V_WHO = 'all', V_LOADED = false;
+const vq   = id => document.getElementById(id);
+const vpct = (a,b) => b ? Math.round(a/b*100) : 0;
+const vsec = s => s >= 60 ? Math.floor(s/60)+'분 '+(s%60)+'초' : s+'초';
+
+vq('tabs').onclick = e => {
+  const el = e.target.closest('.tb'); if(!el) return;
+  document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x===el));
+  const t = el.dataset.t;
+  vq('pane-inq').hidden   = (t !== 'inq');
+  vq('pane-views').hidden = (t !== 'views');
+  if(t === 'views'){ V_LOADED ? renderViews() : loadViews(); }
+};
+vq('vwho').onclick = e => {
+  const el = e.target.closest('.vrg'); if(!el) return;
+  vq('vwho').querySelectorAll('.vrg').forEach(x => x.classList.remove('on'));
+  el.classList.add('on'); V_WHO = el.dataset.w; renderViews();
+};
+vq('vrange').onclick = e => {
+  const el = e.target.closest('.vrg'); if(!el) return;
+  document.querySelectorAll('.vrg').forEach(x => x.classList.remove('on'));
+  el.classList.add('on'); V_DAYS = +el.dataset.d; renderViews();
+};
+
+let V_ERR = '';
+async function loadViews(){
+  V_LOADED = true; V_ERR = '';
+  try{
+    const snap = await getDocs(query(collection(db,'maydly_views'), orderBy('ts','desc')));
+    V_ROWS = vMerge(snap.docs.map(d => ({ _id:d.id, ...d.data() })).filter(r => r && r.ts));
+    V_RAW  = V_ROWS.length;
+  }catch(e){
+    /* 오류를 삼키면 '데이터 없음'과 구분이 안 된다. 그대로 보여준다. */
+    V_ROWS = []; V_RAW = -1;
+    V_ERR  = (e && (e.code || e.message)) ? (e.code || e.message) : String(e);
+  }
+  renderViews();
+}
+let V_RAW = 0;
+
+/* 한 사람의 한 번 방문이 «조각» 여러 개로 저장된다 (260923~).
+   시안 방향에 핀터레스트 링크가 있어 고객이 밖으로 나갔다 돌아오기 때문이다.
+   나갈 때마다 한 조각을 남기므로, 같은 sid 끼리 묶어 seq 가 가장 큰 것만 쓴다.
+   (seq 가 큰 조각이 그때까지의 누적이라 가장 완전하다)
+   sid 가 없는 옛 기록은 저마다 하나의 방문으로 둔다. */
+function vMerge(rows){
+  const best = new Map();
+  rows.forEach(r => {
+    const key = r.sid || ('_' + r._id);
+    const cur = best.get(key);
+    if(!cur || (r.seq||0) > (cur.seq||0)) best.set(key, r);
+  });
+  return [...best.values()].sort((a,b) => {
+    const ta = a.ts.toDate ? a.ts.toDate() : new Date(a.ts);
+    const tb = b.ts.toDate ? b.ts.toDate() : new Date(b.ts);
+    return tb - ta;
+  });
+}
+
+function vInRange(r){
+  /* 다시 온 사람 = 같은 브라우저로 두 번째 이상 들어온 기록.
+     기기를 바꾸거나 시크릿으로 보면 매번 '처음'으로 잡힌다. */
+  if(V_WHO === 'new' && (r.visit||1) > 1) return false;
+  if(V_WHO === 're'  && (r.visit||1) <= 1) return false;
+  return vInDays(r);
+}
+function vInDays(r){
+  if(!V_DAYS) return true;
+  const t = r.ts.toDate ? r.ts.toDate() : new Date(r.ts);
+  return (Date.now() - t.getTime()) <= V_DAYS*86400000;
+}
+function vbar(name, value, max, label, cls, dim){
+  return '<div class="vrow'+(dim?' dim':'')+'"><span class="nm">'+name+'</span>'
+    + '<span class="bar"><i class="'+(cls||'')+'" data-w="'+(max?Math.round(value/max*100):0)+'"></i></span>'
+    + '<span class="vl">'+label+'</span></div>';
+}
+/* 막대 채우기를 rAF 에 걸면 배경 탭에서 멈춰 0 으로 남는다 */
+function vanimate(){
+  document.querySelectorAll('.bar i[data-w]').forEach(i => { void i.offsetWidth; i.style.width = i.dataset.w+'%'; });
+}
+
+function renderViews(){
+  const rows = V_ROWS.filter(vInRange), n = rows.length;
+  /* 안내문의 건수는 고른 기간은 따르되, 사람 구분은 빼고 센다 */
+  const reCnt = V_ROWS.filter(r => vInDays(r) && (r.visit||1) > 1).length;
+  vq('vwholead').innerHTML =
+    V_WHO === 're'
+      ? '촬영을 앞두고 <b>다시 확인하러 온</b> 기록이에요. 여기서 많이 보는 곳이 실제로 중요한 대목일 가능성이 높아요.'
+      : V_WHO === 'new'
+      ? '<b>처음 들어온</b> 기록이에요. 첫인상에서 어디가 걸리는지 보기 좋아요.'
+      : '전체 기록이에요. <b>다시 온 사람</b>만 따로 보면 촬영 직전에 뭘 확인하는지 알 수 있어요'
+        + (reCnt ? ' (지금 ' + reCnt + '건).' : ' (아직 없어요).')
+        + ' <span style="opacity:.75">※ 기기를 바꾸거나 시크릿으로 보면 매번 «처음»으로 잡혀요.</span>';
+  if(!n){
+    vq('vstats').innerHTML = '';
+    let msg;
+    if(V_ERR){
+      msg = '<div class="vempty" style="color:#B0453C">불러오지 못했어요 — <b>'+V_ERR+'</b><br>'
+          + '권한 문제면 bucket0825 계정으로 로그인했는지 확인해주세요.'
+          + '<br><span class="vrg" id="vretry" style="display:inline-block;margin-top:12px">다시 불러오기</span></div>';
+    }else if(V_WHO !== 'all' && V_ROWS.some(vInDays)){
+      /* 기간 안에 기록은 있는데 고른 사람 구분에 해당하는 게 없는 경우 —
+         날짜 탓으로 오해하지 않도록 사람 구분 안내를 먼저 띄운다 */
+      msg = '<div class="vempty">' + (V_WHO==='re'
+              ? '이 기간에는 <b>다시 온 기록</b>이 없어요.<br>같은 사람이 두 번째로 들어와야 잡혀요.'
+              : '이 기간에는 <b>처음 온 기록</b>이 없어요.')
+          + '<br>위에서 <b>전부</b>를 눌러보세요.</div>';
+    }else if(V_RAW > 0){
+      msg = '<div class="vempty">전체로는 <b>'+V_RAW+'건</b>이 있는데, 고른 기간 안에는 없어요.<br>'
+          + '위에서 <b>전체</b>를 눌러보세요.</div>';
+    }else{
+      msg = '<div class="vempty">아직 쌓인 기록이 없어요.<br>'
+          + '시안 페이지를 10초 이상 보고 <b>탭을 닫거나 다른 탭으로 옮기면</b> 그때 한 건 쌓여요.'
+          + '<br><span class="vrg" id="vretry" style="display:inline-block;margin-top:12px">다시 불러오기</span></div>';
+    }
+    vq('vreach').innerHTML = msg;
+    ['vdwell','vskim','vback','vexit','vacc','vmisc','vreadsum','vglance','vout'].forEach(id => vq(id).innerHTML = '');
+    vq('vfunnel').innerHTML=''; vq('vreachHint').textContent=''; vq('vfunnelHint').textContent='';
+    const rt = vq('vretry');
+    if(rt) rt.onclick = () => { V_LOADED = false; loadViews(); };
+    return;
+  }
+  const avg  = Math.round(rows.reduce((a,r)=>a+(r.dur||0),0)/n);
+  const rev  = rows.filter(r=>(r.visit||1)>1).length;
+  const done = rows.filter(r=>r.form==='submitted').length;
+  vq('vstats').innerHTML =
+    '<div class="stat"><div class="k">본 횟수</div><div class="v">'+n+'</div></div>'
+   +'<div class="stat"><div class="k">평균 머문 시간</div><div class="v">'+Math.floor(avg/60)+'분 '+(avg%60)+'초</div><div class="k" style="margin-top:2px;opacity:.7">읽는 속도는 제각각</div></div>'
+   +'<div class="stat"><div class="k">다시 들어옴</div><div class="v">'+vpct(rev,n)+'%</div></div>'
+   +'<div class="stat"><div class="k">문의까지</div><div class="v">'+vpct(done,n)+'%</div></div>'
+   +'<div class="stat"><div class="k">폰으로</div><div class="v">'+vpct(rows.filter(r=>r.dev==='mobile').length,n)+'%</div></div>';
+
+  let html='', prev=null, dropAt=null, dropGap=0;
+  V_SECTIONS.forEach(([id,nm],i)=>{
+    const c = rows.filter(r=>(r.deep||0)>=i).length, p = vpct(c,n);
+    if(prev!==null && prev-p > dropGap){ dropGap = prev-p; dropAt = nm; }
+    prev = p;
+    html += vbar(nm, p, 100, p+'%<span> '+c+'명</span>', p>=70?'deep':(p>=35?'':'warm'), p<35);
+  });
+  vq('vreach').innerHTML = html;
+  vq('vreachHint').innerHTML = dropAt
+    ? '가장 많이 떨어져 나가는 구간은 <b>'+dropAt+' 직전</b>이에요('+dropGap+'%p 감소). 그 앞 대목이 길거나 어렵지 않은지 살펴보면 좋아요.' : '';
+
+  /* 시간 비중 — 사람마다 읽는 속도가 달라 절대 초는 의미가 없다.
+     각자의 전체 체류 중 그 대목이 차지한 비율을 평균낸다. */
+  /* 분량 대비 읽힘 — 대목별 평균 머문 초를 «그 분량을 읽는 데 필요한 초»와 견준다.
+     분모를 «거기까지 내려온 사람»으로 두어, 아예 못 본 사람이 평균을 끌어내리지 않게 한다. */
+  const avgSec = {}, cntSec = {}, ratio = {};
+  V_SECTIONS.forEach(([id], i) => {
+    const seen = rows.filter(r => (r.deep||0) >= i);
+    cntSec[id] = seen.length;
+    avgSec[id] = seen.length
+      ? seen.reduce((a,r) => a + ((r.secs && r.secs[id]) || 0), 0) / seen.length : 0;
+    ratio[id] = vneed(id) ? avgSec[id] / vneed(id) : 0;
+  });
+  /* 순위를 매겨 위 1/3 초록, 아래 1/3 빨강, 나머지 노랑.
+     기록이 3건도 안 되면 순위가 흔들리니 전부 노랑으로 둔다. */
+  const ranked = V_SECTIONS.map(([id,nm]) => ({ id, nm, r: ratio[id] }))
+    .filter(x => V_LEN[x.id]).sort((a,b) => b.r - a.r);
+  const third = Math.max(1, Math.round(ranked.length/3));
+  const grade = {};
+  ranked.forEach((x,i) => {
+    grade[x.id] = n < 3 ? 'mid'
+                : i < third ? 'ok'
+                : i >= ranked.length - third ? 'bad' : 'mid';
+  });
+
+  vq('vglance').innerHTML = [
+    ['ok',  '잘 보는 편', '여기는 잘 되고 있어요.'],
+    ['mid', '보통',       ''],
+    ['bad', '안 보는 편', '<b>없앨지 고칠지</b> 생각해볼 곳이에요. 꼭 읽혀야 하는 내용이 여기 있다면 짧게 줄이거나 앞으로 당겨보세요.']
+  ].map(([g,label,note]) => {
+    const list = ranked.filter(x => grade[x.id] === g).map(x => x.nm);
+    if(!list.length) return '';
+    const dot = g === 'ok' ? '🟢' : g === 'mid' ? '🟡' : '🔴';
+    return '<div class="vgr '+g+'"><span class="k">'+dot+' '+label+'</span>'
+         + '<span><span class="n">'+list.join(' · ')+'</span>'
+         + (note ? '<span class="w">'+note+'</span>' : '') + '</span></div>';
+  }).join('') + (n < 3
+    ? '<div class="vgr mid"><span class="k">아직 판단 전</span><span>기록이 <b>3건</b>은 쌓여야 색으로 갈라드려요.</span></div>'
+    : '');
+
+  vq('vdwell').innerHTML = V_SECTIONS.map(([id,nm]) =>
+    vreadRow(nm, V_LEN[id]||0, avgSec[id], vneed(id), cntSec[id], grade[id]||'mid')).join('');
+
+  const totLen  = V_SECTIONS.reduce((a,[id]) => a + (V_LEN[id]||0), 0);
+  const totNeed = totLen / V_CPS;
+  const avgDur  = rows.reduce((a,r) => a + (r.dur||0), 0) / n;
+  vq('vreadsum').innerHTML =
+      '시안 페이지는 전부 <b>'+totLen.toLocaleString()+'자</b>. 다 읽으면 <b>'+vtime(totNeed)+'</b> 걸려요.<br>'
+    + '실제로는 평균 <b>'+vtime(avgDur)+'</b> 봅니다 — 분량의 <b>'+Math.round(avgDur/totNeed*100)+'%</b>.<br>'
+    + '<span style="opacity:.8">전부 낮게 나오는 게 정상이에요 — 아무도 '+totLen.toLocaleString()+'자를 다 읽지 않아요. '
+    + '<b>대목끼리 견주어</b> 어디가 유독 낮은지를 보세요.</span>';
+
+  /* 분량에 비해 가장 안 읽힌 곳 — 비율이 낮은 순 */
+  const skim = V_SECTIONS.map(([id,nm]) => ({ id, nm, r: ratio[id], cnt: cntSec[id] }))
+    .filter(x => x.cnt >= Math.max(2, n*0.15) && V_LEN[x.id])
+    .sort((a,b) => a.r - b.r).slice(0,5);
+  vq('vskim').innerHTML = skim.length
+    ? skim.map(x => vreadRow(x.nm, V_LEN[x.id], avgSec[x.id], vneed(x.id), x.cnt, grade[x.id]||'bad')).join('')
+      + '<div class="vhint">위쪽일수록 <b>분량에 비해 안 읽힌 곳</b>이에요. '
+      + '중요한 내용이 여기 있다면 <b>짧게 줄이거나 앞으로 당기는</b> 걸 생각해볼 만합니다.</div>'
+    : '<div class="vempty">아직 판단할 만큼 쌓이지 않았어요.</div>';
+
+  /* 밖으로 나갔다 오는 곳 — 260923부터 쌓인다 */
+  const outRows = rows.filter(r => (r.outs||0) > 0);
+  if(!outRows.length){
+    vq('vout').innerHTML = '<div class="vempty">아직 나갔다 온 기록이 없어요.<br>'
+      + '이 항목은 <b>9월 23일 이후 방문</b>부터 쌓입니다.</div>';
+  }else{
+    const goneAt = {};
+    rows.forEach(r => { for(const k in (r.left||{})) goneAt[k] = (goneAt[k]||0) + 1; });
+    const maxGone = Math.max.apply(null, V_SECTIONS.map(([id]) => goneAt[id]||0).concat([1]));
+    const backRate = vpct(outRows.filter(r => (r.rets||0) > 0).length, outRows.length);
+    const awayAvg  = outRows.reduce((a,r) => a + (r.away||0), 0) / outRows.length;
+    vq('vout').innerHTML =
+        '<div class="vsum">' + outRows.length + '명이 보다가 <b>밖으로 나갔어요.</b><br>'
+      + '그중 <b>' + backRate + '%</b>가 <b>돌아와서 마저 봤어요</b> — 밖에 머문 시간은 평균 '
+      + vtime(awayAvg) + '.<br><span style="opacity:.8">돌아오는 비율이 높으면 '
+      + '«나가는 게 문제가 아니라 원래 그렇게 보는 흐름»이라는 뜻이에요.</span></div>'
+      + V_SECTIONS.map(([id,nm]) => vbar(nm, goneAt[id]||0, maxGone,
+          (goneAt[id]||0) + '명<span> 나감</span>',
+          (goneAt[id]||0) === maxGone && goneAt[id] ? 'warm' : '', !goneAt[id])).join('')
+      + '<div class="vhint">여기서 나간 뒤의 시간은 <b>머문 시간에 넣지 않습니다.</b> '
+      + '밖에 있던 동안은 시안을 안 보고 있으니까요.</div>';
+  }
+
+  /* 되돌아본 곳 */
+  const backs = V_SECTIONS.map(([id,nm],i)=>{
+    const reached = rows.filter(r=>(r.deep||0) >= i).length;
+    const who = rows.filter(r => r.back && r.back[id]).length;
+    return { nm, who, reached, rate: reached ? who/reached : 0 };
+  });
+  const maxBack = Math.max.apply(null, backs.map(b=>b.rate).concat([0.01]));
+  const anyBack = backs.some(b=>b.who>0);
+  vq('vback').innerHTML = anyBack
+    ? backs.map(b => vbar(b.nm, b.rate, maxBack,
+        Math.round(b.rate*100)+'%<span> '+b.who+'명</span>',
+        b.rate >= maxBack*0.6 ? 'warm' : '', !b.who)).join('')
+      + '<div class="vhint">되돌아본 비율이 높은 곳은 <b>한 번에 이해되지 않았다</b>는 뜻일 수 있어요. 문장을 풀거나 순서를 바꿔볼 만합니다.</div>'
+    : '<div class="vempty">아직 되돌아본 기록이 없어요.<br>이 항목은 <b>9월 20일 23시 이후 방문</b>부터 쌓입니다.</div>';
+
+  const ex = V_SECTIONS.map(([id,nm],i)=>[nm, rows.filter(r=>(r.deep||0)===i).length]);
+  const mx = Math.max.apply(null, ex.map(e=>e[1]).concat([1]));
+  vq('vexit').innerHTML = ex.map(([nm,c])=>vbar(nm,c,mx,c+'명<span> '+vpct(c,n)+'%</span>',(c===mx&&c>0)?'warm':'',!c)).join('');
+
+  const names={};
+  rows.forEach(r => (r.opened||[]).forEach(t => names[t]=(names[t]||0)+1));
+  const ks = Object.keys(names).sort((a,b)=>names[b]-names[a]);
+  vq('vacc').innerHTML = ks.length
+    ? ks.map(k=>vbar(k,names[k],n,vpct(names[k],n)+'%<span> '+names[k]+'명</span>',
+        vpct(names[k],n)>=50?'deep':(vpct(names[k],n)>=20?'':'warm'), vpct(names[k],n)<20)).join('')
+    : '<div class="vempty">아직 펼쳐본 기록이 없어요.</div>';
+
+  const reach = rows.filter(r=>['reached','typed','submitted'].indexOf(r.form)>=0).length;
+  const typed = rows.filter(r=>['typed','submitted'].indexOf(r.form)>=0).length;
+  vq('vfunnel').innerHTML = [['들어옴',n],['문의까지 내려옴',reach],['쓰기 시작',typed],['실제로 냄',done]]
+    .map(([t,c])=>'<div class="vfn"><div class="n">'+c+'</div><div class="t">'+t+'</div><div class="p">'+vpct(c,n)+'%</div></div>').join('');
+  /* «실제로 냄»은 기록 코드 고친 뒤(2026-10-05 15:10, 옛 페이지 캐시 10분 감안)부터만 믿을 수 있다 —
+     그 전 기록으로 «못 끝냈다»를 계산하면 늘 100%로 틀리게 나온다 */
+  const V_FIX_SUBMIT = new Date('2026-10-05T15:10:00+09:00').getTime();
+  const fixed = rows.filter(r => { const t = r.ts && r.ts.toDate ? r.ts.toDate() : new Date(r.ts); return t.getTime() >= V_FIX_SUBMIT; });
+  const typedF = fixed.filter(r=>['typed','submitted'].indexOf(r.form)>=0).length;
+  const doneF  = fixed.filter(r=>r.form==='submitted').length;
+  vq('vfunnelHint').innerHTML = (reach && typed < reach*0.4)
+    ? '문의까지 내려온 사람 중 <b>'+vpct(reach-typed,reach)+'%가 쓰지 않고 떠났어요.</b> 폼이 부담스럽지 않은지 볼 만해요.'
+    : (typedF >= 3 && doneF < typedF*0.6) ? '쓰기 시작한 사람 중 <b>'+vpct(typedF-doneF,typedF)+'%가 끝내지 못했어요.</b> (10월 5일 오후 이후 기록 기준)' : '';
+
+  const long = rows.filter(r=>(r.dur||0)>=300).length, quick = rows.filter(r=>(r.dur||0)<30).length;
+  vq('vmisc').innerHTML =
+    vbar('5분 이상', long, n, vpct(long,n)+'%<span> '+long+'명</span>','deep')
+  + vbar('30초 미만', quick, n, vpct(quick,n)+'%<span> '+quick+'명</span>','warm');
+  vanimate();
+}
+
+if(location.hash === '#views'){
+  const el = document.querySelector('.tb[data-t="views"]');
+  if(el) setTimeout(()=>el.click(), 0);
+}
+
+</script>
+<!-- ?embed=1 로 열면 홈 대시보드에 끼워 넣기용 화면(제목줄·안내문 숨김). 파라미터가 없으면 기존 동작 그대로. -->
+<script>
+(function(){
+  try{
+    if(new URLSearchParams(location.search).get('embed')!=='1') return;
+    document.documentElement.classList.add('embed-sv');
+    var css=document.createElement('style');
+    css.textContent=
+      'html.embed-sv header,html.embed-sv .startline,html.embed-sv .note,html.embed-sv .hint{display:none!important}'
+     +'html.embed-sv .wrap{padding:12px 13px 18px!important;max-width:none!important}'
+     +'html.embed-sv .panel{padding:13px!important;margin-bottom:11px!important}'
+     +'html.embed-sv body{background:#fff}';
+    document.head.appendChild(css);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

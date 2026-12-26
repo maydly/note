@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="../hub/home/icon-home-180.png">
+<title>연말 숙소 — 거점 12/30~1/2 고르기 · 명진 + 수빈</title>
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--ink:#1f2a23;--soft:#56615a;--faint:#6b766f;--line:#e6ebe4;--paper:#f4f7f3;--gd:#2f7a4f;--g:#4f9a6a;--red:#c2564b;--warn:#a5642a;
+ --s1:#3f8f5c;--s2:#257de0;--s3:#f2a600;--ease:cubic-bezier(.2,.8,.2,1)}
+html,body{overflow-x:clip}
+body{background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;word-break:keep-all;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));position:relative}
+.nw{white-space:nowrap}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 스크롤 프로그레스 바 (명진노트와 같은 3px 그라데이션) */
+.rp{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,#3f8f5c,#3aa7a0,#ffd36e);transform-origin:0 50%;transform:scaleX(var(--read,0));pointer-events:none}
+/* 여백 클로버 몇 개 (명진 개인 화면 규칙 — 도배 금지) */
+.clv svg{display:block;width:100%;height:100%}
+.clv{position:absolute;width:26px;height:26px;color:#4f9a6a;opacity:.09;pointer-events:none;z-index:0}
+/* ── 첫 화면(히어로) ── */
+.hero{position:relative;padding:20px 0 8px}
+.aurora{position:absolute;z-index:0;top:-60px;right:-200px;width:620px;height:460px;pointer-events:none;filter:blur(56px) saturate(1.1);opacity:.6}
+.aurora i{position:absolute;display:block;border-radius:50%;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,24px) scale(1.08)}100%{transform:translate(30px,-18px) scale(.96)}}
+.hero>*:not(.aurora):not(.clv){position:relative;z-index:1}
+.back0{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:600}
+.eb{display:inline-block;margin:16px 0 8px;font-size:13px;font-weight:800;letter-spacing:.02em;background:linear-gradient(90deg,#2f7a4f,#2c9aa6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(34px,8.6vw,60px);font-weight:800;line-height:1.12;letter-spacing:-.045em}
+.hero .lead{font-size:16px;line-height:1.7;color:var(--soft);margin:16px 0 0;max-width:560px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.pills span{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:rgba(244,247,243,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:var(--soft)}
+.pills span b{color:var(--gd)}
+.pills span.gone{color:#8b918d}
+.rng{margin:24px 0 0;padding:16px;border-radius:22px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,0,0,.03),0 10px 30px -18px rgba(30,60,40,.35);max-width:560px}
+.rng .rt{font-size:13px;font-weight:800;color:var(--ink);margin:0 0 8px}
+.cal,.mon{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.mon{margin:0 0 4px}.mon span{font-size:12px;font-weight:800;color:var(--soft);padding:0 0 0 4px;border-left:2px solid #cfdcd2}
+.cal div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:12px;background:#f1f4f0;color:var(--soft)}
+.cal div small{font-size:11.5px;font-weight:600}.cal div b{font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.cal div.on{background:var(--gd);color:#e6f2ea}.cal div.on b{color:#fff}
+.cal div .ic{width:14px;height:14px}
+.cal div i{display:block;height:14px}
+.rng .rc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);margin:8px 0 0}
+.rng .rc span{display:inline-flex;align-items:center;gap:4px}.rng .rc span::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c)}
+.rng .rt span{font-weight:600;color:var(--soft);margin-left:6px}
+.cal.pick .nb{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;border:0;border-radius:12px;background:#f1f4f0;color:var(--soft);font:inherit;cursor:pointer;min-height:72px;transition:background .15s,transform .12s}
+.cal.pick .nb:active{transform:scale(.95)}
+.cal.pick .nb small{font-size:11.5px;font-weight:600}.cal.pick .nb b{font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.cal.pick .nb em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--gd)}
+.cal.pick .nb.bs{box-shadow:inset 0 0 0 2px #9cc9ab}
+.cal.pick .nb.on{background:var(--gd);color:#e6f2ea;box-shadow:none}.cal.pick .nb.on b,.cal.pick .nb.on em{color:#fff}
+.cal.pick .nb.anc{background:#fff;box-shadow:inset 0 0 0 2.5px var(--gd)}.cal.pick .nb.anc b,.cal.pick .nb.anc small,.cal.pick .nb.anc em{color:var(--gd)}
+.cal.pick .sx{position:absolute;top:4px;right:3px;width:12px;height:12px}
+.rng .sel{font-size:14.5px;line-height:1.5;margin:12px 0 0;color:var(--ink)}
+.cal.pick,.mon.m9{grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.cal.pick .nb em{font-size:11px;white-space:nowrap}
+.cal.pick .nb.out{background:#fff;box-shadow:inset 0 0 0 2px var(--gd)}.cal.pick .nb.out b,.cal.pick .nb.out em{color:var(--gd)}
+.gores{display:flex;width:100%;align-items:center;justify-content:center;gap:4px;margin:12px 0 0;min-height:48px;border:0;border-radius:14px;background:var(--gd);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.gores b{font-weight:800;margin-left:2px}
+.qk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.qk button,.rgs button{border:0;border-radius:999px;background:#f1f4f0;font:inherit;font-size:13.5px;font-weight:700;color:var(--soft);padding:0 14px;min-height:40px;cursor:pointer}
+.qk button.on,.rgs button.on{background:#dcefe2;color:var(--gd)}
+.rng .cap{font-size:12.5px;color:var(--soft);margin:8px 0 0;line-height:1.45}
+.dh{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.35}.dh span{color:var(--gd)}
+.rgs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#dres{scroll-margin-top:84px}
+.np{width:96px;height:96px;flex:none;border-radius:12px;background:#e9eee7;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.4;color:var(--soft)}
+.nos p.nh{font-size:13px;color:var(--soft);border-top:0;padding-top:0}
+.sj{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.sj button{border:0;border-radius:999px;background:#e3f0e7;color:var(--gd);font:inherit;font-size:13px;font-weight:700;padding:0 12px;min-height:36px;cursor:pointer}
+.drs{display:grid;gap:12px}
+.dr{display:flex;gap:14px;padding:12px;border-radius:18px;background:var(--paper)}
+.dr img{width:96px;height:96px;object-fit:cover;border-radius:12px;flex:none;background:#e9eee7}
+.dm{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dm b{font-size:15.5px;line-height:1.35}.dm small{font-size:13px;color:var(--soft);line-height:1.45}.dm small.n1{color:var(--red)}
+.bt{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#dcefe2;color:var(--gd);font-size:12px;font-weight:800;vertical-align:2px}
+.dp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0 0}.dp strong{font-size:20px;font-weight:800;color:var(--gd);font-variant-numeric:tabular-nums}.dp span{font-size:13px;color:var(--soft)}
+.dl{display:flex;flex-wrap:wrap;gap:0 14px}.dl a{display:inline-flex;align-items:center;min-height:40px;font-size:13.5px;font-weight:700;color:var(--gd);text-decoration:none}
+.emp{padding:20px;border-radius:18px;background:var(--paper)}.emp b{display:block;font-size:16px}.emp span{display:block;font-size:14px;color:var(--soft);margin:6px 0 0;line-height:1.55}
+.nos{margin:20px 0 0;border-radius:18px;background:#f6f7f6}
+.nos summary{cursor:pointer;list-style:none;padding:0 16px;min-height:52px;display:flex;align-items:center;font-size:14.5px;font-weight:800;color:var(--soft)}
+.nos summary::-webkit-details-marker{display:none}.nos summary::after{content:'펼치기';margin-left:auto;font-size:13px;font-weight:700;color:var(--gd)}.nos[open] summary::after{content:'접기'}
+.nos p{padding:10px 16px;border-top:1px solid #e6eae6;font-size:14px;line-height:1.5}.nos p b{display:block;color:#5f6662}.nos p span{font-size:13px;color:var(--soft)}
+/* ── 칸 머리 ── */
+.sec0{margin:48px 0 0}
+.kick{display:block;font-size:13px;font-weight:800;color:var(--gd);margin:0 0 4px}
+.sec0 h2{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.sec0 .note,.pane>.note{font-size:14px;color:var(--soft);margin:8px 0 16px;line-height:1.55}
+.pane{padding:16px 0 0}
+.tabs{position:sticky;top:0;z-index:40;display:flex;gap:4px;margin:24px -18px 0;padding:8px 18px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs button{flex:1 1 0;min-height:44px;border:0;border-radius:12px;background:#f1f4f0;font:inherit;font-size:14px;padding:0 4px;white-space:nowrap;font-weight:800;color:var(--soft);cursor:pointer;transition:background .2s,color .2s}
+.tabs button.on{background:var(--gd);color:#fff}
+/* ── 지도 ── */
+.mapw{position:relative;margin:0 -18px;height:400px;background:#eef2ee;overflow:hidden}
+#map{position:absolute;inset:0}
+.mtab{position:absolute;z-index:500;top:12px;left:12px;display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}
+.mtab button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--soft);padding:0 12px;min-height:40px;border-radius:10px;cursor:pointer}
+.mtab button.on{background:var(--gd);color:#fff}
+.mapfail{padding:24px;font-size:14px;color:var(--soft)}
+.leaflet-container{font-family:inherit;background:#eef2ee}
+.pdot{width:14px;height:14px;border-radius:50%;background:var(--gd);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.leaflet-tooltip.plab{background:#fff;border:0;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.22);padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.leaflet-tooltip.plab b{color:var(--gd);font-weight:800;margin-left:4px}
+.leaflet-tooltip.plab.sel{background:var(--gd);color:#fff}.leaflet-tooltip.plab.sel b{color:#fff}
+.leaflet-tooltip.plab:before{display:none}
+.leaflet-tooltip.aplab{background:none;border:0;box-shadow:none;font-size:12px;font-weight:700;color:#4c5650;padding:0;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.leaflet-tooltip.aplab:before{display:none}
+.apin{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#4c5650;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.apin .ic{width:14px;height:14px}
+.selc{position:absolute;z-index:600;left:12px;right:12px;bottom:12px;display:flex;gap:12px;align-items:center;padding:8px;border-radius:18px;background:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);text-decoration:none;color:var(--ink);animation:up .28s var(--ease)}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.selc img{width:84px;height:84px;object-fit:cover;border-radius:12px;flex:none;background:#e9eee7}
+.selc .sb{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.selc .sb b{font-size:15px;line-height:1.3}.selc .sb span{font-size:13px;color:var(--soft)}.selc .sb strong{font-size:18px;font-weight:800;color:var(--gd)}
+.selc .sx{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;font-size:22px;color:var(--faint);cursor:pointer}
+/* ── 총액 그래프 ── */
+.lgd{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);margin:0 0 16px}
+.lgd span{display:inline-flex;align-items:center;gap:8px}.lgd span::before{content:'';width:12px;height:12px;border-radius:4px;background:var(--c)}
+.chart{display:grid;gap:4px}
+.cr{display:block;padding:12px;margin:0 -12px;border-radius:16px;text-decoration:none;color:inherit;transition:background .2s}
+.cr:active,.cr:hover{background:var(--paper)}
+.cr .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px}
+.cr .t b{font-size:15px;font-weight:700}.cr .t strong{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.cr .t strong.na{font-size:13.5px;color:var(--faint);font-weight:700}
+.bar{display:flex;gap:2px;height:14px}
+.bar i{display:block;height:100%;flex:none;width:0;transition:width .9s var(--ease)}
+.bar i:first-child{border-radius:4px 0 0 4px}.bar i:last-of-type{border-radius:0 4px 4px 0}
+.bar i.q{border:1.5px dashed #c8cfca;background:none;border-radius:0 4px 4px 0}
+.cr .v{font-size:13.5px;color:var(--soft);margin:8px 0 0;font-variant-numeric:tabular-nums}
+.tip{position:fixed;z-index:80;pointer-events:none;background:#fff;border-radius:10px;box-shadow:0 6px 20px -6px rgba(0,0,0,.3);padding:6px 10px;font-size:13px;font-weight:700;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+/* ── 집 카드 ── */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.card{display:block;text-decoration:none;color:var(--ink);transition:transform .18s var(--ease)}
+.card:active{transform:scale(.985)}
+.ph{position:relative;border-radius:22px;overflow:hidden;background:#e9eee7}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;display:block;background:#e9eee7}
+.ph .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px}
+.dots i{display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.65);transition:width .25s var(--ease),background .25s}
+.dots i.on{width:18px;background:#fff}
+.ph .tg{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:12.5px;font-weight:800;color:var(--gd)}
+.cb{padding:16px 4px 0}
+.cb h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.cb .ar{font-size:14px;color:var(--soft);margin:2px 0 0}
+.cm{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin:12px 0 8px}
+.cm small{display:block;font-size:13px;color:var(--faint);font-weight:600}
+.cm b{font-size:28px;font-weight:800;color:var(--gd);letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.cm b.na{font-size:16px;color:var(--soft)}
+.cm .r{text-align:right}.cm .r strong{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.card .bar{height:6px}
+.cf{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.cf li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink)}
+.cf li .ic{color:var(--faint);margin-top:1px}
+.cf em{font-style:normal;font-weight:800}.cf em.g{color:var(--gd)}.cf em.n{color:var(--red)}.cf em.m{color:var(--faint)}
+.cf .more{display:inline-flex;align-items:center;gap:4px;color:var(--gd);font-weight:700}
+/* ── 찬 곳(품절 회색 처리) ── */
+.gl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 8px;scrollbar-width:none}
+.gl::-webkit-scrollbar{display:none}
+.gc{flex:0 0 168px;scroll-snap-align:start}
+.gc .gp{position:relative;border-radius:16px;overflow:hidden}
+.gc img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:grayscale(1);opacity:.55}
+.gc .gp span{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.92);font-size:12px;font-weight:800;color:#6d736e}
+.gc b{display:block;font-size:14px;color:#6d736e;margin:8px 0 0;line-height:1.35}
+.gc small{display:block;font-size:13px;color:#959b97;line-height:1.4}
+.foot{margin:40px 0 0;padding:24px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--faint);line-height:1.7}
+.foot a{color:var(--gd);font-weight:700;text-decoration:none}
+/* ── 한 집 화면 ── */
+.dv .hero2{position:relative;margin:0 -18px}
+.dv .hero2 .car img{aspect-ratio:4/3;max-height:72vh}
+.dv .cnt{position:absolute;right:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(20,30,24,.55);color:#fff;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.dv .dots2{display:flex;justify-content:center;gap:5px;margin:12px 0 0}
+.dv .dots2 i{background:#cfd8d2}.dv .dots2 i.on{background:var(--gd)}
+.fbk{position:fixed;z-index:70;top:calc(10px + env(safe-area-inset-top));left:12px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,.18);color:var(--ink);text-decoration:none}
+.fbk .ic{width:22px;height:22px}
+.sbar{position:fixed;z-index:65;top:0;left:0;right:0;padding:env(safe-area-inset-top) 0 0;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .25s var(--ease)}
+.sbar.on{transform:none}
+.sbar div{max-width:760px;margin:0 auto;display:flex;align-items:center;min-height:64px;padding:0 18px 0 68px;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv .eb{margin:24px 0 4px}
+.dv h1{font-size:clamp(28px,7vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.18}
+.dv .sub{font-size:14px;color:var(--soft);margin:8px 0 0;line-height:1.55}
+.ok{display:inline-flex;align-items:center;gap:6px;margin:16px 0 0;padding:6px 12px;border-radius:999px;background:#e8f3ec;color:var(--gd);font-size:13.5px;font-weight:800}
+.ok .ic{width:16px;height:16px}
+.box{margin:24px 0 0;padding:20px;border-radius:22px;background:var(--paper)}
+.box h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
+.tot small{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.tot b{display:block;font-size:34px;font-weight:800;letter-spacing:-.035em;color:var(--gd);line-height:1.2;font-variant-numeric:tabular-nums}
+.tot .pp{font-size:14px;color:var(--soft);margin:2px 0 16px}
+.tot .bar{height:12px}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.c3 div{background:#fff;border-radius:14px;padding:12px}
+.c3 span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);font-weight:600}.c3 span::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.c3 b{display:block;font-size:17px;font-weight:800;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.c3 small{display:block;font-size:12px;color:var(--faint);line-height:1.4;margin:2px 0 0}
+.fine{font-size:13.5px;color:var(--soft);margin:12px 0 0;line-height:1.55}
+.dcal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.dcal .d{display:flex;flex-direction:column;align-items:center;padding:6px 0 4px;border-radius:10px;background:#fff}
+.dcal .d small{font-size:11.5px;color:var(--faint);font-weight:600}.dcal .d b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.dcal .d i{width:6px;height:6px;border-radius:50%;margin:4px 0 0;background:transparent}
+.dcal .d.bs i{background:var(--gd)}.dcal .d.bs b{color:var(--gd)}
+.dcal .sp{height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 6px;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 0}
+.sp.h{background:#f6e7c8;color:#7a5a1c}.sp.b{background:var(--gd);color:#fff}.sp.x{background:#cfe6d6;color:#245c3b}.sp.n{background:#fff;border:1.5px dashed var(--red);color:var(--red)}
+.ag{margin:16px 0 0}
+.ag .it{padding:16px 0;border-top:1px solid #dfe7dd}
+.ag .it:last-child{padding-bottom:4px}
+.ag .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ag .dt{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:800}
+.ag .nm{display:block;font-size:16px;line-height:1.4;margin:10px 0 0}
+.ag .it>small{display:block;font-size:13.5px;color:var(--soft);line-height:1.55;margin:4px 0 0}
+.ag .pr{flex:none;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:12px 0 0;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s var(--ease),background .2s}
+.btn:active{transform:scale(.98);background:var(--gd)}
+.btn.ln{background:#fff;color:var(--gd);box-shadow:inset 0 0 0 1.5px var(--g)}
+.sm{font-size:13px;color:var(--soft);margin:12px 0 0;line-height:1.55}.sm a{color:var(--gd);font-weight:700}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 0 18px 36px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:'';position:absolute;left:11px;top:26px;bottom:-2px;width:2px;background:#d6e2d9}
+.tl li:last-child::before{display:none}
+.tl .dotc{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--gd);box-shadow:inset 0 0 0 1.5px #b9d3c1}
+.tl .dotc .ic{width:13px;height:13px}
+.tl .dotc.f{background:var(--gd);color:#fff;box-shadow:none}
+.tl b{display:block;font-size:15px;line-height:1.4}.tl small{display:block;font-size:13px;color:var(--soft);line-height:1.5;margin:2px 0 0}
+.tl .gap{font-size:12.5px;color:var(--faint);margin:0 0 0 36px;padding:0 0 16px}
+.warn{font-size:13px;color:var(--warn);margin:12px 0 0;line-height:1.55}
+.mm{height:220px;border-radius:16px;overflow:hidden;margin:16px 0 0;background:#e9eee7}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bento div{background:#fff;border-radius:16px;padding:16px}
+.bento div.w{grid-column:1/-1}
+.bento span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);font-weight:700}
+.bento b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.bento b.s{font-size:16px;line-height:1.4}
+.bento small{display:block;font-size:13px;color:var(--soft);line-height:1.5;margin:4px 0 0}
+.bento .sun1{background:linear-gradient(160deg,#fff 55%,#ffe9cf)}.bento .sun2{background:linear-gradient(160deg,#fff 55%,#fff3c9)}
+.g1{color:var(--gd)}.n1{color:var(--red)}.m1{color:var(--faint)}
+.nt{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.nt li{display:flex;gap:8px;font-size:14.5px;line-height:1.6}
+.nt li .ic{color:var(--g);margin-top:3px}
+.src{font-size:12.5px;color:var(--faint);margin:24px 0 0;line-height:1.6}
+.cta{position:fixed;z-index:66;left:0;right:0;bottom:0;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.cta>div{max-width:1080px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:12px}
+.cta .cl{flex:1 1 0;min-width:0}.cta .cl small{display:block;font-size:12.5px;color:var(--soft);font-weight:600}.cta .cl b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.cta .btn{margin:0;flex:none;padding:0 18px}
+/* 화면 넘어가기 — 공유 요소 전환(지원 안 되면 살짝 페이드) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
+::view-transition-group(ph){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.enter{animation:fin .3s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ── 돈으로 보기(네 가지 안 · v20) ── */
+.mh{margin:8px 0 0}
+.mh h2{font-size:clamp(23px,6vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.28}
+.mh p{font-size:14px;color:var(--soft);margin:8px 0 0;line-height:1.55}
+.mk{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#fdf4dc;color:#5e4510;font-size:14.5px;line-height:1.6}
+.mk b{font-weight:800}
+#mchart{margin:4px 0 0}
+.cr.mr{display:block;width:calc(100% + 24px);border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cr .t b small{margin-left:8px;font-size:12.5px;font-weight:800;color:var(--gd)}
+.mcs{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;margin:32px 0 0}
+.mc{scroll-margin-top:76px}
+.mc .sl{flex:0 0 100%;position:relative;margin:0;scroll-snap-align:start}
+.mc .sl img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9eee7}
+.mc .sl figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.93);font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+.mc .dots2{display:flex;justify-content:center;gap:5px;margin:10px 0 0}
+.mc .dots2 i{background:#cfd8d2}.mc .dots2 i.on{background:var(--gd)}
+.mc .pc{font-size:12px;color:var(--faint);margin:10px 0 0;line-height:1.5}.mc .pc a{color:var(--faint)}
+.mt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:12px 0 10px}
+.mt b{font-size:32px;font-weight:800;color:var(--gd);letter-spacing:-.035em;line-height:1.15;font-variant-numeric:tabular-nums}
+.mt small{font-size:13px;color:var(--soft);font-weight:600}
+.mc .bar{height:10px}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.m3 div{padding:10px;border-radius:14px;background:var(--paper)}
+.m3 span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft);font-weight:700;line-height:1.3}
+.m3 span::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.m3 b{display:block;font-size:17px;font-weight:800;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.md{margin:16px 0 0;border-radius:16px;background:var(--paper)}
+.md>summary{cursor:pointer;list-style:none;min-height:48px;padding:0 16px;display:flex;align-items:center;font-size:14.5px;font-weight:800;color:var(--gd)}
+.md>summary::-webkit-details-marker{display:none}
+.md>summary::after{content:'펼치기';margin-left:auto;font-size:13px;font-weight:700}.md[open]>summary::after{content:'접기'}
+.md .in{padding:0 16px 16px}
+.md h4{font-size:14px;font-weight:800;margin:18px 0 4px;color:var(--ink)}
+.md h4:first-child{margin-top:2px}
+.md .fl{font-size:14.5px;line-height:1.5;margin:8px 0 0}
+.md .fl small{display:block;color:var(--soft);font-size:13px}
+.md .lk{display:flex;flex-wrap:wrap;gap:0 16px}
+.md .lk a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--gd);text-decoration:none}
+.md .st{padding:12px 0 0;margin:8px 0 0;border-top:1px solid #dfe7dd}
+.md .st .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.md .st b{font-size:15px;line-height:1.4}.md .st strong{flex:none;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.md .st small{display:block;font-size:13px;color:var(--soft);line-height:1.5;margin:2px 0 0}.md .st small em{font-style:normal;font-weight:800;color:var(--ink)}
+.md .tr{font-size:14.5px;margin:8px 0 0;line-height:1.5}.md .tr small{display:block;color:var(--soft);font-size:13px}
+.mfood{margin:44px 0 0;padding:20px;border-radius:22px;background:var(--paper)}
+.mfood h3{font-size:18px;font-weight:800;margin:0 0 8px}
+.mfood p{font-size:14px;line-height:1.6}
+.mfood ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.mfood li{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.mfood li b{font-weight:800}
+.msrc{font-size:12.5px;color:var(--faint);margin:16px 0 0;line-height:1.6}
+.old7{margin:32px 0 0;padding:0 16px;border-radius:18px;background:#f6f7f6}
+.old7>summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;font-size:14.5px;font-weight:800;color:var(--soft)}
+.old7>summary::-webkit-details-marker{display:none}
+.old7>summary::after{content:'펼치기';margin-left:auto;font-size:13px;font-weight:700;color:var(--gd)}.old7[open]>summary::after{content:'접기'}
+.old7 .note{font-size:13.5px;color:var(--soft);margin:0 0 12px;line-height:1.55}
+.old7 .chart{padding:0 0 12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:760px){
+ .wrap{padding-left:32px;padding-right:32px}
+ .hero{padding-top:32px}
+ .mapw{margin:0;border-radius:22px;height:480px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
+ .gl{margin:0;padding:0 0 8px}
+ .rgs{margin:0 0 12px;padding:0}
+ .drs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabs{margin:32px 0 0;padding:8px 0;max-width:640px;border-bottom:0;background:rgba(255,255,255,.92)}
+ .dv{max-width:760px;margin:0 auto}
+ .fbk{left:calc(50% - 372px)}
+ .sbar div{padding-left:64px}
+ .dv .hero2{margin:24px 0 0;border-radius:22px;overflow:hidden}
+ .chart{max-width:760px}
+ .mcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}
+ #mchart,.mh,.mk{max-width:760px}
+ .mfood{max-width:640px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<noscript><p style="padding:20px">이 화면은 자바스크립트가 켜져 있어야 보여요.</p></noscript>
+<script>
+const DATA={"R": [{"id": "1499823631863609527", "nm": "가노야 바다 앞 방갈로", "area": "가고시마현 가노야 · 바닷가", "star": "", "pics": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ5OTgyMzYzMTg2MzYwOTUyNw==/original/2822d9d8-2a6f-4acd-89cb-1e78bf98b336.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1499823631863609527/original/d0ca4541-deb4-4045-bdde-e9ea45954d75.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ5OTgyMzYzMTg2MzYwOTUyNw==/original/34b969fe-46e6-4497-b15a-9b5ffa894c55.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1499823631863609527/original/4cc7ffe2-631b-47b3-a9b6-81628e3ce205.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1499823631863609527/original/3d80881d-0b73-4b36-bd65-2844c43141d8.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1499823631863609527/original/6e306a2b-7712-4a37-9d0d-a2fb32a5b27a.jpeg"], "p3": 210094, "p3o": 213740, "tot": 1545007, "new": 0, "parts": [["집 8박", 495587], ["항공·짐", 967420], ["공항 교통", 82000]], "stays": [{"d": "12/29~1/6", "n": 8, "k": "b", "w": "이 집", "s": "", "p": 495587, "u": "https://www.airbnb.co.kr/rooms/1499823631863609527?adults=2&check_in=2026-12-29&check_out=2027-01-06", "l": "예약하기"}], "only": {"p": 210094, "u": "https://www.airbnb.co.kr/rooms/1499823631863609527?adults=2&check_in=2026-12-30&check_out=2027-01-02"}, "alt": "", "ap": "가고시마", "go": ["12/29 제주항공 12:40 인천 → 14:15 가고시마 · 짐 1개 4만 더함", "1/6 제주항공 15:15 가고시마 → 17:05 인천 · 짐 1개 4만 더함"], "rt": "가고시마 공항 → 가노야 버스센터 14:46 → 16:33(1시간 47분) · 1인 2,500엔 · 공항 특급버스", "apt": "1시간 47분+택시", "rtw": "버스센터에서 집까지 약 6~7km는 택시(택시값은 총액에 안 넣었어요) · 1/6은 버스센터 12:22 → 공항 13:54", "sun": {"ss": "17:23", "sd": "남서", "rs": "7:15", "rd": "남동"}, "shop": "", "st": "", "notes": ["방 하나, 욕실은 같이 써요(수빈 기준 답 대기)", "11/22 둘이 고른 1순위 · 11/25 갇혀 있을까 봐 이번엔 패스했던 곳", "바다 바로 앞"], "shg": "모름", "shr": "아직 안 알아봤어요", "sn": "가노야 방갈로", "dir": "left", "grp": "k", "ll": [31.36767, 130.7851], "apc": "KOJ", "fo": {"air": "제주항공", "dep": "12:40", "arr": "14:15", "bag": 40000}, "fb": {"air": "제주항공", "dep": "15:15", "arr": "17:05", "bag": 40000}, "cat": [495587, 967420, 82000], "base": {"p": 210094, "u": "https://www.airbnb.co.kr/rooms/1499823631863609527?adults=2&check_in=2026-12-30&check_out=2027-01-02"}}, {"id": "1528659479353517729", "nm": "시라이시섬 주택", "area": "오카야마현 가사오카시 시라이시섬 · 배 항구 5분", "star": "후기 아직 없음", "pics": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/c1ee3aa6-d493-4ca4-9513-64632021a764.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/ea342fdd-16e1-4319-bcb1-1130b03614e9.png", "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/4527cf39-69a4-43e4-9b6c-ccf4ac40c445.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/71673810-0676-4b48-80ff-b234d08626ca.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/3806873c-ae52-4f9c-833f-8bf93df26a02.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/666a6b98-c4e1-437f-905a-146b5f5fe246.jpeg"], "p3": 279020, "p3o": 276220, "tot": 1545246, "new": 0, "parts": [["호텔 1박", 48618], ["집 7박", 518180], ["항공·짐", 882048], ["공항 교통", 96400]], "stays": [{"d": "12/29", "n": 1, "k": "h", "w": "오카야마역 호텔 · APA Hotel & Resort Okayama Eki Shinkansenguchi", "s": "★4.0(후기 183) · 구글 호텔 최저가", "p": 48618, "u": "https://www.google.com/travel/hotels/entity/ChoI29HYk4uS79HbARoNL2cvMTF6N3F2ZHRwZhAB?hl=ko&gl=kr&curr=KRW", "l": "호텔 값 보기"}, {"d": "12/30~1/6", "n": 7, "k": "b", "w": "이 집", "s": "", "p": 518180, "u": "https://www.airbnb.co.kr/rooms/1528659479353517729?adults=2&check_in=2026-12-30&check_out=2027-01-06", "l": "예약하기"}], "only": {"p": 279020, "u": "https://www.airbnb.co.kr/rooms/1528659479353517729?adults=2&check_in=2026-12-30&check_out=2027-01-02"}, "alt": "12/29도 이 집에서 자면 8박 57.8만(호텔+7박보다 1.1만 더)", "ap": "오카야마", "go": ["12/29 대한항공 09:05 인천 → 10:45 오카야마", "1/6 대한항공 11:55 오카야마 → 13:40 인천"], "rt": "오카야마 공항 → 집 3시간 22분 · 1인 2,940엔 · 공항버스 → JR → 배", "rtw": "", "apt": "3시간 22분", "sun": {"ss": "17:04", "sd": "남서", "rs": "7:12", "rd": "남동"}, "shop": "근처 가게가 지도에 안 잡혀요", "st": "역·정류장이 지도에 안 잡혀요", "notes": ["숙소 페이지에 바다 전망 표시", "새 숙소라 후기 아직 없음", "잠자리 10개(일본식 이불일 수 있음)"], "shg": "나쁨", "shr": "근처 가게가 지도에 안 잡혀요", "sn": "시라이시섬", "dir": "bottom", "grp": "s", "ll": [34.4078, 133.5171], "apc": "OKJ", "fo": {"air": "대한항공", "dep": "09:05", "arr": "10:45", "bag": 0}, "fb": {"air": "대한항공", "dep": "11:55", "arr": "13:40", "bag": 0}, "cat": [566798, 882048, 96400], "base": {"p": 279020, "u": "https://www.airbnb.co.kr/rooms/1528659479353517729?adults=2&check_in=2026-12-30&check_out=2027-01-02"}}, {"id": "1589414946237299757", "nm": "고쓰 자연 속 주택", "area": "시마네현 고쓰시 · JR 아사리역 근처", "star": "★5.00 · 후기 16개", "pics": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1589414946237299757/original/be5d5a17-ee46-4b60-af4a-b7cbd1833164.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1589414946237299757/original/1161ddd7-2b18-4724-b87a-74586a15497a.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1589414946237299757/original/7c5bc878-fa90-4c99-9660-bd7e799e6135.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1589414946237299757/original/692d4226-7464-41d3-a61d-bd86540671ea.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1589414946237299757/original/2e86bb67-2d11-4caa-ab7b-dc20213335f2.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1589414946237299757/original/87c14ab0-c305-43d9-9255-330c989e95df.jpeg"], "p3": 410224, "p3o": 401176, "tot": 1678205, "new": 0, "parts": [["호텔 1박", 76352], ["집 7박", 847517], ["항공·짐", 609936], ["공항 교통", 144400]], "stays": [{"d": "12/29", "n": 1, "k": "h", "w": "요나고역 호텔 · International Hotel Kaike 할인 상품", "s": "★4.1(후기 149) · 구글 호텔 최저가", "p": 76352, "u": "https://www.google.com/travel/hotels/entity/ChoIjvCJ_eaf_77ZARoNL2cvMTFiN3k5YndkXxAB?hl=ko&gl=kr&curr=KRW", "l": "호텔 값 보기"}, {"d": "12/30~1/6", "n": 7, "k": "b", "w": "이 집", "s": "", "p": 847517, "u": "https://www.airbnb.co.kr/rooms/1589414946237299757?adults=2&check_in=2026-12-30&check_out=2027-01-06", "l": "예약하기"}], "only": {"p": 410224, "u": "https://www.airbnb.co.kr/rooms/1589414946237299757?adults=2&check_in=2026-12-30&check_out=2027-01-02"}, "alt": "12/29는 이 집이 찼어요", "ap": "요나고", "go": ["12/29 에어서울 13:15 인천 → 14:50 요나고 · 짐 1개 4만 더함", "1/6 에어서울 15:50 요나고 → 17:40 인천 · 짐 1개 4만 더함"], "rt": "요나고 공항 → 집 3시간 · 1인 4,400엔 · JR → JR 특급 → JR", "rtw": "", "apt": "3시간", "sun": {"ss": "17:08", "sd": "남서", "rs": "7:18", "rd": "남동"}, "shop": "편의점 5분", "st": "아사리역 10분", "notes": ["숲 한가운데 1층 집 · 바다는 차로 10분(호스트 설명)", "책과 그림이 있는 넓은 방(호스트 설명)", "잠자리 10개(일본식 이불일 수 있음)"], "shg": "좋음", "shr": "편의점 5분", "sn": "고쓰", "dir": "right", "grp": "s", "ll": [35.0358, 132.2821], "apc": "YGJ", "fo": {"air": "에어서울", "dep": "13:15", "arr": "14:50", "bag": 40000}, "fb": {"air": "에어서울", "dep": "15:50", "arr": "17:40", "bag": 40000}, "cat": [923869, 609936, 144400], "base": {"p": 410224, "u": "https://www.airbnb.co.kr/rooms/1589414946237299757?adults=2&check_in=2026-12-30&check_out=2027-01-02"}}, {"id": "1610599008846912814", "nm": "마루가메 앞바다 섬 정원 옛집", "area": "가가와현 마루가메시 히로시마섬(히로시마시와 다른 곳) · 마루가메항에서 배", "star": "★4.97 · 후기 32개", "pics": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1610599008846912814/original/4f375c04-cf74-410c-bf77-54cc65c742b5.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1610599008846912814/original/1aae27dc-910c-4289-a7f3-a264f757cc90.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1610599008846912814/original/fd3c9719-4bfc-4ed2-b38a-03517e3ddf97.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1610599008846912814/original/de77752b-cd44-482a-be5f-b3afd88b160f.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1610599008846912814/original/ef484e36-7782-4557-ae19-24f31899b739.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1610599008846912814/original/276a25fc-5c0f-4801-b891-19ad8f48ad9e.jpeg"], "p3": 413853, "p3o": 448651, "tot": 1850460, "new": 0, "parts": [["호텔 1박", 82012], ["집 7박", 887056], ["항공·짐", 816392], ["공항 교통", 65000]], "stays": [{"d": "12/29", "n": 1, "k": "h", "w": "다카마쓰역 호텔 · 타카마쓰 파크 호텔", "s": "★4.2(후기 202) · 구글 호텔 최저가", "p": 82012, "u": "https://www.google.com/travel/hotels/entity/ChkIs_DAtP_yhq1LGg0vZy8xMXZiZjJkZ25uEAE?hl=ko&gl=kr&curr=KRW", "l": "호텔 값 보기"}, {"d": "12/30~1/6", "n": 7, "k": "b", "w": "이 집", "s": "", "p": 887056, "u": "https://www.airbnb.co.kr/rooms/1610599008846912814?adults=2&check_in=2026-12-30&check_out=2027-01-06", "l": "예약하기"}], "only": {"p": 413853, "u": "https://www.airbnb.co.kr/rooms/1610599008846912814?adults=2&check_in=2026-12-30&check_out=2027-01-02"}, "alt": "12/29도 이 집에서 자면 8박 100.6만(호텔+7박보다 3.7만 더)", "ap": "다카마쓰", "go": ["12/29 진에어 14:10 인천 → 15:50 다카마쓰", "1/6 진에어 16:50 다카마쓰 → 18:35 인천"], "rt": "다카마쓰 공항 → 집 2시간 40분 · 1인 1,980엔 · 공항버스 → 배", "rtw": "마루가메항에서 배로 섬(에노우라항)에 건너가요 · 섬 안 가게는 지도에 안 잡혀요", "apt": "2시간 40분", "sun": {"ss": "17:04", "sd": "남서", "rs": "7:11", "rd": "남동"}, "shop": "근처 가게가 지도에 안 잡혀요", "st": "역·정류장이 지도에 안 잡혀요", "notes": ["일본식 정원 · 조용한 섬(호스트 설명)", "150년 된 옛집 통째(호스트 설명)", "잠자리 요와 이불 4개"], "shg": "나쁨", "shr": "근처 가게가 지도에 안 잡혀요", "sn": "마루가메", "dir": "top", "grp": "s", "ll": [34.3664, 133.7167], "apc": "TAK", "fo": {"air": "진에어", "dep": "14:10", "arr": "15:50", "bag": 0}, "fb": {"air": "진에어", "dep": "16:50", "arr": "18:35", "bag": 0}, "cat": [969068, 816392, 65000], "base": {"p": 413853, "u": "https://www.airbnb.co.kr/rooms/1610599008846912814?adults=2&check_in=2026-12-30&check_out=2027-01-02"}}, {"id": "20129957", "nm": "오노미치 · 같은 동네 세 집", "area": "히로시마현 오노미치시 · 로프웨이·본도리 상점가 아래 옛 동네", "star": "★4.83(후기 205) · 오도마치 집", "pics": ["https://a0.muscache.com/im/pictures/73143ca7-c1dd-4915-a7d4-24d505a82055.jpg", "https://a0.muscache.com/im/pictures/9d5366bc-47ec-44e2-90b3-ad8d4d768fa6.jpg", "https://a0.muscache.com/im/pictures/ebadd172-8d4b-4999-8689-3b63b6c9760d.jpg", "https://a0.muscache.com/im/pictures/51d8ac00-1ba3-4035-8cd4-7e8dc8eb993e.jpg", "https://a0.muscache.com/im/pictures/miso/Hosting-38077888/original/ca379375-1611-456a-b441-1b6883e240e6.jpeg", "https://a0.muscache.com/im/pictures/miso/Hosting-38077888/original/2cc54818-fbe7-4530-bd65-ea01a44b8463.jpeg"], "p3": 571941, "p3o": 0, "tot": 1852589, "new": 1, "parts": [["집 8박", 844317], ["항공·짐", 816392], ["공항 교통", 191880]], "stays": [{"d": "12/29", "n": 1, "k": "x", "w": "원룸 A 상쾌한 바다", "s": "이층 침대 2개 · 11월 8점 · 이름과 달리 바다는 안 보여요", "p": 59790, "u": "https://www.airbnb.co.kr/rooms/38076937?adults=2&check_in=2026-12-29&check_out=2026-12-30", "l": "예약하기"}, {"d": "12/30~1/2", "n": 3, "k": "b", "w": "오도마치 집 70㎡ (새로 찾음)", "s": "침실 2개 · 침대 1개 + 소파침대 1개 · 5명까지 · 로프웨이·상점가 걸어서 3분(호스트 설명)", "p": 571941, "u": "https://www.airbnb.co.kr/rooms/20129957?adults=2&check_in=2026-12-30&check_out=2027-01-02", "l": "예약하기"}, {"d": "1/2~1/6", "n": 4, "k": "x", "w": "오노미치 아파트", "s": "침대 2개 · 12/5 고름 · 원룸 A와 같은 건물", "p": 212586, "u": "https://www.airbnb.co.kr/rooms/38077888?adults=2&check_in=2027-01-02&check_out=2027-01-06", "l": "예약하기"}], "only": null, "alt": "", "ap": "다카마쓰", "go": ["12/29 진에어 14:10 인천 → 15:50 다카마쓰", "1/6 진에어 16:50 다카마쓰 → 18:35 인천"], "rt": "다카마쓰 공항 → 오노미치 16:40 → 19:57(3시간 17분) · 1인 5,680엔 · 버스 → 마린라이너 → 신칸센 → 버스", "apt": "3시간 17분", "rtw": "1/6은 오노미치 11:10 → 다카마쓰 공항 14:08 · 1인 6,020엔", "sun": {"ss": "17:06", "sd": "남서", "rs": "7:13", "rd": "남동"}, "shop": "편의점 2분 · 슈퍼 15분(아파트 기준)", "st": "오노미치역 14분 · 버스 4분", "sunx": "새해 해돋이는 센코지 공원(1/1 로프웨이 아침 6:30 특별 운행) · 12/31 해넘이는 같은 공원 전망대에서 바다·섬 쪽 노을(해가 바다에 잠기는 자리는 아님)", "notes": ["12/14에 고른 원룸 B(거점)가 12/21에 찼어요 → 같은 동네에서 12/30~1/2가 비어 있는 집 전체는 이 집 하나였어요", "오도마치 집은 침대 1개 + 소파침대 1개예요(이불일 수 있음) · 수빈 기준(침대 2개)에 맞는지 예약 전에 사진으로 확인해 주세요", "방을 두 번 옮겨요(12/30 · 1/2) · 세 집 다 걸어서 5분 안", "오카야마 공항으로 가면 항공·교통이 4.6만 싸고 12/29 오후 1:31 도착이에요. 대신 1/6 비행기가 11:55라 오노미치에서 8:35에 나서야 공항 11:05 도착(빠듯)"], "shg": "좋음", "shr": "편의점 2분 · 슈퍼 15분(아파트 기준)", "sn": "오노미치", "dir": "left", "grp": "s", "ll": [34.41201, 133.20345], "apc": "TAK", "fo": {"air": "진에어", "dep": "14:10", "arr": "15:50", "bag": 0}, "fb": {"air": "진에어", "dep": "16:50", "arr": "18:35", "bag": 0}, "cat": [844317, 816392, 191880], "base": {"p": 571941, "u": "https://www.airbnb.co.kr/rooms/20129957?adults=2&check_in=2026-12-30&check_out=2027-01-02"}}, {"id": "1787436354206772403", "nm": "가노야 해변 앞 집 전체", "area": "가고시마현 가노야 · 가노야 방갈로에서 남쪽으로 약 3km", "star": "", "pics": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1787436354206772403/original/958d2c89-5753-462e-b891-4285f7856159.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1787436354206772403/original/d37dfbaa-350c-474c-b87b-0717c42d824d.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1787436354206772403/original/3ccd74e7-ff7b-43f6-b85e-7e93e2e52317.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1787436354206772403/original/c8f67473-63b5-4962-85d0-8a79a5f41472.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1787436354206772403/original/6d021fa7-0825-4192-8d12-e85ac30b11a8.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1787436354206772403/original/c6be4db5-a1d7-4e3a-a552-4b015009cb11.jpeg"], "p3": 785572, "p3o": 777689, "tot": 3115490, "new": 0, "parts": [["집 8박", 2066070], ["항공·짐", 967420], ["공항 교통", 82000]], "stays": [{"d": "12/29~1/6", "n": 8, "k": "b", "w": "이 집", "s": "", "p": 2066070, "u": "https://www.airbnb.co.kr/rooms/1787436354206772403?adults=2&check_in=2026-12-29&check_out=2027-01-06", "l": "예약하기"}], "only": {"p": 785572, "u": "https://www.airbnb.co.kr/rooms/1787436354206772403?adults=2&check_in=2026-12-30&check_out=2027-01-02"}, "alt": "", "ap": "가고시마", "go": ["12/29 제주항공 12:40 인천 → 14:15 가고시마 · 짐 1개 4만 더함", "1/6 제주항공 15:15 가고시마 → 17:05 인천 · 짐 1개 4만 더함"], "rt": "가고시마 공항 → 가노야 버스센터 14:46 → 16:33(1시간 47분) · 1인 2,500엔 · 공항 특급버스", "apt": "1시간 47분+택시", "rtw": "버스센터에서 집까지 약 6~7km는 택시(택시값은 총액에 안 넣었어요) · 1/6은 버스센터 12:22 → 공항 13:54", "sun": {"ss": "17:23", "sd": "남서", "rs": "7:15", "rd": "남동"}, "shop": "", "st": "", "notes": ["침실 2개 · 집 전체", "가노야 방갈로에서 남쪽으로 약 3km"], "shg": "모름", "shr": "아직 안 알아봤어요", "sn": "가노야 집 전체", "dir": "right", "grp": "k", "ll": [31.3434, 130.7982], "apc": "KOJ", "fo": {"air": "제주항공", "dep": "12:40", "arr": "14:15", "bag": 40000}, "fb": {"air": "제주항공", "dep": "15:15", "arr": "17:05", "bag": 40000}, "cat": [2066070, 967420, 82000], "base": {"p": 785572, "u": "https://www.airbnb.co.kr/rooms/1787436354206772403?adults=2&check_in=2026-12-30&check_out=2027-01-02"}}, {"id": "955651014065098174", "nm": "다부세 바닷가 옛 민박 별채", "area": "야마구치현 다부세정 · 국도 188호 바닷가", "star": "★4.85 · 후기 40개", "pics": ["https://a0.muscache.com/im/pictures/airflow/Hosting-955651014065098174/original/fde5b156-0187-4fd8-85f8-5912707c7225.jpg", "https://a0.muscache.com/im/pictures/airflow/Hosting-955651014065098174/original/61848d5d-625e-4c8a-b500-82023881bd78.jpg", "https://a0.muscache.com/im/pictures/airflow/Hosting-955651014065098174/original/803fabd8-8c7e-439c-a492-6278fd3d510c.jpg", "https://a0.muscache.com/im/pictures/airflow/Hosting-955651014065098174/original/fad32094-fd96-4082-8258-94f8ad530a26.jpg", "https://a0.muscache.com/im/pictures/airflow/Hosting-955651014065098174/original/25fcb08d-70ff-4ddf-af13-20ee57ee3872.jpg", "https://a0.muscache.com/im/pictures/airflow/Hosting-955651014065098174/original/1c0b24e1-ccb6-4d3c-b438-f5df8b393917.jpg"], "p3": 445185, "p3o": 440717, "tot": 0, "new": 0, "parts": [["집 4박", 573866], ["1/2~1/6", null], ["항공·짐", 995042], ["공항 교통", 182600]], "stays": [{"d": "12/29~1/2", "n": 4, "k": "b", "w": "이 집", "s": "", "p": 573866, "u": "https://www.airbnb.co.kr/rooms/955651014065098174?adults=2&check_in=2026-12-29&check_out=2027-01-02", "l": "예약하기"}, {"d": "1/2~1/6", "n": 4, "k": "n", "w": "이 집은 찼어요 · 다른 숙소를 찾아야 해요", "s": "", "p": 0, "u": "", "l": ""}], "only": {"p": 445185, "u": "https://www.airbnb.co.kr/rooms/955651014065098174?adults=2&check_in=2026-12-30&check_out=2027-01-02"}, "alt": "", "ap": "히로시마", "go": ["12/29 대한항공 10:35 인천 → 12:15 히로시마", "1/6 대한항공 13:25 히로시마 → 15:25 인천"], "rt": "히로시마 공항 → 집 2시간 29분 · 1인 5,570엔 · 공항버스 → 신칸센 → JR", "rtw": "다부세역에서 숙소까지 약 5km — 걸어가긴 멀어요(택시)", "apt": "2시간 29분", "sun": {"ss": "17:12", "sd": "남서", "rs": "7:16", "rd": "남동"}, "shop": "근처 가게가 지도에 안 잡혀요", "st": "역·정류장이 지도에 안 잡혀요", "notes": ["문을 나서면 바다까지 걸어서 10초 · 별채 창에서 바다가 내려다보임(호스트 설명)", "옛집 통째 + 별채 · 침실 2개 · 잠자리 6개", "어부 부부가 살던 집(호스트 설명)"], "shg": "나쁨", "shr": "근처 가게가 지도에 안 잡혀요", "sn": "다부세", "dir": "right", "grp": "s", "ll": [33.911, 132.0409], "apc": "HIJ", "fo": {"air": "대한항공", "dep": "10:35", "arr": "12:15", "bag": 0}, "fb": {"air": "대한항공", "dep": "13:25", "arr": "15:25", "bag": 0}, "cat": [573866, 995042, 182600], "base": {"p": 445185, "u": "https://www.airbnb.co.kr/rooms/955651014065098174?adults=2&check_in=2026-12-30&check_out=2027-01-02"}}], "gone": [{"nm": "오노미치 원룸 B(지난 판 거점)", "pic": "https://a0.muscache.com/im/pictures/e85b4552-7b4b-4670-8fc1-6b3f53312baa.jpg", "p3": 157840, "area": "오노미치"}, {"nm": "다카마쓰 단독주택", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-921979759460039033/original/e1782e0f-1d49-494f-bf70-862a7b095ea3.png", "p3": 258956, "area": "가가와현 다카마쓰시 동쪽"}, {"nm": "야바케이 산속 옛집", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-902693776053460669/original/47cbf288-e9c2-4a37-87a9-0d020165bf5c.jpeg", "p3": 369936, "area": "오이타현 나카쓰시 혼야바케이"}], "nout": 34, "nall": 43, "DH": [{"id": "902693776053460669", "nm": "야바케이 산속 옛집", "area": "오이타현 나카쓰시 혼야바케이", "star": "★4.75 · 후기 12개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-902693776053460669/original/47cbf288-e9c2-4a37-87a9-0d020165bf5c.jpeg", "rg": "규슈", "av": {"4-5": 124492, "4-6": 248984, "4-7": 373476, "4-8": 497968, "5-6": 124492, "5-7": 248984, "5-8": 373476, "6-7": 124492, "6-8": 248984, "7-8": 124492}, "bd": false}, {"id": "47010375", "nm": "사세보 바다 전망 메조넷", "area": "나가사키현 사세보시 시미즈마치", "star": "★4.62 · 후기 172개", "pic": "https://a0.muscache.com/im/pictures/86186d62-4b1e-4b14-8a89-a029e91693e6.jpg", "rg": "규슈", "av": {"5-6": 82994, "5-7": 165988, "5-8": 248982, "6-7": 82994, "6-8": 165988, "7-8": 82994}, "bd": false}, {"id": "1339489894784436709", "nm": "구마모토 시내 아파트", "area": "구마모토시 주오구", "star": "★4.81 · 후기 52개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1339489894784436709/original/2e4b8bf4-4625-4e07-bdcf-599e48d8fcd3.jpeg", "rg": "규슈", "av": {"0-1": 90505, "0-2": 181010, "1-2": 90505, "4-5": 108606, "4-6": 199111, "4-7": 289616, "4-8": 380121, "5-6": 90505, "5-7": 181010, "5-8": 271515, "6-7": 90505, "6-8": 181010, "7-8": 90505}, "bd": false}, {"id": "1755058172065445574", "nm": "구마모토 옛집 메조넷", "area": "구마모토시", "star": "후기 아직 없음", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1755058172065445574/original/23aaeb50-e88e-459c-b77e-e5eaeedc9633.jpeg", "rg": "규슈", "av": {"0-1": 92123, "3-4": 97933, "3-5": 183417, "3-6": 265581, "4-5": 93783, "4-6": 175947, "5-6": 90463}, "bd": false}, {"id": "964168718954570861", "nm": "아마쿠사 사키쓰 마을 집", "area": "구마모토현 아마쿠사시 가와우라마치 사키쓰", "star": "★4.80 · 후기 5개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-964168718954570861/original/67c224d4-f74d-4221-897f-12942f6351b4.jpeg", "rg": "규슈", "av": {"0-1": 114325, "0-2": 228650, "0-3": 342975, "1-2": 114325, "1-3": 228650, "2-3": 114325, "4-5": 114325, "4-6": 209594, "4-7": 304863, "4-8": 400132, "5-6": 95269, "5-7": 190538, "5-8": 285807, "6-7": 95269, "6-8": 190538, "7-8": 95269}, "bd": false}, {"id": "1649784949642914458", "nm": "이부스키 베이스", "area": "가고시마현 이부스키시", "star": "★5.00 · 후기 16개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1649784949642914458/original/c655bc6d-f76a-4bad-a862-127cb5312c73.jpeg", "rg": "규슈", "av": {"3-4": 117436, "3-5": 234873, "3-6": 344840, "3-7": 454807, "3-8": 571000, "4-5": 117436, "4-6": 227404, "4-7": 337371, "4-8": 453563, "5-6": 109967, "5-7": 219935, "5-8": 336127, "6-7": 109967, "6-8": 226160, "7-8": 116192}, "bd": false}, {"id": "1528659479353517729", "nm": "시라이시섬 주택", "area": "오카야마현 가사오카시 시라이시섬", "star": "후기 아직 없음", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/c1ee3aa6-d493-4ca4-9513-64632021a764.jpeg", "rg": "주고쿠·시코쿠", "av": {"0-1": 159349, "0-2": 219105, "0-3": 278861, "0-4": 338617, "0-5": 398373, "0-6": 458129, "0-7": 517885, "0-8": 577641, "1-2": 159349, "1-3": 219105, "1-4": 279020, "1-5": 338617, "1-6": 398373, "1-7": 458129, "1-8": 517885, "2-3": 159349, "2-4": 219105, "2-5": 278861, "2-6": 338617, "2-7": 398373, "2-8": 458129, "3-4": 159349, "3-5": 219105, "3-6": 278861, "3-7": 338617, "3-8": 398373, "4-5": 159349, "4-6": 219105, "4-7": 278861, "4-8": 338617, "5-6": 159349, "5-7": 219105, "5-8": 278861, "6-7": 159349, "6-8": 219105, "7-8": 159349}, "bd": true}, {"id": "38077888", "nm": "오노미치 아파트", "area": "히로시마현 오노미치시", "star": "★4.70 · 후기 213개", "pic": "https://a0.muscache.com/im/pictures/miso/Hosting-38077888/original/ca379375-1611-456a-b441-1b6883e240e6.jpeg", "rg": "주고쿠·시코쿠", "av": {"1-2": 60586, "4-5": 60586, "4-6": 111212, "4-7": 161839, "4-8": 212465, "5-6": 60586, "5-7": 111212, "5-8": 161839, "6-7": 60586, "6-8": 111212, "7-8": 60586}, "bd": false}, {"id": "1800798884679639194", "nm": "이마바리 코지 벨로", "area": "에히메현 이마바리시", "star": "★4.86 · 후기 7개", "pic": "https://a0.muscache.com/im/pictures/BnbProperty/BnbProperty-1798456661443758002/original/97c6a558-7c1a-4f40-bb7b-05d68a031562.jpeg", "rg": "주고쿠·시코쿠", "av": {"1-2": 92124, "3-4": 92124, "3-5": 156545, "3-6": 220965, "3-7": 278480, "3-8": 335995, "4-5": 89319, "4-6": 153739, "4-7": 211254, "4-8": 268769, "5-6": 89318, "5-7": 146833, "5-8": 204348, "6-7": 82413, "6-8": 139928, "7-8": 82413}, "bd": false}, {"id": "921979759460039033", "nm": "다카마쓰 단독주택", "area": "가가와현 다카마쓰시 동쪽", "star": "★4.79 · 후기 14개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-921979759460039033/original/e1782e0f-1d49-494f-bf70-862a7b095ea3.png", "rg": "주고쿠·시코쿠", "av": {"0-2": 182588, "6-8": 116192}, "bd": false}, {"id": "31683358", "nm": "히카리 바닷가 전통가옥", "area": "야마구치현 히카리시 무로즈미 해변", "star": "★4.98 · 후기 330개", "pic": "https://a0.muscache.com/im/pictures/15f706be-8457-4259-9390-5a449e1a0766.jpg", "rg": "주고쿠·시코쿠", "av": {"1-2": 124492, "4-5": 124492, "4-6": 248984, "4-7": 373476, "4-8": 497968, "5-6": 124492, "5-7": 248984, "5-8": 373476, "6-7": 124492, "6-8": 248984, "7-8": 124492}, "bd": false}, {"id": "1589414946237299757", "nm": "고쓰 자연 속 주택", "area": "시마네현 고쓰시", "star": "★5.00 · 후기 16개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1589414946237299757/original/be5d5a17-ee46-4b60-af4a-b7cbd1833164.jpeg", "rg": "주고쿠·시코쿠", "av": {"1-2": 132791, "1-3": 265582, "1-4": 410224, "1-5": 542783, "1-6": 675574, "1-7": 808365, "1-8": 847041, "2-3": 132791, "2-4": 277201, "2-5": 409992, "2-6": 542783, "2-7": 675574, "2-8": 808365, "3-4": 144410, "3-5": 277201, "3-6": 409992, "3-7": 542783, "3-8": 675574, "4-5": 132791, "4-6": 265582, "4-7": 398373, "4-8": 531164, "5-6": 132791, "5-7": 265582, "5-8": 398373, "6-7": 132791, "6-8": 265582, "7-8": 132791}, "bd": true}, {"id": "1669919213729922381", "nm": "가이즈카 전통 가옥", "area": "오사카부 가이즈카시", "star": "★5.00 · 후기 8개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1669919213729922381/original/039665ca-d268-4cc3-979e-22bc0f6fa201.jpeg", "rg": "간사이", "av": {"0-1": 113670, "6-7": 99096, "6-8": 198191, "7-8": 99096}, "bd": false}, {"id": "1092416213116289737", "nm": "마에바시 아파트 MYOUGI", "area": "군마현 마에바시시", "star": "★4.71 · 후기 34개", "pic": "https://a0.muscache.com/im/pictures/miso/Hosting-1092416213116289737/original/119e955f-5a6b-41de-b201-4ae834d2e788.jpeg", "rg": "그 밖", "av": {"1-2": 105220, "4-5": 129272, "4-6": 229961, "4-7": 330650, "5-6": 129272, "5-7": 229961, "6-7": 129272}, "bd": false}, {"id": "43550763", "nm": "오노미치 언덕 빌라", "area": "히로시마현 오노미치시", "star": "★4.79 · 후기 103개", "pic": "https://a0.muscache.com/im/pictures/miso/Hosting-43550763/original/e9d73a03-334b-479f-a430-7228a2d7b910.jpeg", "rg": "주고쿠·시코쿠", "av": {"0-1": 164329, "2-3": 164329, "2-4": 328658, "2-5": 492987, "2-6": 657316, "2-7": 821645, "2-8": 985974, "3-4": 164329, "3-5": 328658, "3-6": 492987, "3-7": 657316, "3-8": 821645, "4-5": 164329, "4-6": 328658, "4-7": 492987, "4-8": 657316, "5-6": 164329, "5-7": 328658, "5-8": 492987, "6-7": 164329, "6-8": 328658, "7-8": 164329}, "bd": false}, {"id": "955651014065098174", "nm": "다부세 바닷가 옛 민박 별채", "area": "야마구치현 다부세정", "star": "★4.85 · 후기 40개", "pic": "https://a0.muscache.com/im/pictures/airflow/Hosting-955651014065098174/original/fde5b156-0187-4fd8-85f8-5912707c7225.jpg", "rg": "주고쿠·시코쿠", "av": {"0-1": 128608, "0-2": 276920, "0-3": 425231, "0-4": 573543, "1-2": 148311, "1-3": 296623, "1-4": 445185, "2-3": 148311, "2-4": 296623, "3-4": 148311, "6-7": 128608, "6-8": 257217, "7-8": 128608}, "bd": true}, {"id": "35096698", "nm": "시모나다 바닷가 집", "area": "에히메현 이요시 후타미", "star": "★4.99 · 후기 203개", "pic": "https://a0.muscache.com/im/pictures/39b29504-d77a-443b-b6d5-4829b2225c0c.jpg", "rg": "주고쿠·시코쿠", "av": {"2-3": 152975, "2-4": 272387, "2-5": 391800, "2-6": 511212, "2-7": 630625, "2-8": 750037, "3-4": 147996, "3-5": 267408, "3-6": 386821, "3-7": 506233, "3-8": 625646, "4-5": 147996, "4-6": 267408, "4-7": 386821, "4-8": 506233, "5-6": 147996, "5-7": 267408, "5-8": 386821, "6-7": 147996, "6-8": 267408, "7-8": 147996}, "bd": false}, {"id": "22401435", "nm": "오시마 어촌 마을 집", "area": "에히메현 이마바리시 오시마(시마나미 섬)", "star": "★4.95 · 후기 57개", "pic": "https://a0.muscache.com/im/pictures/miso/Hosting-22401435/original/b8745da8-2e19-4ff5-b96a-9f833f1a3c3f.jpeg", "rg": "주고쿠·시코쿠", "av": {"0-1": 98349, "4-5": 98349, "4-6": 184249, "4-7": 270149, "5-6": 98349, "5-7": 184249, "5-8": 279693, "6-7": 98349, "6-8": 193793, "7-8": 107893}, "bd": false}, {"id": "1610599008846912814", "nm": "마루가메 앞바다 섬 정원 옛집", "area": "가가와현 마루가메시 히로시마섬(히로시마시와 다른 곳)", "star": "★4.97 · 후기 32개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1610599008846912814/original/4f375c04-cf74-410c-bf77-54cc65c742b5.jpeg", "rg": "주고쿠·시코쿠", "av": {"0-1": 138916, "0-2": 257084, "0-3": 383733, "0-4": 531786, "0-5": 679840, "0-6": 798007, "0-7": 905411, "0-8": 1005769, "1-2": 138916, "1-3": 265566, "1-4": 413853, "1-5": 561672, "1-6": 679840, "1-7": 779358, "1-8": 886555, "2-3": 147398, "2-4": 295452, "2-5": 443505, "2-6": 561672, "2-7": 661191, "2-8": 769930, "3-4": 168802, "3-5": 316856, "3-6": 435023, "3-7": 534541, "3-8": 643281, "4-5": 168802, "4-6": 286970, "4-7": 386488, "4-8": 495227, "5-6": 138916, "5-7": 238435, "5-8": 347174, "6-7": 120267, "6-8": 229007, "7-8": 129488}, "bd": true}, {"id": "16618485", "nm": "야시마 산기슭 옛집", "area": "가가와현 다카마쓰시", "star": "★4.86 · 후기 221개", "pic": "https://a0.muscache.com/im/pictures/df8ba909-23c6-4ad7-b99b-b83d0e36005f.jpg", "rg": "주고쿠·시코쿠", "av": {"2-4": 293552, "2-5": 430659, "2-6": 556811, "2-7": 664703, "2-8": 772596, "3-5": 290813, "3-6": 416965, "3-7": 524858, "3-8": 632750, "4-6": 279858, "4-7": 387751, "4-8": 495644, "5-7": 250644, "5-8": 358537, "6-8": 232385}, "bd": false}, {"id": "1446846508912961989", "nm": "센난 쇼와 옛집 NAGISA", "area": "오사카부 센난시", "star": "★4.92 · 후기 25개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1446846508912961989/original/82133ef5-4bda-4bc5-84ed-0579588e3ea3.jpeg", "rg": "간사이", "av": {"0-1": 146228, "4-5": 174811, "4-6": 321039, "4-7": 410100, "4-8": 488688, "5-6": 174811, "5-7": 263873, "5-8": 342460, "6-7": 117645, "6-8": 196233, "7-8": 107171}, "bd": false}, {"id": "521207572815621213", "nm": "구마모토 스이젠지 공원 옆 집", "area": "구마모토시 주오구", "star": "★4.82 · 후기 107개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-521207572815621213/original/5b4b9c00-6590-4a10-a3a9-2de8e7a93b43.jpeg", "rg": "규슈", "av": {"0-1": 186489, "0-2": 398025, "1-2": 228135}, "bd": false}, {"id": "1499823631863609527", "nm": "가노야 바다 앞 방갈로", "area": "가고시마현 가노야", "star": "★4.95 · 후기 22개", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ5OTgyMzYzMTg2MzYwOTUyNw==/original/2822d9d8-2a6f-4acd-89cb-1e78bf98b336.jpeg", "rg": "규슈", "av": {"0-3": 209975, "0-4": 277200, "0-5": 344426, "0-6": 411651, "0-7": 434433, "0-8": 495310, "1-4": 210094, "1-5": 277200, "1-6": 344426, "1-7": 411651, "1-8": 434433, "2-5": 209975, "2-6": 277200, "2-7": 344426, "2-8": 411651, "3-6": 209975, "3-7": 277200, "3-8": 344426, "4-7": 209975, "4-8": 277200, "5-8": 209975}, "bd": true}, {"id": "1787436354206772403", "nm": "가노야 해변 앞 집 전체", "area": "가고시마현 가노야", "star": "", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1787436354206772403/original/958d2c89-5753-462e-b891-4285f7856159.jpeg", "rg": "규슈", "av": {"0-1": 247323, "0-2": 494646, "0-3": 741969, "0-4": 1032449, "0-5": 1322929, "0-6": 1570252, "0-7": 1817575, "0-8": 2064898, "1-2": 247323, "1-3": 494646, "1-4": 785572, "1-5": 1075606, "1-6": 1322929, "1-7": 1570252, "1-8": 1817575, "2-3": 247323, "2-4": 537803, "2-5": 828283, "2-6": 1075606, "2-7": 1322929, "2-8": 1570252, "3-4": 290480, "3-5": 580960, "3-6": 828283, "3-7": 1075606, "3-8": 1322929, "4-5": 290480, "4-6": 537803, "4-7": 785126, "4-8": 1032449, "5-6": 247323, "5-7": 494646, "5-8": 741969, "6-7": 247323, "6-8": 494646, "7-8": 247323}, "bd": true}, {"id": "1807120531949296256", "nm": "벳푸만 전망 방", "area": "오이타현 벳푸", "star": "", "pic": "https://a0.muscache.com/im/pictures/hosting/Hosting-1807120531949296256/original/327a5496-16a2-47de-9c9a-812914a6da97.jpeg", "rg": "규슈", "av": {"0-1": 82994, "0-2": 165988, "1-2": 82994, "3-4": 82994, "3-5": 165988, "3-6": 248982, "3-7": 331976, "3-8": 414970, "4-5": 82994, "4-6": 165988, "4-7": 248982, "4-8": 331976, "5-6": 82994, "5-7": 165988, "5-8": 248982, "6-7": 82994, "6-8": 165988, "7-8": 82994}, "bd": false}, {"id": "38076937", "nm": "오노미치 원룸 A", "area": "히로시마현 오노미치", "star": "★4.70 · 후기 185개", "pic": "https://a0.muscache.com/im/pictures/e85b4552-7b4b-4670-8fc1-6b3f53312baa.jpg", "rg": "주고쿠·시코쿠", "av": {"0-1": 59756, "7-8": 59756}, "bd": false}, {"id": "38077156", "nm": "오노미치 원룸 B", "area": "히로시마현 오노미치시", "star": "★4.63 · 후기 262개", "pic": "https://a0.muscache.com/im/pictures/b9a0dd51-563e-4052-87b4-7657293604f4.jpg", "rg": "주고쿠·시코쿠", "av": {"1-2": 59756, "3-4": 59756}, "bd": false}, {"id": "50718467", "nm": "지바 바닷가 옛 민가", "area": "지바현 오아미시라사토", "star": "★4.87 · 후기 219개", "pic": "https://a0.muscache.com/im/pictures/c6edd481-a345-440a-94a1-5ebca7d64697.jpg", "rg": "그 밖", "av": {"4-7": 400946, "4-8": 463689, "5-7": 229148, "5-8": 291891, "6-8": 203751}, "bd": false}, {"id": "26042227", "nm": "삿포로 시로이시 이불 방", "area": "홋카이도 삿포로", "star": "", "pic": "https://a0.muscache.com/im/pictures/21330b14-34e2-465c-9aec-fa31394d4ffc.jpg", "rg": "그 밖", "av": {}, "bd": false}, {"id": "752451519585754208", "nm": "오사카 탄뽀뽀하우스 303", "area": "오사카시", "star": "", "pic": "", "rg": "간사이", "av": {"4-6": 141091, "4-7": 195037, "4-8": 248983, "5-7": 120342, "5-8": 174288, "6-8": 107892}, "bd": false}, {"id": "752497591284532379", "nm": "오사카 탄뽀뽀하우스 301", "area": "오사카시", "star": "", "pic": "", "rg": "간사이", "av": {}, "bd": false}, {"id": "20129957", "nm": "오노미치 오도마치 집 70㎡", "area": "히로시마현 오노미치시", "star": "★4.83 · 후기 205개", "pic": "https://a0.muscache.com/im/pictures/73143ca7-c1dd-4915-a7d4-24d505a82055.jpg", "rg": "주고쿠·시코쿠", "av": {"0-1": 200067, "0-2": 385842, "0-3": 571617, "0-4": 757392, "0-5": 943166, "0-6": 1128941, "0-7": 1274690, "0-8": 1454747, "1-2": 200067, "1-3": 385842, "1-4": 571941, "1-5": 757392, "1-6": 943166, "1-7": 1128941, "1-8": 1274690, "2-3": 200067, "2-4": 385842, "2-5": 571617, "2-6": 757392, "2-7": 943166, "2-8": 1128941, "3-4": 200067, "3-5": 385842, "3-6": 571617, "3-7": 757392, "3-8": 943166, "4-5": 200067, "4-6": 385842, "4-7": 571617, "4-8": 757392, "5-6": 200067, "5-7": 385842, "5-8": 571617, "6-7": 200067, "6-8": 385842, "7-8": 200067}, "bd": true}, {"id": "38077281", "nm": "오노미치 옆 방", "area": "히로시마현 오노미치시", "star": "★4.61 · 후기 330개", "pic": "https://a0.muscache.com/im/pictures/e7a68423-6b42-47f8-afcd-3e7a318ab66d.jpg", "rg": "주고쿠·시코쿠", "av": {"1-2": 59756, "4-5": 59756, "4-6": 109552, "4-7": 159349, "4-8": 209145, "5-6": 59756, "5-7": 109552, "5-8": 159349, "6-7": 59756, "6-8": 109552, "7-8": 59756}, "bd": false}], "nochk": ["후쿠오카 니시구 아파트", "시모노세키 고구시 옛집 와노야", "에타지마 단체 숙소", "구레 타이니 하우스 젠", "세이요 어항 위 2층 방", "고고시마 섬 집", "혼지마 150년 민가 방", "다카마쓰 바닷가 원룸", "하마다 고쿠후 해변 숙소", "하마다 선셋 힐스 발코니 방", "가노야 창가 바다 방", "이토시마 별채"]};
+const PL={"P": [{"k": "osaka", "tag": "가장 싸게", "nm": "오사카 시내 원룸", "sub": "오사카 니시나리 · 동물원 앞역 걸어서 2분 · ★4.78(후기 9개)", "ap": ["ICN", "KIX", "KIX", "ICN"], "stays": [{"d": "12/29~1/6", "n": 8, "nm": "니시나리 원룸", "p": 489005, "u": "https://www.airbnb.co.kr/rooms/1239597611191199747?adults=2&check_in=2026-12-29&check_out=2027-01-06", "s": "퀸 침대 1개 · 부엌 · 세탁기 · 엘리베이터", "l": "에어비앤비에서 이 날짜로 보기"}], "tr": [{"w": "간사이 공항 → 동물원 앞역", "h": "난카이 전철 59분", "y": 970}, {"w": "동물원 앞역 → 간사이 공항", "h": "난카이 전철 59분", "y": 970}], "good": "제일 싸요 · 비행기 편이 많아요 · 역과 가게가 바로 앞 · 1월에도 맑은 날이 많아요", "bad": "창밖 경치가 없어요 · 10월에 다녀온 도시 · 값싼 숙소가 많은 동네라 밤 분위기는 호불호 · 침대는 퀸 1개", "wx": "오사카 · 해 나는 시간 한 달 147시간 · 평균 6.2도", "pics": [{"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1239597611191199747/original/a719b203-a7e2-4692-a06b-d4983dea9b6d.png", "c": "방"}, {"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1239597611191199747/original/c1ffab1b-47c3-44f5-aaf2-41eb457d18d1.jpeg", "c": "창가 의자"}, {"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1239597611191199747/original/968e9aca-6153-4a7c-878a-c52d937b0d75.png", "c": "책상 · TV"}, {"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1239597611191199747/original/140923fe-8cab-4f20-ba35-597de31d8e31.jpeg", "c": "부엌"}], "flo": {"d": "12/29", "dep": "15:05", "arr": "17:00", "air": "에어부산", "frm": "인천", "to": "간사이", "p": 158000, "bag": true}, "flb": {"d": "1/6", "dep": "11:45", "arr": "13:50", "air": "피치항공", "frm": "간사이", "to": "인천", "p": 136448, "bag": true}, "air": 588896, "air_bag": 716770, "bag_plus": 127874, "bago": {"d": "12/29", "dep": "15:05", "arr": "17:00", "air": "에어부산", "frm": "인천", "to": "간사이", "p": 158000, "bag": true}, "bagb": {"d": "1/6", "dep": "10:50", "arr": "13:05", "air": "진에어", "frm": "간사이", "to": "인천", "p": 160385, "bag": false}, "stay": 489005, "tr_yen": 3880, "trk": 32204, "tot": 1110105, "food": 332000, "fnote": "", "gf_out": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTI5agcIARIDSUNOcgcIARIDS0lYQAFIAXAB&curr=KRW&hl=ko&gl=KR", "gf_back": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA2agcIARIDS0lYcgcIARIDSUNOQAFIAXAB&curr=KRW&hl=ko&gl=KR"}, {"k": "matsue", "tag": "호숫가 도시", "nm": "마쓰에 역 앞 호텔", "sub": "그린리치 호텔 마쓰에 역 앞 · ★4.0(후기 336개) · 신지호 해넘이 자리까지 걸어서 15분", "ap": ["ICN", "YGJ", "YGJ", "ICN"], "stays": [{"d": "12/29~1/6", "n": 8, "nm": "그린리치 호텔 마쓰에 역 앞", "p": 554547, "u": "https://www.google.com/travel/search?q=Green%20Rich%20Hotel%20Matsue%20Station%20December%2029%202026%20to%20January%206%202027%202%20adults&hl=ko&gl=kr&curr=KRW", "s": "가장 싼 방은 침대 1개(더블)로 보여요 · 예약할 때 침대 확인 · 큰 목욕탕·사우나 · 부엌 없음", "l": "구글 호텔에서 이 날짜로 보기"}], "tr": [{"w": "요나고 공항 → 마쓰에역", "h": "공항 버스 1시간쯤", "y": 1200}, {"w": "마쓰에역 → 요나고 공항", "h": "공항 버스 1시간쯤", "y": 1200}], "good": "호숫가 해넘이 명소까지 걸어서 15분 · 큰 목욕탕·사우나 · 공항 버스 한 번이면 와요 · 비행기 값이 제일 싸요", "bad": "방에서 보이는 경치는 없어요 · 방이 작고 부엌이 없어요 · 1월은 흐리고 눈 오는 날이 많아 해넘이는 운", "wx": "마쓰에 · 해 나는 시간 한 달 67시간(오사카의 절반) · 평균 4.6도 · 눈 오는 날 18일쯤", "extra": "온천 목욕탕이 있는 도미인 익스프레스 마쓰에(★4.0 · 후기 902개)는 8박 67.8만 · 그린리치보다 12.3만 더", "credit": "신지호 해넘이 사진: MaedaAkihiko · CC BY-SA 4.0 · 위키미디어 공용", "pics": [{"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Lake-Shinji_Yomegashima_sunset.jpg/960px-Lake-Shinji_Yomegashima_sunset.jpg", "c": "신지호 해넘이 · 호텔에서 걸어서 15분"}, {"u": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgdXPNMgNl0Y_WfKdwKL7XeS-gACdxM2gNC6pHxPpDcZbvhaMeYbuHW8AbsJZ0zzPkelOJ8_uKSU3cU8bmxG8rZL5FquogLUBb1CRAwlo9yMVvm_QiQ65QwgXwrfiMf3WvFiUGEbKWMdvT3=w960-h720-n-k-rw-no-v1", "c": "호텔 방(더블)"}, {"u": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgYPBHNUVVzzWzTg6i3ejlS0keAwc1OaqDazthKwb6i38vrR7BhxzPUWufeuXujnDZ3OWhRIC77dlRUCmWWkm4ttn4133eVfW1aEBcVO-6_rwcnFIVyyoC-2gIVjxmbFHSRrfswu_udxrtf=w960-h720-n-k-rw-no-v1", "c": "큰 목욕탕"}, {"u": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhP9TCzA4oVaSOB0WQguktQVOzUBig7juEFupcH5G0BC7vMM_gcc2qOznDDoA06w8g7YpdjCZTL08-8lLaJPNUdkJCZ5rFM5uiLxgqvSyGUrxWZ0VOs5cIMl5m1jEXRVDyQ61EzTSSGRilt=w960-h720-n-k-rw-no-v1", "c": "호텔 건물 · 마쓰에역 앞"}], "flo": {"d": "12/29", "dep": "13:15", "arr": "14:50", "air": "에어서울", "frm": "인천", "to": "요나고", "p": 133200, "bag": true}, "flb": {"d": "1/6", "dep": "15:50", "arr": "17:40", "air": "에어서울", "frm": "요나고", "to": "인천", "p": 132320, "bag": true}, "air": 531040, "air_bag": 691040, "bag_plus": 160000, "bago": {"d": "12/29", "dep": "13:15", "arr": "14:50", "air": "에어서울", "frm": "인천", "to": "요나고", "p": 133200, "bag": true}, "bagb": {"d": "1/6", "dep": "15:50", "arr": "17:40", "air": "에어서울", "frm": "요나고", "to": "인천", "p": 132320, "bag": true}, "stay": 554547, "tr_yen": 4800, "trk": 39840, "tot": 1125427, "food": 332000, "fnote": "요나고 가는 편은 12/29에 이 에어서울 한 편뿐이에요(요나고 공항 시간표). 자리가 다 차면 그날 요나고로 가는 다른 편은 없어요.", "gf_out": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTI5agcIARIDSUNOcgcIARIDWUdKQAFIAXAB&curr=KRW&hl=ko&gl=KR", "gf_back": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA2agcIARIDWUdKcgcIARIDSUNOQAFIAXAB&curr=KRW&hl=ko&gl=KR"}, {"k": "seto", "tag": "원래 기준", "nm": "세토 섬 · 바닷가 집 세 곳", "sub": "오노미치 1박 → 시라이시섬 3박(거점) → 오노미치 4박", "ap": ["ICN", "YGJ", "HIJ", "ICN"], "stays": [{"d": "12/29", "n": 1, "nm": "오노미치 원룸 A", "p": 59575, "u": "https://www.airbnb.co.kr/rooms/38076937?adults=2&check_in=2026-12-29&check_out=2026-12-30", "s": "2층 침대 2개 · ★4.70(후기 185개) · 이날 오노미치에 비어 있는 방은 여기뿐", "l": "에어비앤비에서 12/29 1박 보기"}, {"d": "12/30~1/2", "n": 3, "nm": "시라이시섬 주택", "p": 297873, "u": "https://www.airbnb.co.kr/rooms/1528659479353517729?adults=2&check_in=2026-12-30&check_out=2027-01-02", "s": "새 집이라 후기 없음 · 잠자리 10개(일본식 이불일 수 있음) · 바다 전망", "l": "에어비앤비에서 12/30~1/2 보기"}, {"d": "1/2~1/6", "n": 4, "nm": "오노미치 아파트", "p": 211819, "u": "https://www.airbnb.co.kr/rooms/38077888?adults=2&check_in=2027-01-02&check_out=2027-01-06", "s": "침대 2개 · ★4.70(후기 213개) · 같은 건물 옆 방은 3,308원 싸지만 2층 침대", "l": "에어비앤비에서 1/2~1/6 보기"}], "tr": [{"w": "요나고 공항 → 오노미치", "h": "기차 16:02 → 20:43 · 4시간 41분", "y": 6530}, {"w": "오노미치 → 시라이시섬", "h": "기차 + 배 2시간쯤", "y": 1140}, {"w": "시라이시섬 → 오노미치", "h": "배 + 기차 2시간쯤", "y": 1140}, {"w": "오노미치 → 히로시마 공항", "h": "기차 + 공항 버스 1시간 23분", "y": 1240}], "good": "처음에 고른 섬 집이 거점 · 오노미치는 걸어서 다니는 바닷가 동네 · 1월에도 맑은 날이 많아요", "bad": "집을 두 번 옮겨요 · 첫날 요나고에서 기차 4시간 반(밤 8시 43분 도착) · 시라이시섬엔 가게가 거의 없어요 · 섬 집은 후기 없음 · 첫날 방은 2층 침대", "wx": "후쿠야마(오노미치 옆) · 해 나는 시간 한 달 140시간 · 평균 4.6도", "pics": [{"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/c1ee3aa6-d493-4ca4-9513-64632021a764.jpeg", "c": "시라이시섬 집 · 3박"}, {"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/666a6b98-c4e1-437f-905a-146b5f5fe246.jpeg", "c": "섬 집 안"}, {"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1528659479353517729/original/4527cf39-69a4-43e4-9b6c-ccf4ac40c445.jpeg", "c": "시라이시섬 바닷가(여름 사진)"}, {"u": "https://a0.muscache.com/im/pictures/miso/Hosting-38077888/original/ca379375-1611-456a-b441-1b6883e240e6.jpeg", "c": "오노미치 아파트 · 4박"}], "flo": {"d": "12/29", "dep": "13:15", "arr": "14:50", "air": "에어서울", "frm": "인천", "to": "요나고", "p": 133200, "bag": true}, "flb": {"d": "1/6", "dep": "16:15", "arr": "18:05", "air": "제주항공", "frm": "히로시마", "to": "인천", "p": 146931, "bag": true}, "air": 560262, "air_bag": 649340, "bag_plus": 89078, "bago": {"d": "12/29", "dep": "13:15", "arr": "14:50", "air": "에어서울", "frm": "인천", "to": "요나고", "p": 133200, "bag": true}, "bagb": {"d": "1/6", "dep": "13:25", "arr": "15:25", "air": "대한항공", "frm": "히로시마", "to": "인천", "p": 151470, "bag": false}, "stay": 569267, "tr_yen": 20100, "trk": 166830, "tot": 1296359, "food": 332000, "fnote": "요나고 가는 편은 12/29에 이 에어서울 한 편뿐이에요(요나고 공항 시간표). 자리가 다 차면 그날 요나고로 가는 다른 편은 없어요.", "gf_out": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTI5agcIARIDSUNOcgcIARIDWUdKQAFIAXAB&curr=KRW&hl=ko&gl=KR", "gf_back": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA2agcIARIDSElKcgcIARIDSUNOQAFIAXAB&curr=KRW&hl=ko&gl=KR"}, {"k": "kanoya", "tag": "경치 최고", "nm": "가노야 바다 앞 방갈로", "sub": "가고시마현 가노야 · 8박 내내 한 집", "ap": ["ICN", "KOJ", "KOJ", "ICN"], "stays": [{"d": "12/29~1/6", "n": 8, "nm": "가노야 바다 앞 방갈로", "p": 493808, "u": "https://www.airbnb.co.kr/rooms/1499823631863609527?adults=2&check_in=2026-12-29&check_out=2027-01-06", "s": "방 하나 · 욕실은 같이 써요", "l": "에어비앤비에서 이 날짜로 보기"}], "tr": [{"w": "가고시마 공항 → 가노야", "h": "공항 버스 1시간 47분 + 택시", "y": 2500}, {"w": "가노야 → 가고시마 공항", "h": "택시 + 공항 버스", "y": 2500}], "trx": "버스에서 내려 집까지 택시비는 아직 몰라서 뺐어요", "good": "방에서 바로 바다 · 8박 내내 안 옮겨요 · 1월에 가장 따뜻해요", "bad": "비행기가 가장 비싸요 · 공항에서 버스 1시간 47분 + 택시 · 가게는 아직 몰라요 · 방 하나에 욕실은 같이 써요 · 11/25엔 갇혀 있을까 봐 패스했던 곳", "wx": "가고시마 · 해 나는 시간 한 달 133시간 · 평균 8.7도", "pics": [{"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ5OTgyMzYzMTg2MzYwOTUyNw==/original/2822d9d8-2a6f-4acd-89cb-1e78bf98b336.jpeg", "c": "침대에서 보이는 바다"}, {"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1499823631863609527/original/d0ca4541-deb4-4045-bdde-e9ea45954d75.jpeg", "c": "창가"}, {"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1499823631863609527/original/3d80881d-0b73-4b36-bd65-2844c43141d8.jpeg", "c": "집 앞바다"}, {"u": "https://a0.muscache.com/im/pictures/hosting/Hosting-1499823631863609527/original/4cc7ffe2-631b-47b3-a9b6-81628e3ce205.jpeg", "c": "방"}], "flo": {"d": "12/29", "dep": "12:40", "arr": "14:15", "air": "제주항공", "frm": "인천", "to": "가고시마", "p": 256500, "bag": true}, "flb": {"d": "1/6", "dep": "15:15", "arr": "17:05", "air": "제주항공", "frm": "가고시마", "to": "인천", "p": 177720, "bag": true}, "air": 868440, "air_bag": 1025206, "bag_plus": 156766, "bago": {"d": "12/29", "dep": "12:40", "arr": "14:15", "air": "제주항공", "frm": "인천", "to": "가고시마", "p": 256500, "bag": true}, "bagb": {"d": "1/6", "dep": "17:30", "arr": "19:10", "air": "대한항공", "frm": "가고시마", "to": "인천", "p": 216103, "bag": false}, "stay": 493808, "tr_yen": 10000, "trk": 83000, "tot": 1445248, "food": 332000, "fnote": "", "gf_out": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTI5agcIARIDSUNOcgcIARIDS09KQAFIAXAB&curr=KRW&hl=ko&gl=KR", "gf_back": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA2agcIARIDS09KcgcIARIDSUNOQAFIAXAB&curr=KRW&hl=ko&gl=KR"}], "rate": 8.3, "food": 332000, "food_yen": 5000, "food_days": 8};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>(n/10000).toFixed(1)+'만';const im=(u,w)=>u&&u.includes('muscache')?u+(u.includes('?')?'&':'?')+'im_w='+w:u;
+const GC={'좋음':'g','괜찮음':'g','나쁨':'n','모름':'m'};
+const P={plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+ bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+ sunset:'<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+ sunrise:'<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+ train:'<rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/>',
+ back:'<path d="m15 18-6-6 6-6"/>',chev:'<path d="m9 18 6-6-6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ pin:'<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ dot:'<circle cx="12" cy="12" r="3.2"/>',bed:'<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>'};
+const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const clover=()=>`<svg viewBox="-40 -40 80 80" fill="currentColor"><g>${[0,90,180,270].map(r=>`<path transform="rotate(${r})" d="M0 0C-2.4-10.5-17-15.5-17-27.5-17-36.5-8-40.5 0-32.5 8-40.5 17-36.5 17-27.5 17-15.5 2.4-10.5 0 0Z"/>`).join('')}</g></svg>`;
+const NIGHTS=[['화','12/29'],['수','12/30'],['목','12/31'],['금','1/1'],['토','1/2'],['일','1/3'],['월','1/4'],['화','1/5']];
+const MON='<div class="mon"><span style="grid-column:1/span 3">12월</span><span style="grid-column:4/span 5">1월</span></div>';
+const AP={TAK:['다카마쓰 공항',34.2142,134.0156],OKJ:['오카야마 공항',34.7569,133.8553],YGJ:['요나고 공항',35.4922,133.2364],KOJ:['가고시마 공항',31.8034,130.7195],HIJ:['히로시마 공항',34.4361,132.9194]};
+const MAXT=Math.max(...DATA.R.map(b=>b.tot||0));
+function bar(b,scale){const c=b.cat,T=scale?MAXT:(b.tot||c.reduce((a,x)=>a+x,0));const L=['숙소','항공·짐','공항 교통'];
+ let h=c.map((v,i)=>`<i style="--w:${(v/T*100).toFixed(2)}%;background:var(--s${i+1})" data-tip="${L[i]} ${won(v)}"></i>`).join('');
+ if(!b.tot&&scale)h+=`<i class="q" style="--w:44px" data-tip="1/2~1/6 숙소 미정"></i>`;
+ return `<div class="bar">${h}</div>`}
+function grow(root){const go=()=>$$((root||'')+' .bar i').forEach(e=>e.style.width=e.style.getPropertyValue('--w'));
+ const el=root?$(root):null;if(el&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go()}},{threshold:0,rootMargin:'0px 0px -12% 0px'});io.observe(el)}else go()}
+function shopLine(b){return b.shop?`가게 <em class="${GC[b.shg]}">${b.shg}</em> · ${esc(b.shr)}`:'가게 <em class="m">모름</em> · 아직 안 알아봤어요'}
+function card(b){const ps=b.pics.slice(0,5);
+ return `<a class="card" href="#h=${b.id}" data-id="${b.id}" onclick="return go('${b.id}',this)"><div class="ph"><div class="car">${ps.map((u,i)=>`<img src="${esc(im(u,720))}" alt="" ${i?'loading="lazy"':''}>`).join('')}</div>
+ ${ps.length>1?`<div class="dots">${ps.map((u,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}${b.new?'<span class="tg">새로 찾음</span>':''}</div>
+ <div class="cb"><h3>${esc(b.nm)}</h3><p class="ar">${esc(b.area.split(' · ')[0].replace(/\(.*?\)/g,''))}</p>
+ <div class="cm"><div><small>2명 · 8박 총액</small>${b.tot?`<b>${won(b.tot)}</b>`:'<b class="na">뒤 4박 숙소 미정</b>'}</div><div class="r"><small>거점 3박</small><strong>${won(b.p3)}</strong></div></div>
+ ${b.tot?bar(b,0):''}
+ <ul class="cf"><li>${ic('plane')}<span>${esc(b.ap)} 공항에서 <span class="nw">${esc(b.apt)}</span></span></li><li>${ic('bag')}<span>${shopLine(b)}</span></li>
+ <li>${ic('sunset')}<span>12/31 해넘이 ${esc(b.sun.ss)} · ${esc(b.sun.sd)}쪽</span></li><li><span class="more">일정·예약 보기 ${ic('chev')}</span></li></ul></div></a>`}
+const DN=['12/29','12/30','12/31','1/1','1/2','1/3','1/4','1/5','1/6'],DI=['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06'];
+let SEL=(()=>{try{const v=JSON.parse(sessionStorage.getItem('p7sel'));if(v&&v.length===2&&v[0]<v[1])return v}catch(e){}return [1,4]})(),ANC=null,RG='all';
+const FREE=DATA.DH.map(h=>{const s=new Set();Object.keys(h.av).forEach(k=>{const [i,j]=k.split('-').map(Number);for(let d=i;d<j;d++)s.add(d)});return s});
+const ab2=(id,i,j)=>`https://www.airbnb.co.kr/rooms/${id}?adults=2&check_in=${DI[i]}&check_out=${DI[j]}`;
+const selTxt=()=>{const [i,j]=SEL;return `${DN[i]} 들어가서 ${DN[j]} 나와요 · ${j-i}박`};
+const D9=[['화','29'],['수','30'],['목','31'],['금','1'],['토','2'],['일','3'],['월','4'],['화','5'],['수','6']];
+const MON9='<div class="mon m9"><span style="grid-column:1/span 3">12월</span><span style="grid-column:4/span 6">1월</span></div>';
+function okList(){const k=SEL[0]+'-'+SEL[1];return DATA.DH.filter(h=>h.av[k]).sort((a,b)=>a.av[k]-b.av[k])}
+function pkHTML(){const [a,b]=SEL,N=okList().length;
+ return `<p class="rt">날짜를 눌러 보세요 <span>들어가는 날 → 나오는 날</span></p>${MON9}<div class="cal pick">${D9.map(([w,d],i)=>{const c=i<8?FREE.filter(x=>x.has(i)).length:0,out=ANC===null&&i===b,on=ANC===null?(i>=a&&i<b):i===ANC;
+ return `<button type="button" class="nb${on?' on':''}${out?' out':''}${ANC===i?' anc':''}${i>=1&&i<=3?' bs':''}" onclick="pick(${i})" aria-label="${DN[i]}"><small>${w}</small><b>${d}</b><em>${out?'나옴':i<8?c+'곳':''}</em>${i===2?ic('sunset','sx'):i===3?ic('sunrise','sx'):''}</button>`}).join('')}</div>
+ <p class="cap">칸 밑 숫자 = 그날 밤 비어 있는 집 수(하룻밤 기준) · 초록 테두리 = 거점 세 밤</p>
+ <p class="sel">${ANC!==null?`<b>${DN[ANC]}</b> 들어가요 — 이제 나오는 날을 눌러 주세요`:`<b>${selTxt()}</b>`}</p>
+ ${ANC===null?`<button type="button" class="gores" onclick="toRes()">이 날짜에 통째로 비어 있는 곳 <b>${N}곳</b> 보기 ↓</button>`:''}
+ <div class="qk">${[[1,4,'거점 12/30~1/2'],[0,1,'12/29 하루'],[4,8,'1/2~1/6'],[0,8,'8박 전부']].map(([i,j,t])=>`<button type="button" class="${SEL[0]===i&&SEL[1]===j&&ANC===null?'on':''}" onclick="setSel(${i},${j})">${t}</button>`).join('')}</div>`}
+function spans(h){const K=Object.keys(h.av).map(k=>k.split('-').map(Number));return K.filter(([a,b])=>!K.some(([c,d])=>c<=a&&b<=d&&(c!==a||d!==b))).sort((x,y)=>x[0]-y[0])}
+function toRes(){const d=$('#dres');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})}
+function jump(a,b){setSel(a,b);toRes()}
+function dresHTML(){const k=SEL[0]+'-'+SEL[1],n=SEL[1]-SEL[0],L=okList(),RGS=['주고쿠·시코쿠','규슈','간사이','그 밖'];
+ const cnt=r=>L.filter(h=>h.rg===r).length,LL=RG==='all'?L:L.filter(h=>h.rg===RG);
+ const row=h=>{const p=h.av[k];return `<div class="dr">${h.pic?`<img src="${esc(im(h.pic,320))}" alt="" loading="lazy">`:'<div class="np">사진은<br>링크에서</div>'}<div class="dm"><b>${esc(h.nm)}${h.bd?'<span class="bt">거점 후보</span>':''}</b>
+ <small>${esc(h.rg)} · ${esc(h.area)}</small>${h.star?`<small>${esc(h.star)}</small>`:''}
+ <p class="dp"><strong>${won(p)}원</strong><span>2명 ${n}박 총액 · 1박 ${won(Math.round(p/n))}원</span></p>
+ <p class="dl"><a href="${ab2(h.id,SEL[0],SEL[1])}" target="_blank" rel="noopener">에어비앤비 보기 ›</a>${h.bd?`<a href="#h=${h.id}" onclick="return go('${h.id}')">거점 정리 ›</a>`:''}</p></div></div>`};
+ const NO=DATA.DH.filter(h=>!h.av[k]).map(h=>[h,spans(h)]).sort((x,y)=>Object.keys(y[0].av).length-Object.keys(x[0].av).length);
+ return `<h3 class="dh">${esc(selTxt())}<br><span>비어 있는 곳 ${L.length}곳</span></h3>
+ <p class="note">값은 12/21 에어비앤비 공개 검색으로 본 2명 숙소 총액이에요. 실시간이 아니라서 예약 화면에서 다시 확인해 주세요.</p>
+ ${L.length?`<div class="rgs"><button type="button" class="${RG==='all'?'on':''}" onclick="setRg('all')">전체 ${L.length}</button>${RGS.filter(r=>cnt(r)).map(r=>`<button type="button" class="${RG===r?'on':''}" onclick="setRg('${r}')">${r} ${cnt(r)}</button>`).join('')}</div>`:''}
+ <div class="drs">${LL.length?LL.map(row).join(''):`<div class="emp"><b>이 날짜에 통째로 비어 있는 집이 없어요</b><span>하루 줄이거나, 앞뒤로 하루 옮겨 보세요. 아래 안 되는 곳을 펼치면 집마다 되는 날짜가 있어요.</span></div>`}</div>
+ <details class="nos"><summary>이 날짜엔 안 되는 곳 ${NO.length}곳 · 되는 날짜 보기</summary><p class="nh">12/21 검색에서 통째로 비어 있던 가장 긴 기간이에요. 누르면 그 날짜로 바뀌어요.</p>${NO.map(([h,sp])=>`<p><b>${esc(h.nm)}</b><span>${esc(h.rg)}</span>${sp.length?`<span class="sj">${sp.map(([a,b])=>`<button type="button" onclick="jump(${a},${b})">${DN[a]}~${DN[b]} · ${b-a}박으로 보기</button>`).join('')}</span>`:'<span>36가지 날짜 모두 검색에 안 나왔어요</span>'}</p>`).join('')}</details>
+ <p class="note" style="margin-top:16px">검색에 잡히지 않아 날짜를 확인 못 한 곳 ${DATA.nochk.length}곳: ${esc(DATA.nochk.join(' · '))}</p>`}
+function redraw(){const p=$('#pk'),d=$('#dres');if(p)p.innerHTML=pkHTML();if(d)d.innerHTML=dresHTML();sessionStorage.setItem('p7sel',JSON.stringify(SEL))}
+function pick(i){if(ANC!==null&&i>ANC){SEL=[ANC,i];ANC=null}else{if(i>=8)return;ANC=i;SEL=[i,i+1]}RG='all';if(TAB!=='d')tab('d');redraw()}
+function setSel(i,j){SEL=[i,j];ANC=null;RG='all';if(TAB!=='d')tab('d');redraw()}
+function setRg(r){RG=r;const d=$('#dres');if(d)d.innerHTML=dresHTML()}
+/* 돈으로 보기 — 네 가지 안(12/24 값) */
+const MAXP=Math.max(...PL.P.map(p=>p.tot));
+const ML=[['비행기','--s2','air'],['숙소','--s1','stay'],['기차·버스·배','--s3','trk']];
+const yen=n=>n.toLocaleString('ko-KR')+'엔';
+function mbar(p){return `<div class="bar">${ML.map(([l,c,k])=>`<i style="--w:${(p[k]/MAXP*100).toFixed(2)}%;background:var(${c})" data-tip="${l} ${won(p[k])}"></i>`).join('')}</div>`}
+function mrow(p){return `<button type="button" class="cr mr" onclick="mgo('${p.k}')"><div class="t"><b>${esc(p.nm)}<small>${esc(p.tag)}</small></b><strong>${won(p.tot)}</strong></div>${mbar(p)}
+ <p class="v">비행기 ${won(p.air)} · 숙소 ${won(p.stay)} · 기차·버스·배 ${won(p.trk)}</p></button>`}
+function mfl(x){return `<p class="fl"><b>${x.d} ${x.dep} ${esc(x.frm)} → ${x.arr} ${esc(x.to)}</b><small>${esc(x.air)} · 1인 ${won(x.p)} · ${x.bag?'짐 없는 값':'짐 15kg 포함'}</small></p>`}
+function mbag(p){const one=(b,x,w)=>b.air===x.air&&b.dep===x.dep?(x.bag?`${w} 그대로 + 짐값 1인 4만`:`${w} 그대로(짐 포함)`):(b.bag?`${w}은 ${esc(b.air)} ${b.dep}(1인 ${won(b.p)}) + 짐값 1인 4만`:`${w}은 ${esc(b.air)} ${b.dep}로 바꾸면 짐 포함 1인 ${won(b.p)}`);
+ return `<p class="fine">짐 1개씩 맡기면: ${one(p.bago,p.flo,'가는 편')} · ${one(p.bagb,p.flb,'오는 편')} → 2명 +${won(p.bag_plus)}, 합계 ${won(p.tot+p.bag_plus)}</p>`}
+function mdet(p){
+ const S=p.stays.map(s=>`<div class="st"><div class="top"><b>${esc(s.nm)}</b><strong>${won(s.p)}</strong></div><small><em>${esc(s.d)} · ${s.n}박</em> · ${esc(s.s)}</small>
+ <div class="lk"><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.l)} ›</a></div></div>`).join('');
+ const T=p.tr.map(t=>`<p class="tr">${esc(t.w)}<small>${esc(t.h)} · 1인 ${yen(t.y)}</small></p>`).join('');
+ return `<h4>비행기(1인 값)</h4>${mfl(p.flo)}${mfl(p.flb)}${mbag(p)}${p.fnote?`<p class="fine">${esc(p.fnote)}</p>`:''}
+ <div class="lk"><a href="${esc(p.gf_out)}" target="_blank" rel="noopener">가는 편 구글 항공권 ›</a><a href="${esc(p.gf_back)}" target="_blank" rel="noopener">오는 편 구글 항공권 ›</a></div>
+ <h4>숙소(2명 값)</h4>${S}${p.extra?`<p class="fine">${esc(p.extra)}</p>`:''}
+ <h4>가는 길</h4>${T}<p class="fine">2명 합계 ${yen(p.tr_yen)} ≈ ${won(p.trk)}${p.trx?' · '+esc(p.trx):''}</p>`}
+function mcard(p){const ps=p.pics;
+ return `<article class="mc" id="mc-${p.k}"><div class="ph"><div class="car">${ps.map((x,i)=>`<figure class="sl"><img src="${esc(im(x.u,960))}" alt="${esc(x.c)}" ${i?'loading="lazy"':''} onerror="this.style.visibility='hidden'"><figcaption>${esc(x.c)}</figcaption></figure>`).join('')}</div><span class="tg">${esc(p.tag)}</span></div>
+ <div class="dots dots2">${ps.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+ <div class="cb"><h3>${esc(p.nm)}</h3><p class="ar">${esc(p.sub)}</p>
+ <div class="mt"><b>${won(p.tot)}</b><small>2명 · 1인 ${won(p.tot/2)} · 짐·밥값 빼고</small></div>${mbar(p)}
+ <div class="m3">${ML.map(([l,c,k])=>`<div><span style="--c:var(${c})">${l}</span><b>${won(p[k])}</b></div>`).join('')}</div>
+ <ul class="cf"><li>${ic('check')}<span><em class="g">좋은 점</em> ${esc(p.good)}</span></li>
+ <li>${ic('info')}<span><em class="n">아쉬운 점</em> ${esc(p.bad)}</span></li>
+ <li>${ic('sunset')}<span><em>1월 날씨</em> ${esc(p.wx)}</span></li>
+ <li>${ic('bag')}<span><em>더 드는 돈</em> 짐 1개씩 맡기면 +${won(p.bag_plus)} · 밥값(아껴서) +${won(p.food)}</span></li></ul>
+ <details class="md"><summary>비행기 시간 · 숙소 · 가는 길</summary><div class="in">${mdet(p)}</div></details>
+ ${p.credit?`<p class="pc"><a href="https://commons.wikimedia.org/wiki/File:Lake-Shinji_Yomegashima_sunset.jpg" target="_blank" rel="noopener">${esc(p.credit)}</a></p>`:''}</div></article>`}
+function money(){const P=PL.P,lo=P[0];
+ return `<div class="mh"><span class="kick">12/24 새로 본 값</span><h2>2명 · 8박(12/29~1/6)<br>지금 값으로 네 가지</h2>
+ <p>비행기 + 숙소 + 기차·버스·배를 더한 2명 합계예요. 짐값과 밥값은 빼고, 카드마다 따로 적었어요. 줄을 누르면 그 안으로 가요.</p></div>
+ <p class="mk"><b>100만으로는 네 가지 다 안 돼요.</b> 가장 싼 ${esc(lo.nm)}도 ${won(lo.tot)}이고, 밥값(아껴서 ${won(PL.food)})은 따로예요.</p>
+ <div class="lgd" style="margin-top:20px">${ML.map(([l,c])=>`<span style="--c:var(${c})">${l}</span>`).join('')}</div>
+ <div class="chart" id="mchart">${P.map(mrow).join('')}</div>
+ <div class="mcs">${P.map(mcard).join('')}</div>
+ <section class="mfood"><h3>밥값은 따로</h3><p>2명이 하루 ${yen(PL.food_yen)}(약 ${won(PL.food/PL.food_days)})으로 아껴 먹으면 ${PL.food_days}일에 약 ${won(PL.food)}이에요. 마쓰에 호텔은 부엌이 없어 사 먹는 값이 조금 더 들 수 있어요.</p>
+ <ul>${P.map(p=>`<li><span>${esc(p.nm)}</span><b>밥값까지 ${won(p.tot+PL.food)}</b></li>`).join('')}</ul></section>
+ <p class="msrc">값: 비행기 구글 항공권 12/24 오후 4시(운항 시간은 요나고·히로시마·가고시마 공항 시간표로 확인) · 숙소 에어비앤비 12/24 새벽 · 호텔 구글 호텔 12/24 · 기차·버스·배 일본 노선 검색 12/24(마쓰에 공항 버스는 운영사 요금) · 날씨 일본 기상청 1991~2020 평년값 · 환율 1엔 ${PL.rate}원(12/23) · 짐: 진에어·대한항공·아시아나는 포함, 나머지는 짐 1개 편도 4만 · 값은 매일 바뀌니 예약 화면에서 다시 확인해 주세요.</p>`}
+function mgo(k){const e=document.getElementById('mc-'+k);if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function list(){const R=DATA.R,ng=DATA.gone.length;
+ const C=R.map(b=>`<a class="cr" href="#h=${b.id}" onclick="return go('${b.id}')"><div class="t"><b>${esc(b.sn)}</b>${b.tot?`<strong>${won(b.tot)}</strong>`:'<strong class="na">뒤 4박 미정</strong>'}</div>${bar(b,1)}
+ <p class="v">숙소 ${won(b.cat[0])}${b.tot?'':'(4박만)'} · 항공·짐 ${won(b.cat[1])} · 공항 교통 ${won(b.cat[2])}</p></a>`).join('');
+ const G=DATA.gone.map(g=>`<div class="gc"><div class="gp"><img src="${esc(im(g.pic,480))}" alt="" loading="lazy"><span>12/21 찼어요</span></div><b>${esc(g.nm)}</b><small>${esc(g.area)} · 12/14엔 3박 ${won(g.p3)}</small></div>`).join('');
+ return `<div class="rp" id="rp"></div><div class="lv enter">
+ <header class="hero"><div class="aurora" aria-hidden="true"><i style="width:340px;height:300px;left:40px;top:40px;background:#9fe0b9"></i><i style="width:300px;height:260px;left:250px;top:10px;background:#a8d4ff;animation-delay:-5s"></i><i style="width:260px;height:220px;left:160px;top:200px;background:#ffe39a;animation-delay:-9s"></i></div>
+ <span class="clv" style="right:14px;top:22px;transform:rotate(-12deg)">${clover()}</span><span class="clv" style="right:2px;top:150px;width:18px;height:18px;transform:rotate(20deg)">${clover()}</span>
+ <a class="back0" href="https://maydly.github.io/note/hub/">${ic('back')}명진허브</a><br>
+ <span class="eb">Planning · 명진 + 수빈 · 12/29~1/6</span>
+ <h1>연말 숙소,<br>거점부터 고르기</h1>
+ <p class="lead">달력에서 들어가는 날과 나오는 날을 누르면, 그동안 통째로 비어 있는 집과 값이 바로 아래에 나와요. 거점은 12/30~1/2 세 밤이에요.</p>
+ <div class="pills"><span>12/21 확인 · 실시간 아님</span><span>후보 <b>${DATA.DH.length}곳</b></span><span>날짜 조합 36가지</span><span>12/30~1/2 거점 후보 <b>${R.length}곳</b></span></div>
+ <div class="rng" id="pk">${pkHTML()}</div></header>
+ <nav class="tabs" id="tabs"><button data-t="d" onclick="tab('d',1)">날짜로 찾기</button><button data-t="p" onclick="tab('p',1)">거점 7곳</button><button data-t="m" onclick="tab('m',1)">지도</button><button data-t="c" onclick="tab('c',1)">돈으로 보기</button></nav>
+ <div id="panes">
+ <div class="pane" data-t="d"><div id="dres">${dresHTML()}</div></div>
+ <div class="pane" data-t="p" hidden><p class="note">싼 순 · 사진은 옆으로 넘겨요 · 누르면 묵는 날짜와 예약 버튼이 나와요</p><div class="cards">${R.map(card).join('')}</div>
+ <section class="sec0" id="s-gone"><span class="kick">찬 곳</span><h2>지난주엔 됐는데 지금은 찬 곳</h2><p class="note">2월 날짜로는 검색에 나와서, 오류가 아니라 정말 예약이 찬 거예요</p><div class="gl">${G}</div></section></div>
+ <div class="pane" data-t="m" hidden><p class="note">이름표의 숫자는 2명·8박 총액이에요. 이름표를 누르면 그 집이 아래에 떠요.</p>
+ <div class="mapw"><div id="map"></div><div class="mtab"><button class="on" data-g="s" onclick="mz('s')">세토 내해 5곳</button><button data-g="k" onclick="mz('k')">규슈 가노야 2곳</button></div><div id="selw"></div></div></div>
+ <div class="pane" data-t="c" hidden>${money()}
+ <details class="old7"><summary>지난 거점 7곳 총액(12/21 값) 보기</summary><p class="note">12/21 값이라 지금과 달라요. 2명 합계 · 싼 순 · 줄을 누르면 그 집으로 가요. 칸 값은 만 원 아래에서 반올림해서, 더하면 총액과 0.1만 차이가 날 수 있어요.</p>
+ <div class="lgd"><span style="--c:var(--s1)">숙소</span><span style="--c:var(--s2)">항공·짐</span><span style="--c:var(--s3)">공항 교통</span></div><div class="chart" id="chart">${C}</div></details></div>
+ </div>
+ <div class="foot">그 밖에 12/14에도 안 되던 ${DATA.nout}곳은 이번에도 찼거나 검색에 안 나와요.<br>값은 12/21 에어비앤비 공개 검색(2명 총액) · 항공은 구글 항공권 12/21(진에어·대한항공은 짐 포함, 나머지는 짐 1개 편도 4만 더함) · 호텔은 구글 호텔 최저가 · 환율 1엔 8.2원.<br>
+ 이 화면에 쓴 명진노트 이름: 히어로 섹션 · 스크롤 프로그레스 바 · 탭 · 차트 그로우 · 카드 레이아웃 · 캐러셀 · 페이지 도트 · 품절 회색 처리 · 공유 요소 전환 · 스티키 헤더 · 카운트업 · 종일 띠 · 일정 점 · 일정 목록 · 벤토 그리드 · 세이프 에어리어<br>
+ <a href="../studies/ui-layout.html">화면 배치</a> · <a href="../studies/ui-parts.html">화면 부품</a> · <a href="../studies/ui-motion.html">화면 움직임</a> · <a href="../studies/design-rules.html">디자인 규칙</a></div></div>`}
+function spLab(x){if(x.k==='h')return '호텔';if(x.k==='n')return '숙소 미정';if(x.k==='b')return `이 집 ${x.n}박`;return x.w.includes('오도마치')?'오도마치 집':x.w.includes('원룸')?'원룸 A':'아파트'}
+function cal(b){let s=0;const sp=b.stays.map(x=>{const st=s;s+=x.n;return `<div class="sp ${x.k}" style="grid-column:${st+1}/span ${x.n}">${esc(spLab(x))}</div>`}).join('');
+ return `${MON}<div class="dcal">${NIGHTS.map(([w,d],i)=>`<div class="d${i>=1&&i<=3?' bs':''}"><small>${w}</small><b>${d.split('/')[1]}</b><i></i></div>`).join('')}${sp}</div>
+ <p class="rc fine" style="margin-top:8px">초록 점 = 거점 3박(12/30·12/31·1/1 밤) · 1/6 아침에 나와요</p>`}
+function tl(b){const fo=b.fo,fb=b.fb,bagT=x=>x.bag?' · 짐 1개 4만 더함':' · 짐 포함',hot=b.stays[0].k==='h';
+ const st=(i,f,t,m)=>`<li><span class="dotc${f?' f':''}">${ic(i)}</span><b>${esc(t)}</b>${m?`<small>${esc(m)}</small>`:''}</li>`;
+ const legs=b.rt.replace(/^[^→]*→\s*/,'').replace(/^집 [^·]*· /,'');
+ const A=st('plane',1,`12/29 ${fo.dep} 인천 출발`,`${fo.air} · ${fo.arr} ${b.ap} 공항 도착${bagT(fo)}`),Z=st('plane',1,`1/6 ${fb.dep} ${b.ap} 공항 출발`,`${fb.air} · ${fb.arr} 인천 도착${bagT(fb)}`);
+ if(hot)return A+st('bed',0,`12/29 ${b.ap} 시내 호텔 1박`,`${b.stays[0].w.split(' · ').slice(1).join(' · ')} · 공항 → 시내 가는 길과 시간은 아직 안 봤어요`)+st('train',0,'12/30 호텔 → 집',`공항에서 재면 ${b.apt} · ${legs}`)+st('home',0,'12/30~1/6 이 집 7박','1/6 아침에 나와요')+Z;
+ return A+st('train',0,`공항 → 집 ${b.apt}`,legs)+st('home',0,b.stays.length>1?b.stays.map(spLab).join(' → '):`이 집 ${b.stays[0].n}박`,'12/29 밤 ~ 1/6 아침')+Z}
+function one(b){const k=b.stays.find(x=>x.k==='b')||b.stays[0];
+ const DT={h:'background:#f6e7c8;color:#7a5a1c',b:'background:var(--gd);color:#fff',x:'background:#cfe6d6;color:#245c3b',n:'background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)'};
+ const S=b.stays.map(x=>`<div class="it"><div class="top"><span class="dt" style="${DT[x.k]}">${esc(x.d)} · ${x.n}박</span>${x.p?`<span class="pr">${won(x.p)}</span>`:''}</div><b class="nm">${esc(x.w)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}${x.u?`<a class="btn${x.k==='h'?' ln':''}" href="${x.u}" target="_blank" rel="noopener">${esc(x.d)} ${x.n}박 ${esc(x.l)}</a>`:''}</div>`).join('');
+ const L=['숙소','항공·짐','공항 교통'],SUBL=[b.parts.filter(([n,v])=>v&&n!=='항공·짐'&&n!=='공항 교통').map(([n])=>n).join(' + ')||'숙소',b.fo.air===b.fb.air?b.fo.air+' 왕복':b.fo.air+' · '+b.fb.air,'공항 ↔ 집'];
+ const C3=b.cat.map((v,i)=>`<div><span style="--c:var(--s${i+1})">${L[i]}</span><b>${won(v)}</b><small>${esc(SUBL[i])}</small></div>`).join('');
+ const sh=b.shop?`<b class="s ${GC[b.shg]}1">${b.shg}</b><small>${esc(b.shr)}</small>`:'<b class="s m1">모름</b><small>아직 안 알아봤어요</small>';
+ const fo=b.fo,fb=b.fb,bagT=x=>x.bag?' · 짐 1개 4만 더함':' · 짐 포함';
+ return `<div class="rp" id="rp"></div><a class="fbk" href="#" onclick="return back()" aria-label="목록으로">${ic('back')}</a><div class="sbar" id="sbar"><div>${esc(b.nm)}</div></div>
+ <div class="dv enter"><div class="hero2"><div class="car" id="car">${b.pics.map((u,i)=>`<img src="${esc(im(u,960))}" alt="" ${i?'loading="lazy"':'style="view-transition-name:ph"'}>`).join('')}</div><span class="cnt" id="cnt">1 / ${b.pics.length}</span></div>
+ <div class="dots dots2" id="dots">${b.pics.map((u,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+ <span class="eb">${esc(b.ap)} 공항에서 ${esc(b.apt)}</span><h1>${esc(b.nm)}</h1><p class="sub">${esc(b.area)}${b.star?' · '+esc(b.star):''}</p>
+ <span class="ok">${ic('check')}12/30~1/2 비어 있어요 · 12/21 확인</span>
+ <div class="box tot"><small>2명 · 8박 총액 (숙소 + 항공·짐 + 공항 교통)</small>${b.tot?`<b data-n="${b.tot}">${won(b.tot)}</b><p class="pp">1인 ${won(Math.round(b.tot/2))}</p>${bar(b,0)}`:`<b style="font-size:20px;line-height:1.4;margin:4px 0 12px">뒤 4박(1/2~1/6) 숙소가 없어 총액 미정</b>`}
+ <div class="c3">${C3}</div><p class="fine">만 원 아래에서 반올림해서, 칸을 더하면 총액과 0.1만 차이가 날 수 있어요</p></div>
+ <div class="box"><h3>8박 이렇게 묵어요</h3>${cal(b)}<div class="ag">${S}</div>${b.only?`<p class="sm">거점 3박만 먼저 잡으려면 <a href="${b.only.u}" target="_blank" rel="noopener">12/30~1/2 3박만 예약하기(${won(b.only.p)}) ›</a></p>`:''}${b.alt?`<p class="sm">${esc(b.alt)}</p>`:''}</div>
+ <div class="box"><h3>가는 길</h3><ul class="tl">${tl(b)}</ul>
+ ${b.rtw?`<p class="warn">${esc(b.rtw)}</p>`:''}<div class="mm" id="mm"></div></div>
+ <div class="box"><h3>해 · 가게</h3><div class="bento"><div class="sun1"><span>${ic('sunset')}12/31 해넘이</span><b>${esc(b.sun.ss)}</b><small>${esc(b.sun.sd)}쪽</small></div><div class="sun2"><span>${ic('sunrise')}1/1 해돋이</span><b>${esc(b.sun.rs)}</b><small>${esc(b.sun.rd)}쪽</small></div>
+ <div class="w"><span>${ic('bag')}가게</span>${sh}</div>${b.st?`<div class="w"><span>${ic('train')}역</span><b class="s">${esc(b.st)}</b></div>`:''}</div>${b.sunx?`<p class="fine">${esc(b.sunx)}</p>`:''}</div>
+ <div class="box"><h3>알아 둘 것</h3><ul class="nt">${b.notes.map(n=>`<li>${ic('info')}<span>${esc(n)}</span></li>`).join('')}</ul></div>
+ <p class="src">값은 12/21 에어비앤비 공개 검색(2명 총액) · 항공은 구글 항공권 12/21 · 호텔은 구글 호텔 최저가 12/21 · 환율 1엔 8.2원 · 값은 매일 바뀌니 예약 화면에서 한 번 더 확인해 주세요</p></div>
+ <div class="cta"><div><div class="cl"><small>거점 3박 · 12/30~1/2</small><b>${won(b.base.p)}</b></div><a class="btn" href="${b.base.u}" target="_blank" rel="noopener">거점 3박 예약하기</a></div></div>`}
+/* 지도 — 오픈프리맵(키 없음) · WebGL 없으면 Esri */
+let TAB=(location.hash.match(/^#t=([dpmc])$/)||[])[1]||sessionStorage.getItem('p7tab2')||'d';
+function tab(t,scroll){TAB=t;sessionStorage.setItem('p7tab2',t);$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.pane').forEach(p=>p.hidden=p.dataset.t!==t);
+ if(t==='m'){if(MAP)setTimeout(()=>{if(MAP)MAP.invalidateSize()},60);else initMap()}
+ if(t==='c'){grow('#chart');grow('#mchart');grow('.mcs')}
+ const ps=$('#panes');if(scroll&&ps){const y=ps.getBoundingClientRect().top+scrollY-64;if(scrollY>y)window.scrollTo(0,y)}}
+let MAP=null,MINI=null,LIBP=null,STYLEP=null,CURG='s',MK={};
+function loadLibs(){if(LIBP)return LIBP;const add=(t,a)=>new Promise((ok,no)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+ LIBP=Promise.all([add('link',{rel:'stylesheet',href:'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'}),add('link',{rel:'stylesheet',href:'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'}).catch(()=>{})])
+ .then(()=>add('script',{src:'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'}))
+ .then(()=>add('script',{src:'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'}).then(()=>add('script',{src:'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js'})).catch(()=>{}));
+ LIBP.catch(()=>{LIBP=null});return LIBP}
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+function addBase(map){const live=()=>map===MAP||map===MINI;const esri=()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'지도 &copy; Esri'}).addTo(map);
+ if(hasGL()&&window.maplibregl&&L.maplibreGL&&window.fetch){
+  STYLEP=STYLEP||fetch('https://tiles.openfreemap.org/styles/positron').then(r=>{if(!r.ok)throw new Error('style');return r.json()}).then(st=>{(st.layers||[]).forEach(l=>{if(l.type==='symbol'&&l.layout&&l.layout['text-field']&&l.id.indexOf('shield')<0)l.layout['text-field']=['coalesce',['get','name:ko'],['get','name']];if(l.id==='water')l.paint=Object.assign({},l.paint,{'fill-color':'#b9d6ea'})});return JSON.stringify(st)});
+  STYLEP.then(t=>{if(!live())return;const g=L.maplibreGL({style:JSON.parse(t),attribution:'&copy; OpenFreeMap · OSM'}).addTo(map);let gm=null;try{gm=g.getMaplibreMap()}catch(e){}if(gm&&gm.once){let ok=false;gm.once('load',()=>{ok=true});setTimeout(()=>{if(!ok&&live()){try{map.removeLayer(g)}catch(e){}esri()}},9000)}}).catch(()=>{STYLEP=null;if(live())esri()})}
+ else esri()}
+const dotI=()=>L.divIcon({className:'',html:'<div class="pdot"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+const apI=()=>L.divIcon({className:'',html:`<div class="apin">${ic('plane')}</div>`,iconSize:[24,24],iconAnchor:[12,12]});
+function initMap(){const el=$('#map');if(!el)return;
+ const go1=()=>loadLibs().then(()=>{if(!document.body.contains(el)||MAP)return;
+  MAP=L.map(el,{zoomControl:false,attributionControl:true,zoomSnap:.25,tap:false,scrollWheelZoom:false});addBase(MAP);MK={};
+  const used=new Set(DATA.R.map(b=>b.apc));used.forEach(c=>{const a=AP[c];L.marker([a[1],a[2]],{icon:apI(),keyboard:false,interactive:false,zIndexOffset:-500}).addTo(MAP).bindTooltip(a[0],{permanent:true,direction:'bottom',offset:[0,10],className:'aplab'})});
+  DATA.R.forEach(b=>{const m=L.marker(b.ll,{icon:dotI(),title:b.nm}).addTo(MAP);
+   const off={left:[-10,0],right:[10,0],bottom:[0,10],top:[0,-10]}[b.dir];
+   m.bindTooltip(`${esc(b.sn)}<b>${b.tot?won(b.tot):'미정'}</b>`,{permanent:true,direction:b.dir,offset:off,className:'plab',interactive:true});
+   const f=()=>sel(b.id);m.on('click',f);m.getTooltip().on('click',e=>{L.DomEvent.stop(e);f()});MK[b.id]=m});
+  mz(CURG,1);setTimeout(()=>{if(MAP)MAP.invalidateSize()},80)
+ }).catch(()=>{el.innerHTML='<p class="mapfail">지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go1()}},{rootMargin:'300px'});io.observe(el)}else go1()}
+function mz(g,quiet){CURG=g;$$('.mtab button').forEach(x=>x.classList.toggle('on',x.dataset.g===g));const w=$('#selw');if(w)w.innerHTML='';
+ if(!MAP)return;const pts=DATA.R.filter(b=>b.grp===g).map(b=>b.ll);
+ if(g==='k')pts.push([AP.KOJ[1],AP.KOJ[2]]);
+ const bd=L.latLngBounds(pts),opt={paddingTopLeft:[70,70],paddingBottomRight:[70,40],maxZoom:12};quiet?MAP.fitBounds(bd,opt):MAP.flyToBounds(bd,Object.assign({duration:.8},opt))}
+function sel(id){const b=DATA.R.find(x=>x.id===id),w=$('#selw');if(!b||!w)return;
+ Object.entries(MK).forEach(([k,m])=>{const t=m.getTooltip()&&m.getTooltip().getElement();if(t)t.classList.toggle('sel',k===id)});
+ w.innerHTML=`<a class="selc" href="#h=${b.id}" onclick="return go('${b.id}')"><img src="${esc(im(b.pics[0],240))}" alt=""><span class="sb"><b>${esc(b.nm)}</b><span>2명 · 8박 총액</span><strong>${b.tot?won(b.tot):'뒤 4박 미정'}</strong><span style="color:var(--gd);font-weight:700">일정·예약 보기 ›</span></span><button class="sx" aria-label="닫기" onclick="event.preventDefault();event.stopPropagation();this.parentNode.remove();return false">×</button></a>`}
+function miniMap(b){const el=$('#mm');if(!el)return;const a=AP[b.apc];
+ const go1=()=>loadLibs().then(()=>{if(!document.body.contains(el)||MINI)return;
+  MINI=L.map(el,{zoomControl:false,attributionControl:true,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false});addBase(MINI);
+  L.polyline([b.ll,[a[1],a[2]]],{color:'#2f7a4f',weight:2,dashArray:'4 6',opacity:.8}).addTo(MINI);
+  L.marker([a[1],a[2]],{icon:apI(),interactive:false}).addTo(MINI).bindTooltip(a[0],{permanent:true,direction:'bottom',offset:[0,10],className:'aplab'});
+  L.marker(b.ll,{icon:dotI(),interactive:false}).addTo(MINI).bindTooltip(`${esc(b.sn)}<b>${esc(b.apt)}</b>`,{permanent:true,direction:'top',offset:[0,-10],className:'plab'});
+  MINI.fitBounds(L.latLngBounds([b.ll,[a[1],a[2]]]),{padding:[46,46],maxZoom:12});setTimeout(()=>{if(MINI)MINI.invalidateSize()},80)
+ }).catch(()=>{el.innerHTML='<p class="mapfail">지도를 불러오지 못했어요</p>'});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();go1()}},{rootMargin:'250px'});io.observe(el)}else go1()}
+/* 움직임 */
+function carDots(car,dots,cnt){if(!car||!dots)return;car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/car.clientWidth);[...dots.children].forEach((e,k)=>e.className=k===i?'on':'');if(cnt)cnt.textContent=(i+1)+' / '+dots.children.length},{passive:true})}
+function countUp(el){const n=+el.dataset.n;if(!n||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now(),D=700;
+ const st=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=won(Math.round(n*e/1000)*1000);if(p<1)requestAnimationFrame(st);else el.textContent=won(n)};requestAnimationFrame(st)}
+function onScroll(){const h=document.documentElement,r=$('#rp');if(r)r.style.setProperty('--read',Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)));
+ const sb=$('#sbar'),c=$('#car');if(sb&&c)sb.classList.toggle('on',c.getBoundingClientRect().bottom<70)}
+window.addEventListener('scroll',onScroll,{passive:true});
+function tips(){const t=$('#tip')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'tip',className:'tip'}));
+ $$('#chart .bar i, #mchart .bar i, .mcs .bar i').forEach(e=>{e.addEventListener('mouseenter',()=>{t.textContent=e.dataset.tip;t.classList.add('on')});e.addEventListener('mousemove',v=>{t.style.left=(v.clientX+12)+'px';t.style.top=(v.clientY-36)+'px'});e.addEventListener('mouseleave',()=>t.classList.remove('on'))})}
+function after(b){MAP=null;MINI=null;
+ if(b){carDots($('#car'),$('#dots'),$('#cnt'));const t=$('.tot b[data-n]');if(t)countUp(t);grow('.dv .tot');miniMap(b)}
+ else{$$('.card').forEach(c=>carDots(c.querySelector('.car'),c.querySelector('.dots')));$$('.mc').forEach(c=>carDots(c.querySelector('.car'),c.querySelector('.dots')));grow('.cards');tips();tab(TAB)}
+ onScroll()}
+function cur(){const m=location.hash.match(/^#h=(\w+)/);return m&&DATA.R.find(x=>x.id===m[1])}
+function render(){const b=cur();[MAP,MINI].forEach(m=>{try{m&&m.remove()}catch(e){}});$('#app').innerHTML=b?one(b):list();after(b)}
+function vt(fn){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){return document.startViewTransition(fn)}fn();return null}
+let fromList=0;
+function go(id,a){sessionStorage.setItem('p7y',String(scrollY));const img=a&&a.querySelector&&a.querySelector('.car img');
+ const vis=img&&[...a.querySelectorAll('.car img')].find(x=>{const r=x.getBoundingClientRect();return r.left>=-2&&r.left<innerWidth/2});
+ if(vis&&document.startViewTransition)vis.style.viewTransitionName='ph';
+ fromList=1;lastId=id;vt(()=>{history.pushState({},'','#h='+id);render();window.scrollTo(0,0)});return false}
+function toList(id){render();const y=+sessionStorage.getItem('p7y')||0;window.scrollTo(0,y);
+ if(id){const c=document.querySelector(`.card[data-id="${id}"] .car img`);if(c){c.style.viewTransitionName='ph';setTimeout(()=>{c.style.viewTransitionName=''},600)}}}
+function back(){const b=cur(),id=b&&b.id;if(fromList){fromList=0;history.back()}else{vt(()=>{history.pushState({},'',location.pathname);toList(id)})}return false}
+let lastId=null;
+window.addEventListener('popstate',()=>{const b=cur();if(b){vt(()=>{render();window.scrollTo(0,0)})}else{const id=lastId;vt(()=>toList(id))}lastId=b?b.id:null});
+render();lastId=cur()?cur().id:null;
+if(/^#t=[dpmc]$/.test(location.hash)){sessionStorage.setItem('p7tab2',TAB);setTimeout(()=>{const ps=$('#panes');if(ps)window.scrollTo(0,ps.getBoundingClientRect().top+scrollY-64)},60)}
+
+</script>
+</body>
+</html>
