@@ -131,7 +131,7 @@ html.ovopen,html.ovopen body{overflow:hidden}
 html.embed,html.embed body{min-height:0;background:transparent}
 html.embed body{max-width:none;margin:0;padding:2px 2px 6px}
 html.embed .head,html.embed .foot,html.embed .gate{display:none!important}
-@media(min-width:600px){html.embed .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}html.embed .tile{padding:12px}html.embed .tile .lb{font-size:13px}html.embed .tile .sm{font-size:10px}html.embed .tile .ic{width:44px;height:44px;font-size:24px}}
+@media(min-width:600px){html.embed .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}html.embed .tile{padding:12px}html.embed .tile .lb{font-size:13.5px}html.embed .tile .sm{font-size:10.5px;letter-spacing:-.2px;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.2)}html.embed .tile .ic{width:44px;height:44px;font-size:24px}}
 
 /* ══ 261127 묶음(폴더) — 명진 «묶을건 묶어야지 … 너무 다 분리되어서 찾기가 더 어려워» · 그림(목업) «좋아» 받은 그대로.
    폴더 밖 맨 앞 = grp:'top' · 폴더 6개 = GROUPS · grp 가 없거나 모르는 값이면 맨 끝에 보통 타일로(사라지지 않게).
@@ -223,13 +223,13 @@ var LINKS=[
   {ic:'🎮', g:['#efc2b3','#dfa28f'], lb:'둘이 할 게임', sm:'2인 협동 · 1인 추리 129개', url:'https://maydly.github.io/note/games/', grp:'subin'},
   {ic:'📱', g:['#d3bfe0','#b79bd4'], lb:'명진앱', sm:'할일·구매·보유·가계부', url:'https://maydly.github.io/note/myapp/', grp:'top'},
   // 2줄
-  {ic:'🕐', g:['#e3cf9d','#d0b97e'], lb:'페이용캘린더', sm:'페이 촬영 1시간 타임테이블 · 야외 문의', url:'https://maydly.github.io/maydly-cal/pay.html', grp:'book'},
-  {ic:'🍀', g:['#a8d3a0','#7fb877'], lb:'협업캘린더', sm:'협업 고객에게 보낼 링크', url:'https://maydly.github.io/maydly-cal/', grp:'book'},
+  {ic:'🕐', g:['#e3cf9d','#d0b97e'], lb:'페이용 캘린더', sm:'페이 촬영 1시간 타임테이블 · 야외 문의', url:'https://maydly.github.io/maydly-cal/pay.html', grp:'book'},
+  {ic:'🍀', g:['#a8d3a0','#7fb877'], lb:'협업 캘린더', sm:'협업 고객에게 보낼 링크', url:'https://maydly.github.io/maydly-cal/', grp:'book'},
   {ic:'🤝', g:['#ddd0b4','#c3b08c'], lb:'협업 안내', sm:'협업 문의에 보낼 안내서 · 공지 포함', url:'https://maydly.github.io/collab/', grp:'book'},
   {ic:'📅', g:['#e7bcb4','#dda79d'], lb:'명진 캘린더', sm:'촬영 일정 관리', url:'https://maydly.github.io/maydly-cal/admin.html', grp:'top'},
   // 3줄
   {ic:'📸', g:['#ecd3ab','#dcbd8d'], lb:'대표 사진맵', sm:'2024–2026 모델 전체 · 구글 🔒', url:'https://maydly.github.io/note/hub/photomap/', grp:'sian'},
-  {ic:'📋', g:['#cdd9b0','#aec48f'], lb:'설문데이터', sm:'시안 문의 DB · 구글 🔒', url:'https://maydly.github.io/note/hub/설문데이터/', grp:'book'},
+  {ic:'📋', g:['#cdd9b0','#aec48f'], lb:'설문 데이터', sm:'시안 문의 DB · 구글 🔒', url:'https://maydly.github.io/note/hub/설문데이터/', grp:'book'},
   {ic:'📖', g:['#c6d4bb','#a3b995'], lb:'시안 읽힘', sm:'어디까지 보고 어디서 멈추나 · 구글 🔒', url:'https://maydly.github.io/note/hub/설문데이터/#views', grp:'book'},
   {ic:'🎞️', g:['#e0b9a0','#caa080'], lb:'빈티지 필름', sm:'도감·구매처·재고·셋팅', url:'https://maydly.github.io/note/film/', grp:'gear'},
   {ic:'🎥', g:['#a7cdd0','#85b3b7'], lb:'장비 비교자료', sm:'촬영장비 비교', url:'https://maydly.github.io/note/07_장비비교자료/', grp:'gear'},
@@ -253,11 +253,11 @@ var LINKS=[
   {ic:'🤖', g:['#c8c2e2','#aaa1d2'], lb:'AI 에이전트 운영체계', sm:'작업장 에이전트 흐름 · 교육 페이지', url:'https://maydly.github.io/note/03_AI에이전트운영체계/', grp:'check'},
   {ic:'🏝️', g:['#c9dcc0','#a6c49a'], lb:'연말연시 일본 여행', sm:'12/29~1/6 · 숙소 고르기 · 경치·가게·교통 비교', url:'https://maydly.github.io/note/yearend-trip/', grp:'trip'},
   {ic:'📖', g:['#e8d6d9','#cdaab1'], lb:'내년 시안 2번', sm:'책으로 보는 목업 · 글 고치기판', url:'https://maydly.github.io/note/sian-2027/?t=2&s=0', grp:'sian'},
-  {ic:'🖼️', g:['#dcd6cc','#bfb6a6'], lb:'가족사진 액자 고르기', sm:'액자 4가지 비교 · 가족 답 모아 보기', url:'https://maydly.github.io/note/family-frame/'},
-  {ic:'💬', g:['#d9e2d4','#b7c7ae'], lb:'카톡 채널 정리', sm:'프로필 사진 · 배경 시안 · 지난 글 정리 순서', url:'https://maydly.github.io/note/kakao-channel/'},
-  {ic:'🖼️', g:['#e3e8de','#c4d0bb'], lb:'대문 사진 시안', sm:'브랜드 사이트 대문 — 올릴 때마다 성격별 최신 사진', url:'https://maydly.github.io/note/brand-home-auto/'},
-  {ic:'📌', g:['#dde3d3','#bcc8ae'], lb:'모아 둔 것 다시 보기', sm:'보낸 릴스·스킬 24개 · 하나씩 보고 응/아니', url:'https://maydly.github.io/note/picks/'},
-  {ic:'🌐', g:['#dfe6dc','#bccbb6'], lb:'사이트 번역 뜻 확인', sm:'브랜드 사이트 영어·일본어 · 외국 손님이 읽는 뜻 확인', url:'https://maydly.github.io/note/brand-translate/'}
+  {ic:'🖼️', g:['#ecc9b0','#d9a684'], lb:'가족사진 액자 고르기', sm:'액자 4가지 비교 · 가족 답 모아 보기', url:'https://maydly.github.io/note/family-frame/'},
+  {ic:'💬', g:['#e6cd86','#c9a446'], lb:'카톡 채널 정리', sm:'프로필 사진 · 배경 시안 · 지난 글 정리 순서', url:'https://maydly.github.io/note/kakao-channel/', grp:'sian'},
+  {ic:'🖼️', g:['#b5d9cf','#86bba9'], lb:'대문 사진 시안', sm:'브랜드 사이트 대문 — 올릴 때마다 성격별 최신 사진', url:'https://maydly.github.io/note/brand-home-auto/', grp:'sian'},
+  {ic:'📌', g:['#d6c6ea','#b39dd6'], lb:'모아 둔 것 다시 보기', sm:'보낸 릴스·스킬 24개 · 하나씩 보고 응/아니', url:'https://maydly.github.io/note/picks/', grp:'check'},
+  {ic:'🌐', g:['#b9d3ec','#8cb0d8'], lb:'사이트 번역 뜻 확인', sm:'브랜드 사이트 영어·일본어 · 외국 손님이 읽는 뜻 확인', url:'https://maydly.github.io/note/brand-translate/', grp:'sian'}
 ];
 var PW_HASH='9923e00231428d5272881c78ed1ffe7340dd73f4792d45ad24b5ab469fcc1a4b';
 

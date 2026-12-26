@@ -1359,7 +1359,7 @@ html.standalone .abtn.dock .ic.ext{display:none}
 
 /* 앱 창 — 폰·패드(손가락)에서는 창 위에 투명 덮개. 그냥 밀면 쪽이 스크롤되고, 한 번 누르면 조작(오른쪽 위 «조작 끝») */
 .ftouch,.fdone{display:none}
-@media(pointer:coarse){
+@media(pointer:coarse),(pointer:fine){   /* 운영-053 질문 5 — 마우스에도 */
   .appc .frame .ftouch{display:flex;position:absolute;inset:0;z-index:3;align-items:flex-end;justify-content:center;padding:0 0 14px;margin:0;
     border:0;background:transparent;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
   .ftouch span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;background:rgba(255,255,255,.94);
@@ -1426,6 +1426,356 @@ html.ovopen,html.ovopen body{overflow:hidden}
 .ovph .ovslow{display:none;text-align:center;line-height:1.6;padding:0 30px}
 .ovph.slow .ovslow{display:block}
 @media(prefers-reduced-motion:reduce){ .ov{animation:none} .ovph .fpi{animation:none} }
+
+/* ══ v2.6 운영-053 (261226) — 명진노트 원리로 다듬기: 왼쪽 목차 묶음 이름 또렷하게 · 접힌 묶음 개수 · 묶음 이름 붙어 있기
+   · 7일 띠 점 → 숫자 · 왼쪽 색 띠 빼기(AI 티) · 칸 제목 키우기 · 그래프 밑 달마다 숫자 · 폰 누르는 칸 40px+
+   되돌리기: 이 블록 + 맨 끝 «v2.6 운영-053» 스크립트 + 본문에서 «운영-053» 주석이 붙은 곳 ══ */
+/* 왼쪽 목차 — 묶음 이름이 링크보다 흐려서 묶음이 안 보이던 것(SI-4) · 긴 목차를 내리면 어느 묶음인지 잃던 것(SI-8) */
+.side details.grp{margin-top:12px}
+.side details.grp>summary{font-size:12.5px;font-weight:800;color:#3f5a46;padding:8px 10px 6px;letter-spacing:.2px;
+  position:sticky;top:-14px;z-index:2;background:#f8fbf7;border-radius:8px}   /* 목차 바탕(흰 50% 위 #f0f6ef)과 같은 색 — 평소엔 네모가 안 보이고, 붙어 있을 땐 밑 링크를 가린다 */
+.side details.grp>summary:hover{background:#fff;color:#2f4a37}
+.side details.grp>summary .ar{width:14px;height:14px;color:var(--sub)}
+.side details.grp>summary .ar .ic{width:14px;height:14px}
+.side details.grp:not([open])>summary .n{display:inline-block;margin-left:auto;font-size:12px;font-weight:600;color:var(--sub)}
+/* 폰 바로가기(더보기 탭) — 묶음 이름 크게 · 누르기 쉬운 높이 · 개수 보임 */
+#links-list details.grp>summary{font-size:14px;font-weight:700;color:var(--ink);min-height:44px;align-items:center}
+#links-list details.grp>summary .n{display:inline-block;margin-left:auto;font-size:12.5px;font-weight:600;color:var(--sub)}
+
+/* 오늘 — 브리핑 카드 왼쪽 띠 대신, 납품 마감 큰 숫자 옆에 무엇을 센 것인지(지난 것 + 3일 안) 글자로 — 지난 게 있으면 빨강, 3일 안만 있으면 주황. 칸이 좁으면 숫자 밑으로 내려간다 */
+.bf.lv-over::before,.bf.lv-d3::before{display:none}
+#bf-dlv .bv{white-space:normal}
+#bf-dlv .bvs{display:inline-block;margin-left:1px;font-size:12px;font-weight:700;letter-spacing:-.1px;line-height:1.3;white-space:nowrap;color:var(--sub)}
+#bf-dlv.lv-over .bvs{color:#b3261e}
+#bf-dlv.lv-d3 .bvs{color:#8f4700}
+.bf .bs .it{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+/* 지금 처리할 것 · 진행판 — 왼쪽 색 막대 빼기(아이콘 칩 색으로 단계가 보임) */
+.nowit.s-over,.nowit.s-d3,.nowit.s-d7{box-shadow:none}
+.pipe .kcol:nth-child(n) .item{box-shadow:0 1px 3px rgba(28,38,32,.06)}
+/* 지금 처리할 것 줄 부제 — 덩어리(보낼 날 11/27 금)마다 줄이 갈리지 않게 · 폰은 짧은 말 */
+.nowit .nw{white-space:nowrap}
+.nowit .nw b{font-weight:700;color:var(--ink)}   /* D+n 배지가 세는 날짜 */
+.nowit .n2s{display:none}
+/* 보정 줄 이름표 — 연보라 → 하늘(납품 마감 카드 색과 같게) */
+.pill.col{background:#e3eff9;color:#255b8c}
+/* 진행 상황 — 기준 한 줄 */
+.gnote{font-size:11.5px;color:var(--mute);font-weight:600;margin-top:5px}
+/* 앞으로 7일 — 점 대신 «촬영 N · 보낼 N · 휴무» 숫자(칸 바탕색은 그대로) */
+.d7{padding:11px 2px}
+.d7 .dm{flex-direction:column;align-items:center;gap:2px;margin-top:6px;min-height:30px}
+.d7 .wn{font-size:11px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;line-height:1.25}
+.d7 .ws{color:#2b6a3c}
+.d7 .wd{color:#255b8c}
+.d7 .wr{color:var(--sub);font-weight:600}
+.d7.today .wn{color:#fff}
+
+/* 사업 › 돈 — 미수금 «입금 대조 전»이면 막대 숨김 · 그래프 밑 달마다 숫자(맥 = 가로 표, 폰 = 한 줄에 한 달) */
+.goal.nodata .gbar{display:none}
+.lctbl{overflow-x:auto}
+.lctbl table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.lctbl th,.lctbl td{padding:6px 5px;text-align:right;border-top:1px solid #eef2ec;white-space:nowrap;vertical-align:top}
+.lctbl thead th{border-top:0;color:var(--mute);font-weight:700}
+.lctbl tbody th{text-align:left;color:var(--sub);font-weight:700}
+.lctbl td.cur,.lctbl th.cur,.lctbl tr.cur td,.lctbl tr.cur th{font-weight:800;color:var(--ink)}
+.lctbl small{display:block;font-size:10.5px;color:var(--mute);font-weight:600}
+.lctbl .lctbl-v{display:none}
+.lctbl .lctbl-h{table-layout:fixed}   /* 달 칸 폭을 똑같이 — 글 길이에 맞추면 작은 글이 없는 이번 달 칸만 반으로 줄었다 */
+.lctbl .lctbl-h thead th:first-child{width:14%}
+.lctbl .lctbl-h small{white-space:normal}
+.lctbl .lcnone{margin:8px 0 0;font-size:var(--f-sub);color:var(--mute);font-weight:600}
+
+/* 칸 제목 — 카드 제목보다 작고 흐려서 칸이 안 나뉘어 보이던 것(TA-4·GL-2) */
+.sechd{margin:36px 0 12px}
+.sechd h2{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.4px}
+.sechd h2::before{width:11px;height:11px}
+.tabpane>.tier+.sechd,.tabpane>.tier+.vopen>.sechd:first-child{margin-top:14px}
+@media(min-width:901px){ .tabpane>.tier+.linkscard+.sechd{margin-top:14px} }
+
+/* 칩 — 누르는 칩엔 «›» · 누를 수 없는 칩은 테두리만(강조 .on 칩은 원래 색 그대로) */
+a.chip::after{content:'›';margin-left:5px;opacity:.8;font-weight:700}
+.chips>span.chip:not(.on){background:transparent;box-shadow:inset 0 0 0 1px #e1e9de;color:var(--sub)}
+
+/* 더보기 — 게임 두 장 나란히·같은 폭(맥) · 넷이 할 게임은 파랑 · 점검 상태 글자 */
+.gamesrow{margin-bottom:14px;align-items:stretch}
+.gamesrow>.card{margin-bottom:0!important}
+@media(min-width:901px){ .gamesrow>*,.gamesrow>*:first-child,.gamesrow>*:last-child{grid-column:1/-1} }   /* 두 칸 카드는 원래 8:4 — 창이 좁으면(901~1199) 예전처럼 한 장씩 전체 폭(반반이면 숫자 칸이 100px라 글이 두 줄로 갈린다) */
+@media(min-width:1200px){ .gamesrow>*,.gamesrow>*:first-child,.gamesrow>*:last-child{grid-column:span 6} }   /* 넓으면 게임 두 장 반반 */
+.gk4 .osk{background:linear-gradient(160deg,#e9eefa,#f6f8fd);box-shadow:inset 0 0 0 1px #d6e0f3}
+.gk4 .osk b{color:#33508a}
+@media(hover:hover){ .gk4 .osk:hover{box-shadow:inset 0 0 0 1px #c3d1ee,0 8px 16px -10px rgba(50,80,150,.35)} }
+
+@media(max-width:900px){
+  .sechd{margin-top:28px}
+  .sechd h2{font-size:16px}
+  .appext{height:40px}
+  .nset>summary{min-height:44px}
+}
+@media(max-width:600px){
+  .lctbl .lctbl-h{display:none}
+  .lctbl .lctbl-v{display:table}
+  .lctbl table{font-size:12px}
+  .nowit .n2l{display:none}
+  .nowit .n2s{display:inline}
+  .chk .c2 .gst{display:block;font-size:11px}
+  #bf-dlv .bvs{margin-left:0;font-size:11.5px;letter-spacing:-.3px}   /* 폰 반 칸에 숫자와 한 줄로 */
+  #bf-todo .bs,#bf-dlv .bs{-webkit-line-clamp:4}   /* 폰 반 칸 — 두 줄에서 잘려 안 보이던 건수까지(짧으면 높이는 그대로) */
+  .chk .c2 .gsep{display:none}
+}
+/* 운영-053 왼쪽 목차 작은 묶음(기본 접힘 · 이 기기에 기억 · 개수는 스크립트가 셈) */
+.side details.sub>summary{list-style:none;cursor:pointer}
+.side details.sub>summary::-webkit-details-marker{display:none}
+.side details.sub>summary .n{flex:0 0 auto;margin-left:auto;font-size:12px;font-weight:600;color:var(--sub)}
+.side details.sub>summary .ar{display:flex;flex:0 0 14px;width:14px;height:14px;color:var(--sub);transition:transform .15s}
+.side details.sub>summary .ar .ic{width:14px;height:14px}
+.side details.sub[open]>summary .ar{transform:rotate(90deg)}
+.side details.sub[open]{background:rgba(255,255,255,.6);border-radius:10px;padding-bottom:4px}
+.side details.sub>a.nav{padding-left:24px}
+</style>
+<style>
+/* ══════════ v2.7 운영-053 (261226) — 사진이 반겨 주는 첫 화면 ══════════ */
+:root{--leaf:#1f5a37;--deep:#0b3320;--lift:0 1px 2px rgba(22,58,36,.05),0 16px 34px -18px rgba(22,66,38,.34)}
+
+/* ── 제목 줄은 읽기 도구용으로만 ── */
+body.tabs-on #pane-today>.tier{position:absolute;margin:0;clip-path:inset(50%);pointer-events:none;white-space:nowrap}
+@media(min-width:901px){
+  body:has(#pane-today.on) .appbar .hello{visibility:hidden}   /* 날짜·인사는 사진 위에 있다 */
+  body.tabs-on:has(#pane-today.on) .tabs{margin-bottom:14px}
+}
+
+/* ── 머리 사진 — 사진 색은 건드리지 않고, 잎 쪽에만 진초록 그늘 ── */
+.hero{position:relative;isolation:isolate;container-type:inline-size;border-radius:28px;background:#123c25;box-shadow:0 22px 44px -26px rgba(16,62,34,.6)}
+.hero-tx{display:flex;flex-direction:column;justify-content:center;min-height:352px;margin-left:50%;padding:28px 34px 74px 0;color:#fff;text-shadow:0 1px 2px rgba(4,28,14,.5),0 0 16px rgba(4,28,14,.35)}
+.h-date{font-size:15px;font-weight:600;letter-spacing:-.2px;color:#f1f8ec;min-height:1.6em}
+.h-hi{margin-top:2px;font-size:34px;font-weight:800;letter-spacing:-1.3px;line-height:1.25}
+.nb{white-space:nowrap}
+body.tabs-on .hero .bf.today{display:block;min-height:0;margin:18px 0 0 -14px;padding:11px 14px 12px;border-radius:18px;background:none;box-shadow:none;color:#fff;overflow:visible;transition:background .16s}
+.hero .bf.today .bl{display:block;font-size:13px;font-weight:700;color:#dcf3b4}
+.hero .bf.today .bv{display:flex;align-items:center;gap:6px;margin-top:1px;font-size:29px;font-weight:800;letter-spacing:-1px;line-height:1.3;color:#fff;white-space:normal;overflow:visible}
+.hero .bf.today .go{flex:0 0 auto;display:flex;color:#dcf3b4}
+.hero .bf.today .go .ic{width:22px;height:22px;stroke-width:2.4}
+.hero .bf.today .bs{display:block;margin-top:4px;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:-.3px;color:#f1f8ec;overflow:visible}
+.hero .bf.today .bs .it{overflow:visible}
+.hero .bf.today .bs span[style*="color"]{color:#ffd9a0!important}   /* 노쇼·블랙 알림 — 어두운 바탕에서 읽히는 주황 */
+.hero .sk{background:linear-gradient(90deg,rgba(255,255,255,.16) 25%,rgba(255,255,255,.3) 45%,rgba(255,255,255,.16) 65%);background-size:300% 100%}
+@media(hover:hover){ body.tabs-on .hero .bf.today:hover{transform:none;background:rgba(255,255,255,.12);box-shadow:none} }
+
+/* ── 사진 아래 가장자리에 떠 있는 숫자 카드 셋 ── */
+body.tabs-on #pane-today .brief{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:-50px 24px 16px}
+#pane-today .brief>.bf{grid-column:auto;display:flex;flex-direction:column;gap:10px;min-height:0;padding:17px 18px 16px;border-radius:22px;background:#fff;
+  box-shadow:0 2px 5px rgba(16,52,30,.06),0 22px 38px -18px rgba(16,58,32,.42)}
+#now{--c1:#63c2b8;--c2:#2f9389;--vc:#17665f}
+#bf-todo{--c1:#b99ae2;--c2:#8a63c4;--vc:#5d3b8f}
+#bf-dlv{--c1:#7db4e6;--c2:#3f82c4;--vc:#1f588d}
+.bhd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"i l c" "i v c";column-gap:14px;align-items:center}
+.bhd .bic{grid-area:i;width:48px;height:48px;border-radius:15px;box-shadow:0 8px 14px -7px var(--c2),inset 0 1px 0 rgba(255,255,255,.45)}
+.bhd .bic .ic{width:25px;height:25px;stroke-width:2}
+#pane-today .bhd .bl{grid-area:l;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;letter-spacing:-.2px;color:#44564a;white-space:nowrap;line-height:1.35}
+#pane-today .bhd .bv{grid-area:v;margin:0;overflow:visible;font-size:20px;font-weight:700;letter-spacing:-.6px;line-height:1;white-space:nowrap}
+.bhd .num{font-size:44px;font-weight:800;letter-spacing:-2px;line-height:1.02;margin-right:3px}
+#pane-today #bf-dlv .bvs{margin-left:3px;font-size:12.5px}
+.bhd .car{grid-area:c;align-self:center}
+#now .bhd .car{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0;border-radius:11px;background:#e3f3f0;color:#17665f}
+.nowtile[aria-expanded="true"]{background:#fff}
+body.tabs-on #pane-today .nowtile[aria-expanded="true"]{box-shadow:inset 0 0 0 2px #63c2b8,0 22px 38px -18px rgba(16,58,32,.42)}
+.bsb{display:block;padding-top:10px;border-top:1px solid #edf3ea}
+#pane-today .bsb .bs{display:block;margin:0;overflow:visible;font-size:13px;font-weight:600;line-height:1.55;color:#56675b}
+#pane-today .bsb .nowsum{margin-top:3px}
+#pane-today .bsb .nowtop{color:#33463a}
+.nowtop .rest{white-space:nowrap}
+#pane-today .nowtile[aria-expanded="true"] .nowsum{display:block}
+#pane-today .nowsum .k:not(.zero){color:#56675b}
+
+/* 펼친 «지금 처리할 것» */
+#pane-today .nowpanel{margin:0 0 16px;padding:8px 26px 24px;border-radius:24px;box-shadow:var(--lift)}
+#pane-today .logincard{margin-bottom:16px;border-radius:22px}
+
+/* ── 여행 — 얇은 띠 ── */
+#pane-today .trip{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"d t c" "d s s";align-items:center;gap:3px 16px;margin-bottom:16px;padding:12px 22px 13px;border-radius:22px;
+  background:linear-gradient(100deg,#d5ecc4 0%,#eaf6e0 34%,#fff 72%);box-shadow:var(--lift)}
+.trip-d{grid-area:d;min-width:74px;font-size:36px;font-weight:800;letter-spacing:-1.8px;line-height:1.1;color:var(--leaf);white-space:nowrap}
+.trip-t{grid-area:t;display:flex;align-items:center;gap:14px}
+.trip-n{font-size:16px;font-weight:700;letter-spacing:-.4px;white-space:nowrap}
+#pane-today .trip .more{font-size:13px;white-space:nowrap}
+.trip-c{grid-area:c;display:flex;justify-content:flex-end;gap:7px}
+#pane-today .trip .chip{padding:4px 12px;background:#e2f1da;font-size:13px;white-space:nowrap;color:#24512f;text-decoration:none}
+.trip-s{grid-area:s;display:flex;flex-wrap:wrap;gap:0 14px;font-size:13px;font-weight:600;line-height:1.5;color:#4d5f52}
+.trip-w{color:#6b4a12;font-weight:700}
+#pane-today .tripnow{margin-bottom:16px}
+
+/* ── 일정 · 진행 상황 ── */
+#pane-today .grid2{gap:16px;align-items:stretch}
+#pane-today .grid2>.card{padding:26px 28px 28px;border-radius:26px;box-shadow:var(--lift)}
+#pane-today .grid2 .ch{margin-bottom:18px}
+#pane-today .grid2 .ct{gap:11px;font-size:17px;letter-spacing:-.5px}
+#pane-today .grid2 .cic{width:32px;height:32px;border-radius:10px}
+#pane-today .grid2 .cic .ic{width:18px;height:18px}
+#pane-today .grid2 .more{font-size:13px}
+#pane-today .tlrow{gap:16px;padding:12px 0}
+#pane-today .tlrow .tm{flex:0 0 58px;min-width:0;padding-top:1px;font-size:13px;color:#56675b;white-space:nowrap}
+#pane-today .tlrow .dot{width:14px;height:14px;margin-top:4px;border-width:3.5px}
+#pane-today .tlrow .bar{left:80px;background:#dcebd6}
+#pane-today .tlrow .t1{font-size:15px;letter-spacing:-.3px;line-height:1.45}
+#pane-today .tlrow .t2{font-size:13px}
+#pane-today .pill{padding:5px 12px;font-size:12.5px}
+#pane-today .goal{margin-bottom:18px}
+#pane-today .gn{font-size:14px}
+#pane-today .gv{font-size:13px;color:#4d5f52}
+#pane-today .gbar{height:10px;border-radius:6px}
+#pane-today .gbar i{border-radius:6px}
+#pane-today .gnote{font-size:12px}
+#pane-today .w7wrap{margin-top:20px;padding-top:18px;border-top-color:#e8f0e5}
+#pane-today .w7h{font-size:14px;color:var(--ink)}
+#pane-today .w7{gap:6px}
+#pane-today .d7{padding:11px 0 10px;border-radius:14px}
+#pane-today .d7 .dd{font-size:18px}
+#pane-today .d7 .wn{font-size:12px;letter-spacing:-.6px}
+#pane-today .w7n{font-size:13px}
+
+@media(min-width:1500px){
+  .hero-tx{min-height:430px}
+  .h-hi{font-size:38px} .hero .bf.today .bv{font-size:32px}
+}
+/* 좁은 맥 창 · 아이패드 가로 */
+@media(max-width:1300px) and (min-width:901px){
+  .hero-tx{margin-left:47%;padding-right:24px}
+  .h-hi{font-size:30px} .hero .bf.today .bv{font-size:26px}
+  body.tabs-on #pane-today .brief{gap:12px;margin-left:14px;margin-right:14px}
+  #pane-today .brief>.bf{padding:15px 14px 14px}
+  .bhd{grid-template-columns:44px minmax(0,1fr) auto;column-gap:11px}
+  .bhd .bic{width:44px;height:44px;border-radius:14px}
+  .bhd .num{font-size:40px}
+  #pane-today .trip{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"d t" "d s" "d c"}
+  .trip-c{justify-content:flex-start;flex-wrap:wrap;margin-top:4px}
+}
+
+/* ══ 폰 (900px 이하) ══ */
+@media(max-width:900px){
+  .hero{margin:-16px calc(-1*max(14px,env(safe-area-inset-right,0px))) 0 calc(-1*max(14px,env(safe-area-inset-left,0px)));border-radius:0 0 28px 28px}
+  .hero-tx{--iw:max(100cqw,640px);--sx:min(0px,calc((100cqw - 640px)*.3));min-height:318px;margin-left:calc(var(--iw)*.4 + var(--sx));padding:96px 14px 52px 0;justify-content:flex-end}
+  .h-date{display:none}   /* 날짜는 바로 위 머리 줄에 있다 */
+  .h-hi{margin:0;font-size:21px;letter-spacing:-.9px;line-height:1.3}
+  body.tabs-on .hero .bf.today{margin:8px 0 0;padding:0}
+  .hero .bf.today .bv{display:block;font-size:21px;letter-spacing:-.7px;margin-top:0}
+  .hero .bf.today .go{position:absolute;top:3px;left:55px}
+  .hero .bf.today .go .ic{width:15px;height:15px;stroke-width:2.8}
+  .hero #b-next>.sep{display:none} .hero #b-next>.sep+*{display:block}
+  .hero .bf.today .bs{margin-top:3px;font-size:13px;line-height:1.45}
+
+  /* 숫자 셋 = 한 줄 세 칸, 자세한 글은 바로 아래 한 장에 줄줄이 */
+  body.tabs-on #pane-today .brief{gap:0 8px;margin:-36px 0 12px}
+  #pane-today .brief>.bf{grid-column:1/-1;grid-row:1/span 4;order:0;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid;gap:0 8px;padding:0;background:none;box-shadow:none;border-radius:18px;pointer-events:none;transform:none}
+  body.tabs-on #pane-today .nowtile[aria-expanded="true"]{box-shadow:none;background:none}
+  .bhd,.bsb{pointer-events:auto}
+  .bhd{grid-row:1;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:11px 11px 12px;border-radius:18px;background:#fff;box-shadow:0 2px 5px rgba(16,52,30,.06),0 16px 26px -14px rgba(16,58,32,.42)}
+  #now .bhd{grid-column:1} #bf-todo .bhd{grid-column:2} #bf-dlv .bhd{grid-column:3}
+  .bhd .bic{width:36px;height:36px;border-radius:12px}
+  .bhd .bic .ic{width:20px;height:20px}
+  #pane-today .bhd .bl{margin-top:8px;gap:6px;font-size:12.5px;letter-spacing:-.4px}
+  #pane-today .bhd .bv{margin-top:3px;font-size:14.5px;letter-spacing:-.5px}
+  .bhd .num{font-size:30px;letter-spacing:-1.4px;margin-right:2px}
+  #now .bhd .car{position:absolute;top:13px;right:10px;width:30px;height:30px}
+  #pane-today #bf-dlv .bvs{position:absolute;top:13px;right:10px;margin:0;width:46px;font-size:12px;letter-spacing:-.6px;line-height:1.3;white-space:normal;text-align:right}
+  #now[aria-expanded="true"] .bhd{box-shadow:inset 0 0 0 2px #63c2b8,0 16px 26px -14px rgba(16,58,32,.42)}
+  .bsb{grid-column:1/-1;display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:8px;padding:10px 13px;border-top:1px solid #edf3ea;background:#fff}
+  .bsb::before{content:attr(data-l);grid-row:1/span 3;font-size:12.5px;font-weight:700;line-height:1.6;letter-spacing:-.3px;color:var(--vc)}
+  #now .bsb{grid-row:2;margin-top:10px;border-top:0;border-radius:18px 18px 0 0}
+  #bf-todo .bsb{grid-row:3}
+  #bf-dlv .bsb{grid-row:4;border-radius:0 0 18px 18px}
+  #pane-today .bsb .bs{grid-column:2}
+  #pane-today .bsb .nowtop{letter-spacing:-.45px} .nowtop .dbg{padding:1px 6px;margin-right:5px}
+  .bf:active{background:none}
+  .bf:active .bhd{background:#f3f9f0}
+  .bf:focus-visible{outline:none} .bf:focus-visible .bhd{outline:2px solid var(--g);outline-offset:2px}
+
+  #pane-today .nowpanel{margin-bottom:12px;padding:4px 14px 18px}
+  #pane-today .logincard{margin-bottom:12px}
+  #pane-today .trip{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"d t" "s s" "c c";gap:9px 12px;margin-bottom:12px;padding:14px 16px 16px;background:linear-gradient(160deg,#d5ecc4 0%,#f0f8ea 42%,#fff 78%)}
+  .trip-d{min-width:0;font-size:32px}
+  .trip-t{justify-content:space-between;gap:8px}
+  .trip-s{display:block;line-height:1.55} .trip-s>span{display:block} .trip-w{margin-top:4px}
+  .trip-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #pane-today .trip .chip{min-height:48px;padding:5px 6px;border-radius:14px;justify-content:center;text-align:center;line-height:1.3;white-space:normal;font-size:12.5px;letter-spacing:-.4px}
+  #pane-today .trip .chip::after{display:none}
+  #pane-today .grid2{gap:12px}
+  #pane-today .grid2>.card{padding:20px 18px 22px;border-radius:22px}
+  #pane-today .tlrow{gap:12px} #pane-today .tlrow .bar{left:76px}
+}
+
+/* ── 머리 사진 셋 — 브랜드 사이트 홈과 같은 사진. 자르지 않고 4:5 그대로, 넓으면 셋 · 보통 둘 · 좁으면 하나 ── */
+.hero{--hh:352px;display:flex;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-bg img{position:absolute;left:-6%;top:-20%;width:112%;height:140%;object-fit:cover;filter:blur(42px);opacity:0;transition:opacity 2.6s cubic-bezier(.45,.05,.25,1)}
+.hero-bg img.on{opacity:1}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,58,34,.74),rgba(12,50,29,.84) 60%,rgba(12,50,29,.8))}
+.hero-ph{display:flex;gap:3px;flex:0 0 auto;align-self:flex-start}
+.hp{position:relative;display:none;overflow:hidden;width:calc(var(--hh)*.8);height:var(--hh);background:rgba(255,255,255,.07)}
+.hp[data-k="hBig"]{display:block}
+.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity 2.6s cubic-bezier(.45,.05,.25,1),transform 10s cubic-bezier(.15,.55,.25,1)}
+.hp img.first{transition-duration:.6s,1.6s}
+.hp img.on{opacity:1;transform:none}
+.hp:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.hero.nophoto .hero-ph{display:none}   /* 사진 자료를 못 받으면 글만 */
+.hero-tx{flex:1 1 0;min-width:0;min-height:var(--hh);margin-left:0;padding-left:44px}
+@container (min-width:1060px){ .hp[data-k="hA"]{display:block} }
+@container (min-width:1540px){ .hp[data-k="hB"]{display:block} }
+@media(min-width:1500px){ .hero{--hh:430px} }
+@media(max-width:1300px) and (min-width:901px){ .hero-tx{margin-left:0;padding-left:34px} }
+@media(max-width:900px){
+  .hero-ph{gap:2px}
+  .hp{width:47cqw;height:58.75cqw}
+  .hero-tx{min-height:calc(58.75cqw + 36px);margin-left:0;padding:16px 12px 48px 14px;justify-content:center}
+  .h-hi{font-size:19px}
+  @container (min-width:600px){ .hp{width:248px;height:310px} .hero-tx{min-height:346px;padding-left:28px} .h-hi{font-size:26px} }
+  @container (min-width:820px){ .hp[data-k="hA"]{display:block} }
+}
+@media(prefers-reduced-motion:reduce){ .hp img,.hero-bg img{transition:none;transform:none} }
+
+@media(prefers-reduced-motion:reduce){ .hero .bf.today,.side details.grp>summary .ar{transition:none} }
+
+/* ── 왼쪽 목차 ── 묶음에만 색 아이콘, 안에 든 것은 글자만 · 한 번에 한 묶음 */
+@media(min-width:901px){
+  :root{--side:240px}
+  .side{padding:14px 12px 16px;gap:0;background:rgba(255,255,255,.62)}
+  .side>a.nav{min-height:44px;padding:6px 12px;gap:11px;border-radius:14px;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .side>a.nav .e,.side>a.nav:hover .e,.side>a.nav.on .e{flex:0 0 30px;width:30px;height:30px;border-radius:10px}
+  .side>a.nav .e .ic{width:18px;height:18px}
+  .side>a.nav.on{margin-bottom:4px}
+  .side>a.nav .bdg{height:22px;min-width:22px;border-radius:11px;font-size:13px;padding:0 7px}
+  /* 묶음 줄 */
+  .side details.grp{margin:2px 0 0;border-radius:16px;transition:background .18s}
+  .side details.grp>summary{position:static;background:none;display:flex;align-items:center;gap:11px;min-height:42px;padding:5px 12px;border-radius:14px;
+    font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+  .side details.grp>summary .tgi{flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;
+    background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:0 3px 8px -4px var(--c2),inset 0 0 0 1px rgba(255,255,255,.35)}
+  .side details.grp>summary .tgi .ic{width:18px;height:18px;stroke-width:2.3;filter:drop-shadow(0 0 .6px rgba(40,30,20,.38)) drop-shadow(0 1px 1px rgba(40,30,20,.2))}
+  .side details.grp>summary .tgn{flex:1 1 auto;min-width:0}
+  .side details.grp>summary .n,.side details.grp:not([open])>summary .n{display:inline-block;margin:0;font-size:13px;font-weight:600;color:var(--sub)}
+  .side details.grp[open]>summary .n{display:none}
+  .side details.grp>summary .ar{order:9;flex:0 0 14px}
+  .side details.grp[open]{background:#fff;box-shadow:0 6px 20px -14px rgba(40,80,50,.45);padding-bottom:8px;margin-bottom:6px}
+  .side details.grp[open]>summary:hover{background:transparent}
+  /* 안에 든 것 — 글자만 */
+  .side details.grp a.nav,.side details.grp summary.subsum{min-height:31px;padding:3px 12px 3px 53px;border-radius:0;font-size:14px;font-weight:500;color:#2c3a30;background:none;box-shadow:none}
+  .side details.grp a.nav .e,.side details.grp summary.subsum .e{display:none}
+  .side details.grp a.nav:hover,.side details.grp summary.subsum:hover{background:#eef6ec;color:#1f5f39}
+  /* 한 묶음 안의 작은 칸 — 접지 않는다 */
+  .side .tbox{margin:4px 8px 4px 41px;padding:5px 0 6px;border-radius:12px;background:#f1f7ee}
+  .side details.grp .tbox a.nav{padding:2px 6px 2px 12px;min-height:27px;font-size:13px;border-radius:8px}
+  .side details.grp .tbox>a.nav{font-size:14px;font-weight:600;color:var(--ink)}
+  .side details.grp .tbox>a.nav::after{content:'모두 보기 ›';margin-left:auto;padding-right:6px;font-size:12px;font-weight:600;color:#3f7a54}
+  .side .tbox .tcap{padding:2px 12px 3px;font-size:12px;font-weight:700;color:#4b6552}
+  .side .tbox.c2 .tin{display:grid;grid-template-columns:1fr 1.15fr}
+  .side .tbox.c2 .tin>a.nav:last-child:nth-child(odd){grid-column:1/-1}
+  .side details.grp .tbox a.nav:hover{background:#dfeedb}
+  /* 밖에 꺼내 둔 것과 접힌 묶음 사이 */
+  .side>a.nav:not(.on){min-height:42px}
+  .side>.tline{flex:0 0 1px;height:1px;margin:9px 12px 7px;background:#d5e4cf}
+  .side details.grp>summary .tgb{flex:0 0 auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+  .side details.grp>summary .tgb:empty{display:none}
+  .side .sidefoot{margin:12px 12px 0;font-size:12px;color:var(--sub)}
+}
+
+#links-list .lgcap{grid-column:1/-1;margin-top:6px;padding:8px 0 2px;border-top:1px solid #e3ecdf;font-size:13px;font-weight:700;color:#4b6552}
 </style>
 </head>
 <body>
@@ -1471,47 +1821,62 @@ html.ovopen,html.ovopen body{overflow:hidden}
   <aside class="side" aria-label="앱 바로가기">
 
     <a class="nav on" style="--c1:#a9cfae;--c2:#7fb489" href="#today" target="_self" aria-current="page" title="홈 대시보드"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span class="nm">홈 대시보드</span></a>
-    <div class="sidecap" title="누르면 새 탭으로 열립니다">바로가기 <svg class="ic sm" aria-hidden="true"><use href="#i-ext"/></svg></div>
+    <!-- 261226 운영-053 명진이 고른 것만 밖에 — 나머지는 묶음 안(처음엔 모두 접힘 · 하나만 펼침) -->
+    <a class="nav" style="--c1:#d6e4cc;--c2:#b2cba3" href="https://maydly.github.io/brand/" title="브랜드 사이트 — maydly 새 브랜드 사이트 · 작업 갤러리"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span class="nm">브랜드 사이트</span></a>
+    <a class="nav" style="--c1:#e7bcb4;--c2:#dda79d" href="https://maydly.github.io/maydly-cal/admin.html" title="명진 캘린더 — 지남·긴급(3일 이내)"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="nm">명진 캘린더</span><span class="bdg" id="nv-cal"></span></a>
+    <a class="nav" style="--c1:#a8d3a0;--c2:#7fb877" href="https://maydly.github.io/maydly-cal/" title="협업 캘린더"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="nm">협업 캘린더</span></a>
+    <a class="nav" style="--c1:#c3c4e4;--c2:#a9abd6" href="https://maydly.github.io/note/" title="note 아카이브 — 노트 수"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="nm">note 아카이브</span></a>
+    <a class="nav" style="--c1:#cfd8cc;--c2:#a9b9a4" href="https://maydly.github.io/note/office/" title="maydly 사무실 — 사무실 PC 현황판 · 지시 · 구글 로그인"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="nm">maydly 사무실</span></a>
+    <a class="nav" style="--c1:#ecd3ab;--c2:#dcbd8d" href="https://maydly.github.io/note/hub/photomap/" title="대표 사진맵"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="nm">대표 사진맵</span></a>
+    <a class="nav" style="--c1:#a6c8e2;--c2:#80a9cf" href="https://maydly.github.io/note/travel/" title="여행지도 — 내 장소"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><span class="nm">여행지도</span></a>
+    <div class="tline" aria-hidden="true"></div>
 
-    <details class="grp" open><summary><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span>예약 · 문의<span class="n">6</span></summary>
-      <a class="nav" style="--c1:#e7bcb4;--c2:#dda79d" href="https://maydly.github.io/maydly-cal/admin.html" title="명진 캘린더 — 지남·긴급(3일 이내)"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="nm">명진 캘린더</span><span class="bdg" id="nv-cal"></span></a>
-      <a class="nav" style="--c1:#a8d3a0;--c2:#7fb877" href="https://maydly.github.io/maydly-cal/" title="협업 캘린더"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="nm">협업 캘린더</span></a>
+    <details class="grp" data-k="app" style="--c1:#d3bfe0;--c2:#a986cf"><summary><span class="tgi" aria-hidden="true"><svg class="ic"><use href="#i-appbadge"/></svg></span><span class="tgn">명진앱</span><span class="tgb" aria-hidden="true"></span><span class="n">6</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+      <a class="nav" style="--c1:#d3bfe0;--c2:#b79bd4" href="https://maydly.github.io/note/myapp/?tab=todo" title="할 일 — 오늘 남은 것"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-check-sq"/></svg></span><span class="nm">할 일</span><span class="bdg soft" id="nv-todo"></span></a>
+      <a class="nav" style="--c1:#dcc0da;--c2:#c49dc4" href="https://maydly.github.io/note/myapp/?tab=money" title="가계부 — 분류할 내역"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="nm">가계부</span><span class="bdg soft" id="nv-unc"></span></a>
+      <a class="nav" style="--c1:#cbc3e6;--c2:#a99fd8" href="https://maydly.github.io/note/myapp/?tab=buy" title="구매계획"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg></span><span class="nm">구매</span><span class="bdg soft" id="nv-buy"></span></a>
+      <a class="nav" style="--c1:#d6c3e6;--c2:#b8a0d6" href="https://maydly.github.io/note/myapp/?tab=own" title="보유 장비"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span class="nm">보유 장비</span></a>
+      <a class="nav" style="--c1:#dfc3d6;--c2:#c8a0bd" href="https://maydly.github.io/note/myapp/?tab=shoot" title="촬영 기록"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-notebook"/></svg></span><span class="nm">촬영 기록</span></a>
+      <a class="nav" style="--c1:#d0c5e3;--c2:#b1a2d0" href="https://maydly.github.io/note/myapp/?tab=info" title="정보"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="nm">정보</span></a>
+    </details>
+
+    <details class="grp" data-k="book" style="--c1:#e8d08f;--c2:#cfae55"><summary><span class="tgi" aria-hidden="true"><svg class="ic"><use href="#i-mail"/></svg></span><span class="tgn">예약 · 문의</span><span class="tgb" aria-hidden="true"></span><span class="n">4</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
       <a class="nav" style="--c1:#ddd0b4;--c2:#c3b08c" href="https://maydly.github.io/collab/" title="협업 안내 — 협업 문의에 보낼 안내서 · 필독 공지 포함"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="nm">협업 안내</span></a>
       <a class="nav" style="--c1:#e3cf9d;--c2:#d0b97e" href="https://maydly.github.io/maydly-cal/pay.html" title="페이용 캘린더"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="nm">페이용 캘린더</span></a>
       <a class="nav" style="--c1:#cdd9b0;--c2:#aec48f" href="https://maydly.github.io/note/hub/설문데이터/" title="설문 데이터 — 시안 문의 기록"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span class="nm">설문 데이터</span><span class="bdg" id="nv-inq"></span></a>
       <a class="nav" style="--c1:#c6d4bb;--c2:#a3b995" href="https://maydly.github.io/note/hub/설문데이터/#views" title="시안 읽힘 — 어디까지 보고 어디서 멈추나"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><span class="nm">시안 읽힘</span></a>
     </details>
 
-    <details class="grp" open><summary><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span>시안 · 브랜드<span class="n">8</span></summary>
+    <details class="grp" data-k="sian" style="--c1:#e3b9c8;--c2:#c78fa6"><summary><span class="tgi" aria-hidden="true"><svg class="ic"><use href="#i-images"/></svg></span><span class="tgn">시안 · 브랜드</span><span class="tgb" aria-hidden="true"></span><span class="n">9</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
       <a class="nav" style="--c1:#d9b8c4;--c2:#c59db0" href="https://maydly.github.io/note/hub/시안/" title="촬영 시안 4종"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg></span><span class="nm">촬영 시안</span></a>
-      <a class="nav" style="--c1:#ecd3ab;--c2:#dcbd8d" href="https://maydly.github.io/note/hub/photomap/" title="대표 사진맵"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="nm">대표 사진맵</span></a>
-      <a class="nav" style="--c1:#e6b8c8;--c2:#d59fb3" href="https://maydly.github.io/?owner=1" title="maydly 시안(고객용)"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="nm">maydly 시안(고객용)</span></a>
-      <a class="nav" style="--c1:#cfe0c4;--c2:#a9c79a" href="https://maydly.github.io/note/hub/관리개선방향/" title="관리 개선방향 — 검색 결과 관리 · 명진 로그인"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="nm">관리 개선방향</span></a>
-      <a class="nav" style="--c1:#d6e4cc;--c2:#b2cba3" href="https://maydly.github.io/brand/" title="브랜드 사이트 — maydly 새 브랜드 사이트 · 작업 갤러리"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span class="nm">브랜드 사이트</span></a>
+      <a class="nav" style="--c1:#e6b8c8;--c2:#d59fb3" href="https://maydly.github.io/?owner=1" title="maydly 시안(고객용)"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="nm">maydly 시안</span></a>
       <a class="nav" style="--c1:#efc6cf;--c2:#dfa6b4" href="https://maydly.github.io/flower/" title="내 꽃 정하기 — 촬영에 들 꽃 고르기(고객용 도구)"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="nm">내 꽃 정하기</span></a>
       <a class="nav" style="--c1:#bcdcb6;--c2:#8ac07d" href="https://maydly.github.io/maydly-hub/word-journey/" title="단어 여정"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span><span class="nm">단어 여정</span></a>
-      <a class="nav" style="--c1:#e8d6d9;--c2:#cdaab1" href="https://maydly.github.io/note/sian-2027/?t=2&amp;s=0" title="내년 시안 2번 — 책으로 보는 목업 · 글 고치기판"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="nm">내년 시안 2번</span></a>
+      <div class="tbox">
+        <div class="tcap">브랜드 작업판</div>
+        <div class="tin">
+          <a class="nav" style="--c1:#e8d6d9;--c2:#cdaab1" href="https://maydly.github.io/note/sian-2027/?t=2&amp;s=0" title="내년 시안 2번 — 책으로 보는 목업 · 글 고치기판"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="nm">내년 시안 2번</span></a>
+          <a class="nav" style="--c1:#cfe0c4;--c2:#a9c79a" href="https://maydly.github.io/note/hub/관리개선방향/" title="관리 개선방향 — 검색 결과 관리 · 명진 로그인"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="nm">관리 개선방향</span></a>
+          <a class="nav" style="--c1:#e6cd86;--c2:#c9a446" href="https://maydly.github.io/note/kakao-channel/" title="카톡 채널 정리 — 프로필 사진 · 배경 시안 · 지난 글 정리 순서"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="nm">카톡 채널 정리</span></a>
+          <a class="nav" style="--c1:#b5d9cf;--c2:#86bba9" href="https://maydly.github.io/note/brand-home-auto/" title="대문 사진 시안 — 브랜드 사이트 대문 · 올릴 때마다 성격별 최신 사진"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-images"/></svg></span><span class="nm">대문 사진 시안</span></a>
+          <a class="nav" style="--c1:#b9d3ec;--c2:#8cb0d8" href="https://maydly.github.io/note/brand-translate/" title="사이트 번역 뜻 확인 — 브랜드 사이트 영어·일본어"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="nm">사이트 번역 뜻 확인</span></a>
+        </div>
+      </div>
     </details>
 
-    <details class="grp" open><summary><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span>명진앱<span class="n">7</span></summary>
-      <a class="nav" style="--c1:#d3bfe0;--c2:#b79bd4" href="https://maydly.github.io/note/myapp/?tab=todo" title="할 일 — 오늘 남은 것"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-check-sq"/></svg></span><span class="nm">할 일</span><span class="bdg soft" id="nv-todo"></span></a>
-      <a class="nav" style="--c1:#dcc0da;--c2:#c49dc4" href="https://maydly.github.io/note/myapp/?tab=money" title="가계부 — 분류할 내역"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="nm">가계부</span><span class="bdg soft" id="nv-unc"></span></a>
-      <a class="nav" style="--c1:#cbc3e6;--c2:#a99fd8" href="https://maydly.github.io/note/myapp/?tab=buy" title="구매계획"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg></span><span class="nm">구매</span><span class="bdg soft" id="nv-buy"></span></a>
-      <a class="nav" style="--c1:#d6c3e6;--c2:#b8a0d6" href="https://maydly.github.io/note/myapp/?tab=own" title="보유 장비"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span class="nm">보유 장비</span></a>
-      <a class="nav" style="--c1:#dfc3d6;--c2:#c8a0bd" href="https://maydly.github.io/note/myapp/?tab=shoot" title="촬영 기록"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-notebook"/></svg></span><span class="nm">촬영 기록</span></a>
-      <a class="nav" style="--c1:#c9c6ea;--c2:#a7a3da" href="https://maydly.github.io/note/myapp/?tab=shoot" title="사진"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span><span class="nm">사진</span></a>
-      <a class="nav" style="--c1:#d0c5e3;--c2:#b1a2d0" href="https://maydly.github.io/note/myapp/?tab=info" title="정보"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="nm">정보</span></a>
-    </details>
-
-    <details class="grp" open><summary><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span>장비 · 필름<span class="n">15</span></summary>
-      <a class="nav" style="--c1:#a7cdd0;--c2:#85b3b7" href="https://maydly.github.io/note/07_장비비교자료/" title="장비비교 목차"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span class="nm">장비비교 목차</span></a>
-      <a class="nav" style="--c1:#a6c9d6;--c2:#84aec2" href="https://maydly.github.io/note/07_장비비교자료/01_카메라_비교표_latest.html" title="카메라 비교표 — 바디 포함"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span><span class="nm">카메라 비교표</span></a>
-      <a class="nav" style="--c1:#a9d0c8;--c2:#86b8ae" href="https://maydly.github.io/note/07_장비비교자료/02_렌즈_비교표_latest.html" title="렌즈 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-aperture"/></svg></span><span class="nm">렌즈 비교표</span></a>
-      <a class="nav" style="--c1:#aecfd8;--c2:#8bb5c4" href="https://maydly.github.io/note/07_장비비교자료/03_필터_비교표_latest.html" title="필터 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-disc"/></svg></span><span class="nm">필터 비교표</span></a>
-      <a class="nav" style="--c1:#b0d3c4;--c2:#8dbaa8" href="https://maydly.github.io/note/07_장비비교자료/04_조명_비교표_latest.html" title="조명 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="nm">조명 비교표</span></a>
-      <a class="nav" style="--c1:#a3c6cc;--c2:#80aab3" href="https://maydly.github.io/note/07_장비비교자료/05_악세사리_비교표_latest.html" title="악세사리 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-toolbox"/></svg></span><span class="nm">악세사리 비교표</span></a>
-      <a class="nav" style="--c1:#b3cfd2;--c2:#90b3b8" href="https://maydly.github.io/note/07_장비비교자료/06_촬영지원장비_비교표_latest.html" title="촬영지원장비 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-tripod"/></svg></span><span class="nm">촬영지원장비 비교표</span></a>
-      <a class="nav" style="--c1:#a8c4d4;--c2:#86a8bd" href="https://maydly.github.io/note/07_장비비교자료/07_포토프린터_비교표_latest.html" title="포토프린터 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg></span><span class="nm">포토프린터 비교표</span></a>
+    <details class="grp" data-k="gear" style="--c1:#ecc19d;--c2:#cf9468"><summary><span class="tgi" aria-hidden="true"><svg class="ic"><use href="#i-camera"/></svg></span><span class="tgn">장비 · 필름</span><span class="tgb" aria-hidden="true"></span><span class="n">15</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+      <div class="tbox c2">
+        <a class="nav" style="--c1:#a7cdd0;--c2:#85b3b7" href="https://maydly.github.io/note/07_장비비교자료/" title="장비비교 목차"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><span class="nm">장비 비교자료</span></a>
+        <div class="tin">
+          <a class="nav" style="--c1:#a6c9d6;--c2:#84aec2" href="https://maydly.github.io/note/07_장비비교자료/01_카메라_비교표_latest.html" title="카메라 비교표 — 바디 포함"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span><span class="nm">카메라</span></a>
+          <a class="nav" style="--c1:#a9d0c8;--c2:#86b8ae" href="https://maydly.github.io/note/07_장비비교자료/02_렌즈_비교표_latest.html" title="렌즈 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-aperture"/></svg></span><span class="nm">렌즈</span></a>
+          <a class="nav" style="--c1:#aecfd8;--c2:#8bb5c4" href="https://maydly.github.io/note/07_장비비교자료/03_필터_비교표_latest.html" title="필터 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-disc"/></svg></span><span class="nm">필터</span></a>
+          <a class="nav" style="--c1:#b0d3c4;--c2:#8dbaa8" href="https://maydly.github.io/note/07_장비비교자료/04_조명_비교표_latest.html" title="조명 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="nm">조명</span></a>
+          <a class="nav" style="--c1:#a3c6cc;--c2:#80aab3" href="https://maydly.github.io/note/07_장비비교자료/05_악세사리_비교표_latest.html" title="악세사리 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-toolbox"/></svg></span><span class="nm">악세사리</span></a>
+          <a class="nav" style="--c1:#a8c4d4;--c2:#86a8bd" href="https://maydly.github.io/note/07_장비비교자료/07_포토프린터_비교표_latest.html" title="포토프린터 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg></span><span class="nm">포토프린터</span></a>
+          <a class="nav" style="--c1:#b3cfd2;--c2:#90b3b8" href="https://maydly.github.io/note/07_장비비교자료/06_촬영지원장비_비교표_latest.html" title="촬영지원장비 비교표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-tripod"/></svg></span><span class="nm">촬영지원장비</span></a>
+        </div>
+      </div>
       <a class="nav" style="--c1:#a2cbc7;--c2:#7fb0ab" href="https://maydly.github.io/note/07_장비비교자료/09_보유장비현황_latest.html" title="보유장비 현황"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg></span><span class="nm">보유장비 현황</span></a>
       <a class="nav" style="--c1:#b0cad6;--c2:#8daec0" href="https://maydly.github.io/note/07_장비비교자료/10_구매계획리스트_latest.html" title="구매계획 리스트"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="nm">구매계획 리스트</span></a>
       <a class="nav" style="--c1:#d8cba8;--c2:#c2b184" href="https://maydly.github.io/note/07_장비비교자료/11_조명셋업짜기_latest.html" title="조명 셋업 — 고른 결정 수"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="nm">조명 셋업 짜기</span><span class="bdg soft" id="nv-light"></span></a>
@@ -1521,23 +1886,21 @@ html.ovopen,html.ovopen body{overflow:hidden}
       <a class="nav" style="--c1:#e0b9a0;--c2:#caa080" href="https://maydly.github.io/note/film/" title="빈티지 필름 — 재고"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg></span><span class="nm">빈티지 필름</span></a>
     </details>
 
-    <details class="grp" open><summary><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span>여행 · 지도<span class="n">4</span></summary>
-      <a class="nav" style="--c1:#a6c8e2;--c2:#80a9cf" href="https://maydly.github.io/note/travel/" title="여행지도 — 내 장소"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><span class="nm">여행지도</span></a>
+    <details class="grp" data-k="trip" style="--c1:#a9cbe6;--c2:#6f9fce"><summary><span class="tgi" aria-hidden="true"><svg class="ic"><use href="#i-pin"/></svg></span><span class="tgn">여행 · 지도</span><span class="tgb" aria-hidden="true"></span><span class="n">3</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
       <a class="nav" style="--c1:#a3bde0;--c2:#7f9ccc" href="https://maydly.github.io/gev/" title="신의눈 3D"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="nm">신의눈 3D</span></a>
       <a class="nav" style="--c1:#c9dcc0;--c2:#a6c49a" href="https://maydly.github.io/note/yearend-trip/" title="연말연시 일본 여행 — 12/29~1/6 숙소 고르기 · 경치·가게·교통 비교"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span><span class="nm">연말연시 일본 여행</span></a>
       <a class="nav" style="--c1:#c3d6b8;--c2:#9dbb8e" href="https://maydly.github.io/note/osaka/" title="일본 렌즈 직접구매 — 올드렌즈 28종 값표 · 지역별 중고점(도쿄·후쿠오카 등)"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg></span><span class="nm">일본 렌즈 직접구매</span></a>
     </details>
 
-    <details class="grp" open><summary><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span>점검 · 기록<span class="n">5</span></summary>
-      <a class="nav" style="--c1:#c3c4e4;--c2:#a9abd6" href="https://maydly.github.io/note/" title="note 아카이브 — 노트 수"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="nm">note 아카이브</span></a>
+    <details class="grp" data-k="check" style="--c1:#c6c6e8;--c2:#9798cf"><summary><span class="tgi" aria-hidden="true"><svg class="ic"><use href="#i-clipboard"/></svg></span><span class="tgn">점검 · 기록</span><span class="tgb" aria-hidden="true"></span><span class="n">4</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
       <a class="nav" style="--c1:#c8c2e2;--c2:#aaa1d2" href="https://maydly.github.io/note/03_AI에이전트운영체계/" title="AI 에이전트 운영체계"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="nm">AI 에이전트 운영체계</span></a>
       <a class="nav" style="--c1:#9ab5a8;--c2:#7a9e90" href="https://maydly.github.io/note/hub/governance/" title="거버넌스 — 주간 점검에서 확인할 것"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="nm">거버넌스</span><span class="bdg soft" id="nv-gov"></span></a>
       <a class="nav" style="--c1:#b7c9b0;--c2:#94ae8c" href="https://maydly.github.io/note/prep/" title="독립 준비 점검표"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="nm">독립 준비 점검표</span></a>
-      <a class="nav" style="--c1:#cfd8cc;--c2:#a9b9a4" href="https://maydly.github.io/note/office/" title="maydly 사무실 — 사무실 PC 현황판 · 지시 · 구글 로그인"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="nm">maydly 사무실</span></a>
+      <a class="nav" style="--c1:#d6c6ea;--c2:#b39dd6" href="https://maydly.github.io/note/picks/" title="모아 둔 것 다시 보기 — 보낸 릴스·스킬 · 하나씩 보고 응/아니"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg></span><span class="nm">모아 둔 것 다시 보기</span></a>
     </details>
 
-    <details class="grp" open><summary><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span>수빈<span class="n">7</span></summary>
-      <a class="nav" style="--c1:#bcd0ac;--c2:#a3bd90" href="https://maydly.github.io/note/subin/" title="수빈 앱(루틴)"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg></span><span class="nm">수빈 앱(루틴)</span></a>
+    <details class="grp" data-k="subin" style="--c1:#bfd9ab;--c2:#8fb574"><summary><span class="tgi" aria-hidden="true"><svg class="ic"><use href="#i-leaf"/></svg></span><span class="tgn">수빈</span><span class="tgb" aria-hidden="true"></span><span class="n">7</span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+      <a class="nav" style="--c1:#bcd0ac;--c2:#a3bd90" href="https://maydly.github.io/note/subin/" title="수빈 앱(루틴)"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg></span><span class="nm">수빈 앱</span></a>
       <a class="nav" style="--c1:#e6c9a8;--c2:#d4ad82" href="https://subin-routine.web.app/saju/" title="수빈 사주"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="nm">수빈 사주</span></a>
       <a class="nav" style="--c1:#bcd0ac;--c2:#a3bd90" href="https://maydly.github.io/subin-routine/" title="루틴앱 전용본"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><span class="nm">루틴앱 전용본</span></a>
       <a class="nav" style="--c1:#efc2b3;--c2:#dfa28f" href="https://maydly.github.io/note/games/" title="둘이 할 게임 — 2인 협동 · 1인 추리 129개"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg></span><span class="nm">둘이 할 게임</span></a>
@@ -1545,6 +1908,7 @@ html.ovopen,html.ovopen body{overflow:hidden}
       <a class="nav" style="--c1:#c6d3e8;--c2:#a3b5d6" href="https://maydly.github.io/note/pcbang/" title="둘이 갈 PC방 — 둘만의 방 · 주차 · 가격 비교 13곳"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="nm">둘이 갈 PC방</span></a>
       <a class="nav" style="--c1:#e3c7b0;--c2:#cfa88a" href="https://maydly.github.io/note/escape-dojang/" title="방탈출 도장깨기 — 전국 839곳 · 넷이 75분+ · 커플 둘이"><span class="e"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="nm">방탈출 도장깨기</span></a>
     </details>
+    <div class="sidefoot">묶음은 펼쳐지고, 이름은 새 탭에서 열려요</div>
   </aside>
 
   <!-- 본문 -->
@@ -1564,53 +1928,36 @@ html.ovopen,html.ovopen body{overflow:hidden}
     <section class="tabpane on" data-tab="today" id="pane-today" role="tabpanel" aria-labelledby="tab-today">
     <div class="tier"><span class="tchip" aria-hidden="true"><svg class="ic"><use href="#i-sun"/></svg></span><h2>오늘</h2><div class="ts">지금 판단해야 할 것</div></div>
 
-    <!-- 로그인 안내 — 로그아웃일 때만 한 장 (카드마다 «로그인 필요»를 반복하지 않게) -->
-    <div class="card logincard" id="loginCard" hidden>
-      <div class="lc-ic" aria-hidden="true"><svg class="lcclv" viewBox="0 0 40 40"><use href="#clvd"/></svg></div>
-      <div class="lc-tx"><div class="lc-t">구글 로그인하면 촬영 · 할 일 · 돈이 보여요</div>
-        <div class="lc-s">명진 · 수빈 계정만 읽을 수 있고, 홈은 읽기만 해요.</div></div>
-      <button type="button" class="lc-btn" id="loginCardBtn">구글 로그인</button>
-    </div>
-
-    <!-- 261116 12월 말 일본 여행(명진: 12/29~30쯤 일본 또 감 · 행선지 미정) — 일본 시간 2027-01-05까지 «오늘» 맨 위에(지나면 저절로 숨김). 출발일·귀국일·행선지 정해지면 여기 날짜만 고친다 -->
-    <div class="card" id="tripNext" hidden style="margin-bottom:14px">
-      <div class="ch"><div class="ct"><span class="cic" style="--c1:#c9dcc0;--c2:#a6c49a" aria-hidden="true"><svg class="ic"><use href="#i-bag"/></svg></span>12월 말 일본 여행<span class="cs" id="tripNextD" style="margin-left:6px"></span></div><a class="more" href="https://maydly.github.io/note/yearend-trip/">숙소 고르기 &rarr;</a></div>
-      <div class="cs" style="margin-top:2px">12/29 출발 · 1/6 귀국(8박) · 숙소 고르는 중 — 지역별 32곳(고른 집 16 · 지난 후보 8 · 새로 찾은 집 8) · 12/31 밤·공항 시간</div>
-      <div class="chips" style="margin-top:9px">
-        <a class="chip on" href="https://maydly.github.io/note/yearend-trip/" style="text-decoration:none">🏝️ 숙소 고르기</a><a class="chip on" href="https://maydly.github.io/note/osaka/" style="text-decoration:none">📷 일본 렌즈 직접구매</a><a class="chip on" href="https://maydly.github.io/note/travel/" style="text-decoration:none">🗺️ 여행지도</a><span class="chip">⚠️ 12/31~1/3 연말연시 · 가게 휴무·단축 많음</span>
+    <!-- 261226 운영-053 첫 화면 사진 = 브랜드 사이트 홈 머리 사진과 같은 자료 · 같은 고르기 · 같은 바꾸기(맨 아래 스크립트). 사진 파일은 여기 두지 않는다 -->
+    <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-ph"><a class="hp" data-k="hBig"></a><a class="hp" data-k="hA"></a><a class="hp" data-k="hB"></a></div>
+      <div class="hero-tx">
+        <div class="h-date" id="h-date"></div>
+        <div class="h-hi"><span id="h-greet">안녕하세요</span>, <span class="nb">명진님</span></div>
+        <a class="bf today" href="https://maydly.github.io/maydly-cal/admin.html" title="명진 캘린더 열기"><span class="bl">다음 촬영</span>
+          <span class="bv"><span id="b-next"><span class="sk">불러오는 중…</span></span><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></span>
+          <span class="bs"><span id="b-next-sub"><span class="sk">불러오는 중…</span></span></span></a>
       </div>
     </div>
-    <script>(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);var t=Date.UTC(p[0],p[1]-1,p[2]);if(t>Date.UTC(2027,0,5))return;var c=document.getElementById('tripNext');if(!c)return;c.hidden=false;var d=Math.round((Date.UTC(2026,11,29)-t)/864e5),D=document.getElementById('tripNextD');if(D)D.textContent=d>0?'D-'+d:(d>=-1?'출발':'여행 중');}catch(x){}})();</script>
 
-    <!-- 261009 오사카 10월 여행 — 일본 시간 10/9~10/18 동안만 «오늘» 맨 위에(지나면 저절로 숨김) -->
-    <div class="card" id="tripNow" hidden style="margin-bottom:14px">
-      <div class="ch"><div class="ct"><span class="cic" style="--c1:#c9dcc0;--c2:#a6c49a" aria-hidden="true"><svg class="ic"><use href="#i-bag"/></svg></span>오사카 10월 여행<span class="cs" id="tripNowD" style="margin-left:6px"></span></div><a class="more" href="https://maydly.github.io/note/osaka-trip/">열기 &rarr;</a></div>
-      <div class="chips" style="margin-top:6px">
-        <a class="chip on" id="tripNowDay" href="https://maydly.github.io/note/osaka-trip/?tab=day" style="text-decoration:none">🗓️ 날짜별</a><a class="chip on" href="https://maydly.github.io/note/osaka-trip/?tab=near" style="text-decoration:none">📍 가까운 곳 · 보는 방향</a><a class="chip on" href="https://maydly.github.io/note/osaka-trip/?tab=wx" style="text-decoration:none">☀️ 날씨</a>
-      </div>
-    </div>
-    <script>(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);var t=Date.UTC(p[0],p[1]-1,p[2]),s=Date.UTC(2026,9,9),e=Date.UTC(2026,9,18);if(t<s||t>e)return;var c=document.getElementById('tripNow');if(!c)return;c.hidden=false;var d=Math.round((Date.UTC(2026,9,12)-t)/864e5),D=document.getElementById('tripNowD');if(D)D.textContent=d>0?' · 출발까지 D-'+d:(t<=Date.UTC(2026,9,17)?' · 여행 중 · 오늘 '+p[1]+'/'+p[2]:'');var a=document.getElementById('tripNowDay');if(a&&d<=0&&t<=Date.UTC(2026,9,17))a.href='https://maydly.github.io/note/osaka-trip/?tab=day&open='+p[1]+'/'+p[2]}catch(e){}})();</script>
-
-    <!-- 브리핑 — 다음 촬영 · 지금 처리할 것(누르면 아래로 펼침) · 오늘 할 일 · 납품 마감 -->
     <div class="brief">
-      <a class="bf today" href="https://maydly.github.io/maydly-cal/admin.html"><div class="bl"><span class="bic" aria-hidden="true"><svg class="ic"><use href="#i-camera"/></svg></span>다음 촬영</div>
-        <div class="bv"><span id="b-next"><span class="sk">불러오는 중…</span></span></div>
-        <div class="bs"><span id="b-next-sub"><span class="sk">불러오는 중…</span></span></div></a>
       <button type="button" class="bf nowtile" id="now" aria-expanded="false" aria-controls="now-panel">
-        <span class="bl"><span class="bic" aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg></span>지금 처리할 것<span class="nowdot" id="now-dot" hidden title="기한이 지난 일이 있습니다"></span><span class="car" aria-hidden="true"><svg class="ic sm"><use href="#i-chev"/></svg></span></span>
-        <span class="bv"><span id="b-exc"><span class="sk">불러오는 중…</span></span></span>
-        <span class="bs nowtop" id="now-top"><span class="sk">불러오는 중…</span></span>
-        <span class="bs nowsum" id="now-sum"></span>
+        <span class="bhd"><span class="bic" aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg></span><span class="bl">지금 처리할 것<span class="nowdot" id="now-dot" hidden title="기한이 지난 일이 있습니다"></span></span>
+          <span class="bv"><span id="b-exc"><span class="sk">불러오는 중…</span></span></span><span class="car" aria-hidden="true"><svg class="ic sm"><use href="#i-chev"/></svg></span></span>
+        <span class="bsb" data-l="처리할 것"><span class="bs nowtop" id="now-top"><span class="sk">불러오는 중…</span></span>
+          <span class="bs nowsum" id="now-sum"></span></span>
       </button>
-      <a class="bf" id="bf-todo" href="https://maydly.github.io/note/myapp/?tab=today"><div class="bl"><span class="bic" aria-hidden="true"><svg class="ic"><use href="#i-check-sq"/></svg></span>오늘 할 일</div>
-        <div class="bv"><span id="b-todo"><span class="sk">불러오는 중…</span></span></div>
-        <div class="bs"><span id="b-todo-sub"><span class="sk">불러오는 중…</span></span></div></a>
-      <a class="bf" id="bf-dlv" href="https://maydly.github.io/maydly-cal/admin.html"><div class="bl"><span class="bic" aria-hidden="true"><svg class="ic"><use href="#i-image"/></svg></span>납품 마감</div>
-        <div class="bv"><span id="b-dlv"><span class="sk">불러오는 중…</span></span></div>
-        <div class="bs"><span id="b-dlv-sub"><span class="sk">불러오는 중…</span></span></div></a>
+      <a class="bf" id="bf-todo" href="https://maydly.github.io/note/myapp/?tab=today">
+        <span class="bhd"><span class="bic" aria-hidden="true"><svg class="ic"><use href="#i-check-sq"/></svg></span><span class="bl">오늘 할 일</span>
+          <span class="bv"><span id="b-todo"><span class="sk">불러오는 중…</span></span></span></span>
+        <span class="bsb" data-l="할 일"><span class="bs"><span id="b-todo-sub"><span class="sk">불러오는 중…</span></span></span></span></a>
+      <a class="bf" id="bf-dlv" href="https://maydly.github.io/maydly-cal/admin.html">
+        <span class="bhd"><span class="bic" aria-hidden="true"><svg class="ic"><use href="#i-image"/></svg></span><span class="bl">납품 마감</span>
+          <span class="bv"><span id="b-dlv"><span class="sk">불러오는 중…</span></span></span></span>
+        <span class="bsb" data-l="납품"><span class="bs"><span id="b-dlv-sub"><span class="sk">불러오는 중…</span></span></span></span></a>
     </div>
 
-    <!-- 지금 처리할 것 — 기본 접힘. 위 카드를 누르면 펼친다(주소 #now 로도) -->
     <div class="card nowpanel" id="now-panel" role="region" aria-label="지금 처리할 것" hidden>
       <div class="nowbody" id="now-body">
         <div id="now-miss"></div>
@@ -1624,9 +1971,43 @@ html.ovopen,html.ovopen body{overflow:hidden}
           <div id="now-d7"><div class="skel"><i></i><i></i><span class="sr">불러오는 중…</span></div></div></div>
         <div class="nowgrp"><div class="nowlb w"><i></i>기한 없는 확인<span class="c" id="now-w-n"></span></div>
           <div id="now-w"><div class="skel"><i></i><i></i><span class="sr">불러오는 중…</span></div></div></div>
-        <div class="nowleg">보정본 전달 · 의상 확인 · 명진앱 할 일 — 기한 7일 전부터 «주의», 3일 전부터 «긴급», 지나면 «지남»으로 올라와요.</div>
+        <div class="nowleg">보정본 전달 · 의상 확인 · 명진앱 할 일 — 기한 7일 전부터 ‘주의’, 3일 전부터 ‘긴급’, 지나면 ‘지남’으로 올라와요.</div>
       </div>
     </div>
+
+    <div class="card logincard" id="loginCard" hidden>
+      <div class="lc-ic" aria-hidden="true"><svg class="lcclv" viewBox="0 0 40 40"><use href="#clvd"/></svg></div>
+      <div class="lc-tx"><div class="lc-t">구글 로그인하면 촬영 · 할 일 · 돈이 보여요</div>
+        <div class="lc-s">명진 · 수빈 계정만 읽을 수 있고, 홈은 읽기만 해요.</div></div>
+      <button type="button" class="lc-btn" id="loginCardBtn">구글 로그인</button>
+    </div>
+
+    <!-- 로그인 안내 — 로그아웃일 때만 한 장 (카드마다 «로그인 필요»를 반복하지 않게) -->
+    
+
+    <!-- 261116 12월 말 일본 여행(명진: 12/29~30쯤 일본 또 감 · 행선지 미정) — 일본 시간 2027-01-05까지 «오늘» 맨 위에(지나면 저절로 숨김). 출발일·귀국일·행선지 정해지면 여기 날짜만 고친다 -->
+    <div class="card trip" id="tripNext" hidden>
+      <span class="trip-d" id="tripNextD"></span>
+      <div class="trip-t"><span class="trip-n">12월 말 일본 여행</span><a class="more" href="https://maydly.github.io/note/yearend-trip/">숙소 고르기 &rarr;</a></div>
+      <div class="trip-c"><a class="chip on" href="https://maydly.github.io/note/yearend-trip/">🏝️ 숙소 고르기</a><a class="chip on" href="https://maydly.github.io/note/osaka/">📷 일본 렌즈 직접구매</a><a class="chip on" href="https://maydly.github.io/note/travel/">🗺️ 여행지도</a></div>
+      <div class="trip-s"><span>12/29 출발 · 1/6 귀국(8박) · 숙소 고르는 중 — 지역별 32곳(고른 집 16 · 지난 후보 8 · 새로 찾은 집 8) · 12/31 밤·공항 시간</span><span class="trip-w">⚠️ 12/31~1/3 연말연시 · 가게 휴무·단축 많음</span></div>
+    </div>
+    <script>(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);var t=Date.UTC(p[0],p[1]-1,p[2]);if(t>Date.UTC(2027,0,5))return;var c=document.getElementById('tripNext');if(!c)return;c.hidden=false;var d=Math.round((Date.UTC(2026,11,29)-t)/864e5),D=document.getElementById('tripNextD');if(D)D.textContent=d>0?'D-'+d:(d>=-1?'출발':'여행 중');}catch(x){}})();</script>
+
+    <!-- 261009 오사카 10월 여행 — 일본 시간 10/9~10/18 동안만 «오늘» 맨 위에(지나면 저절로 숨김) -->
+    <div class="card tripnow" id="tripNow" hidden>
+      <div class="ch"><div class="ct"><span class="cic" style="--c1:#c9dcc0;--c2:#a6c49a" aria-hidden="true"><svg class="ic"><use href="#i-bag"/></svg></span>오사카 10월 여행<span class="cs" id="tripNowD" style="margin-left:6px"></span></div><a class="more" href="https://maydly.github.io/note/osaka-trip/">열기 &rarr;</a></div>
+      <div class="chips" style="margin-top:6px">
+        <a class="chip on" id="tripNowDay" href="https://maydly.github.io/note/osaka-trip/?tab=day" style="text-decoration:none">🗓️ 날짜별</a><a class="chip on" href="https://maydly.github.io/note/osaka-trip/?tab=near" style="text-decoration:none">📍 가까운 곳 · 보는 방향</a><a class="chip on" href="https://maydly.github.io/note/osaka-trip/?tab=wx" style="text-decoration:none">☀️ 날씨</a>
+      </div>
+    </div>
+    <script>(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);var t=Date.UTC(p[0],p[1]-1,p[2]),s=Date.UTC(2026,9,9),e=Date.UTC(2026,9,18);if(t<s||t>e)return;var c=document.getElementById('tripNow');if(!c)return;c.hidden=false;var d=Math.round((Date.UTC(2026,9,12)-t)/864e5),D=document.getElementById('tripNowD');if(D)D.textContent=d>0?' · 출발까지 D-'+d:(t<=Date.UTC(2026,9,17)?' · 여행 중 · 오늘 '+p[1]+'/'+p[2]:'');var a=document.getElementById('tripNowDay');if(a&&d<=0&&t<=Date.UTC(2026,9,17))a.href='https://maydly.github.io/note/osaka-trip/?tab=day&open='+p[1]+'/'+p[2]}catch(e){}})();</script>
+
+    <!-- 브리핑 — 다음 촬영 · 지금 처리할 것(누르면 아래로 펼침) · 오늘 할 일 · 납품 마감 -->
+    
+
+    <!-- 지금 처리할 것 — 기본 접힘. 위 카드를 누르면 펼친다(주소 #now 로도) -->
+    
 
     <!-- 일정 + 진행 상황 -->
     <div class="grid2">
@@ -1641,14 +2022,13 @@ html.ovopen,html.ovopen body{overflow:hidden}
           <div class="gbar"><i id="g-todo-bar" style="width:0%"></i></div></div>
         <div class="goal" title="일요일~토요일 · 목표 10명"><div class="gl"><div class="gn">이번 주 촬영</div><div class="gv"><span id="g-week">—</span></div></div>
           <div class="gbar"><i id="g-week-bar" style="width:0%"></i></div></div>
-        <div class="goal" title="캘린더에 적힌 촬영 금액 기준 · 목표 320만"><div class="gl"><div class="gn">이번 달 수입</div><div class="gv"><span id="g-month" class="mask">—</span></div></div>
-          <div class="gbar"><i id="g-month-bar" style="width:0%"></i></div></div>
+        <div class="goal" title="캘린더에 적힌 촬영 금액 기준 · 목표 320만"><div class="gl"><div class="gn">이번 달 예상 수입</div><div class="gv"><span id="g-month" class="mask">—</span></div></div>
+          <div class="gbar"><i id="g-month-bar" style="width:0%"></i></div><div class="gnote">캘린더에 적힌 촬영 금액 기준</div></div>
         <div class="w7wrap">
           <div class="w7h">앞으로 7일</div>
           <div class="w7" id="w7"></div>
           <div class="w7n">
-            <span id="w7-note">로그인하면 예약이 표시됩니다.</span><br>
-            <span class="w7k"><i class="k-shoot"></i>촬영</span> <span class="w7k"><i class="k-due"></i>보정본 전달 기한</span>
+            <span id="w7-note">로그인하면 예약이 표시됩니다.</span>
           </div>
         </div>
       </div>
@@ -1683,7 +2063,7 @@ html.ovopen,html.ovopen body{overflow:hidden}
           <div class="gbar"><i id="g-light-bar" style="width:0%"></i></div>
         </div>
         <div class="goal">
-          <div class="gl" title="캘린더에 적힌 촬영 금액 기준 · 목표 320만"><div class="gn">이번 달 수입</div><div class="gv"><span id="g-month2" class="mask">—</span></div></div>
+          <div class="gl" title="캘린더에 적힌 촬영 금액 기준 · 목표 320만"><div class="gn">이번 달 예상 수입</div><div class="gv"><span id="g-month2" class="mask">—</span></div></div>
           <div class="gbar"><i id="g-month2-bar" style="width:0%"></i></div>
         </div>
         <div class="goal">
@@ -1741,6 +2121,11 @@ html.ovopen,html.ovopen body{overflow:hidden}
         <div class="srcnote" id="dn-note">분류는 명진앱 가계부 기준 · 이체·충전은 지출에서 뺍니다</div>
       </div>
     </div>
+    <!-- 운영-053 (261226) 그래프 밑 달마다 숫자 — 그래프 금액은 마우스를 올려야만 보여서 숫자 표로(명진노트: 숫자는 숫자로) -->
+    <div class="card lctblcard" style="margin-bottom:14px">
+      <div class="ch"><div class="ct"><span class="cic" style="--c1:#a8d3a0;--c2:#7fb877" aria-hidden="true"><svg class="ic"><use href="#i-list"/></svg></span>달마다 숫자</div><div class="cs">수입 · 지출 그래프와 같은 값</div></div>
+      <div class="lctbl" id="lc-tbl"></div>
+    </div>
     <div class="grid3">
       <div class="card">
         <div class="ch"><div class="ct"><span class="cic" style="--c1:#e6c9a8;--c2:#d4ad82" aria-hidden="true"><svg class="ic"><use href="#i-tag"/></svg></span>미분류 내역</div><a class="more" href="https://maydly.github.io/note/myapp/?tab=money">가계부에서 보기 &rarr;</a></div>
@@ -1784,7 +2169,7 @@ html.ovopen,html.ovopen body{overflow:hidden}
         </div>
         <div style="margin-top:12px" class="chips">
           <span class="chip on">시안 4종 · 68컷</span>
-          <a class="chip" href="https://maydly.github.io/note/hub/설문데이터/#views">시안 읽힘(어디까지 봤나) &rarr;</a>
+          <a class="chip" href="https://maydly.github.io/note/hub/설문데이터/#views">시안 읽힘(어디까지 봤나)</a>
         </div>
         <div class="srcnote">시안을 «보낸» 기록은 저장하는 앱이 없어 발송 횟수는 데이터 없음으로 둡니다. 썸네일은 시안마다 표지 1장(240px)만 따로 만들어 씁니다.</div>
       </div>
@@ -1952,9 +2337,11 @@ html.ovopen,html.ovopen body{overflow:hidden}
     <!-- ══════ 여행 · 지도 ══════ -->
     <div class="sechd"><h2>여행 &middot; 지도</h2><div class="sn">12월 일본 여행 &middot; 내 장소 &middot; 촬영지 &middot; 3D</div></div>
     <!-- 261116 12월 말 일본 여행 — «여행·지도» 맨 위(행선지 정해지면 이 카드에 그 지역을 채운다) -->
-    <div class="card" style="margin-bottom:14px">
+    <div class="card" id="libTrip" style="margin-bottom:14px">
       <div class="ch"><div class="ct"><span class="cic" style="--c1:#c9dcc0;--c2:#a6c49a" aria-hidden="true"><svg class="ic"><use href="#i-bag"/></svg></span>12월 말 일본 여행<span class="cs" style="margin-left:6px">12/29~30 출발 예정</span></div></div>
         <div class="lst">
+          <a class="li" href="https://maydly.github.io/note/yearend-trip/" style="text-decoration:none;color:inherit"><div class="ii"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></div><div class="bd2"><div class="lb1">숙소 고르기</div>
+            <div class="lb2">연말연시 일본 여행 · 숙소 · 경치·가게·교통 비교</div></div><div class="rt">열기 &rarr;</div></a>
           <a class="li" href="https://maydly.github.io/note/osaka/" style="text-decoration:none;color:inherit"><div class="ii"><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg></div><div class="bd2"><div class="lb1">일본 렌즈 직접구매</div>
             <div class="lb2">지역별 중고점(우선 · 경로상) · 렌즈 28종 값표 · 11월부터 바뀐 면세</div></div><div class="rt">열기 &rarr;</div></a>
           <a class="li" href="https://maydly.github.io/note/travel/" style="text-decoration:none;color:inherit"><div class="ii"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></div><div class="bd2"><div class="lb1">여행지도</div>
@@ -2030,11 +2417,11 @@ html.ovopen,html.ovopen body{overflow:hidden}
           <div class="nr2">알림 스크립트를 설치해 두었다면 보정본 전달·의상 확인 기한 <b>7일 전 · 3일 전 오전 9시</b>에 폰으로 알림이 와요. 기한 당일·지난 첫날엔 요약 메일도 한 통. 매일 아침 8시에 명진 캘린더를 읽기만 해서 채워요.</div>
           <details class="nset"><summary><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg>아이폰에서 받으려면</summary>
             <ol>
-              <li>PC에서 알림 스크립트를 한 번 설치해요(약 3분). 안내는 PC 작업 폴더 <b>운영-018 › 1-2_기한알림_구글캘린더</b>의 «maydly_기한알림_구글캘린더_설치안내» 문서예요. 이미 했다면 건너뛰기.</li>
+              <li>PC에서 알림 스크립트를 한 번 설치해요(약 3분). 안내는 PC 작업 폴더 <b>운영-018 › 1-2_기한알림_구글캘린더</b>의 ‘maydly_기한알림_구글캘린더_설치안내’ 문서예요. 이미 했다면 건너뛰기.</li>
               <li>App Store에서 <b>Google Calendar</b> 앱을 받고 bucket0825 계정으로 로그인.</li>
               <li>아이폰 <b>설정 › 알림 › Google Calendar</b> — 알림 허용 · 잠금 화면 · 배너 · 소리 켜기.</li>
               <li>구글 캘린더 앱 왼쪽 위 메뉴(≡)에서 <b>「maydly 알림」</b> 체크를 켠 채로 두기.</li>
-              <li>일정 하나를 눌러 알림에 «7일 전 오전 9:00 · 3일 전 오전 9:00»이 있는지 확인.</li>
+              <li>일정 하나를 눌러 알림에 ‘7일 전 오전 9:00 · 3일 전 오전 9:00’이 있는지 확인.</li>
               <li>아이폰 기본 캘린더에도 구글 계정이 연결돼 있으면 <b>설정 › 알림 › 캘린더</b>를 꺼서 두 번 오지 않게.</li>
             </ol>
             <div class="nr2">안 오면 집중 모드의 허용 앱 · 예약된 요약 · 백그라운드 앱 새로 고침을 확인해 보세요.</div>
@@ -2049,7 +2436,7 @@ html.ovopen,html.ovopen body{overflow:hidden}
       <div class="nrow">
         <span class="nri" style="--c1:#a8d3a0;--c2:#7fb877" aria-hidden="true"><svg class="ic"><use href="#i-zap"/></svg></span>
         <div class="nrb"><div class="nr1">앱 안 단계 알림 <span class="nst">「지금 처리할 것」</span></div>
-          <div class="nr2">기한 7일 전 «주의» → 3일 전 «긴급» → 지나면 «지남»으로 올라와요. 오늘 탭 숫자 · 목차 배지 · 아이콘 숫자가 같은 기준(지남 + 긴급)이에요.</div></div>
+          <div class="nr2">기한 7일 전 ‘주의’ → 3일 전 ‘긴급’ → 지나면 ‘지남’으로 올라와요. 오늘 탭 숫자 · 목차 배지 · 아이콘 숫자가 같은 기준(지남 + 긴급)이에요.</div></div>
       </div>
     </div>
 
@@ -2062,6 +2449,7 @@ html.ovopen,html.ovopen body{overflow:hidden}
                 <div class="srcnote">수빈 앱의 «매일» 목표 기준 · 주는 월요일부터 · 연속 일수는 수빈 앱에 없는 개념이라 표시하지 않습니다.</div>
       </div>
 
+    <div class="grid2 gamesrow"><!-- 운영-053 게임 두 장 나란히 -->
     <!-- v2.5 독바 동기화 — 둘이 할 게임(note/games/ 내용 기준 · 찜 수는 이 기기 기록을 읽기만) -->
     <div class="card gamescard" style="margin-bottom:14px">
       <div class="ch"><div class="ct"><span class="cic" style="--c1:#efc2b3;--c2:#dfa28f" aria-hidden="true"><svg class="ic"><use href="#i-gamepad"/></svg></span>둘이 할 게임 <span class="cs" style="margin-left:6px">129개</span></div><a class="more" href="https://maydly.github.io/note/games/">게임 고르기 &rarr;</a></div>
@@ -2070,12 +2458,12 @@ html.ovopen,html.ovopen body{overflow:hidden}
         <a class="osk" href="https://maydly.github.io/note/games/"><b>27</b><span>1인 추리</span></a>
         <a class="osk" href="https://maydly.github.io/note/games/"><b id="gm-heart">—</b><span>♡ 찜 · 이 기기</span></a>
       </div>
-      <div class="cb2 osline">잇 테이크 투 · 피크가 재밌었던 취향으로 «먼저 해볼 10개» · 추리는 오리 탐정 → 골든 아이돌 → 오브라 딘 순서 · 스팀 공식 데이터(9/28) 기준</div>
+      <div class="cb2 osline">잇 테이크 투 · 피크가 재밌었던 취향으로 ‘먼저 해볼 10개’ · 추리는 오리 탐정 → 골든 아이돌 → 오브라 딘 순서 · 스팀 공식 데이터(9/28) 기준</div>
     </div>
     <!-- 261103 넷이 할 게임(note/games4/) — 🔥하자 수·받은 친구 선택 수는 이 기기 기록을 읽기만 -->
     <div class="card gamescard" style="margin-bottom:14px">
       <div class="ch"><div class="ct"><span class="cic" style="--c1:#c9d6ee;--c2:#a7b9df" aria-hidden="true"><svg class="ic"><use href="#i-gamepad"/></svg></span>넷이 할 게임 <span class="cs" style="margin-left:6px">75개</span></div><a class="more" href="https://maydly.github.io/note/games4/">같이 고르기 &rarr;</a></div>
-      <div class="oskpi gk">
+      <div class="oskpi gk gk4">
         <a class="osk" href="https://maydly.github.io/note/games4/"><b>75</b><span>4인 PC 게임</span></a>
         <a class="osk" href="https://maydly.github.io/note/games4/"><b id="g4-yes">—</b><span>🔥 내 하자 · 이 기기</span></a>
         <a class="osk" href="https://maydly.github.io/note/games4/"><b id="g4-ppl">—</b><span>받은 친구 선택</span></a>
@@ -2083,6 +2471,7 @@ html.ovopen,html.ovopen body{overflow:hidden}
       <div class="cb2 osline">친구들이 하고 싶다는 휴머니츠 · 디재스터 크루(출시 예정) · 하자·괜춘·빼자로 넷이 다듬기 · 스팀 공식 데이터(11/3) 기준</div>
     </div>
 
+    </div>
     <div class="sechd" id="system"><h2>점검</h2><div class="sn">주간 · 격주 · 4주 점검 · 재고</div></div>
     <div class="card">
       <div class="ch"><div class="ct"><span class="cic" style="--c1:#9ab5a8;--c2:#7a9e90" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>점검 · 재고</div><a class="more" href="https://maydly.github.io/note/hub/governance/">거버넌스 →</a></div>
@@ -2269,6 +2658,19 @@ function chip(idx, state, text) {
 
 // 목록 한 줄 (지금 처리할 것) — st: 알림 단계(over·d3·d7) · d: D-n 배지 · dt: 배지 설명
 // 오른쪽은 [배지 | 라벨] 두 칸 격자 — 배지가 없는 줄도 빈 자리를 둬서 세로줄이 맞는다
+// 운영-053 (261226) 지금 처리할 것 줄 부제 — 보낼 날 · 고객 기한을 함께. 폰(≤600px)은 짧은 말·요일 없이, 덩어리마다 줄이 갈리지 않게
+function dueLine(a) {
+  const dd = (k, v) => `<span class="nw">${k} ${esc(v)}</span>`, bb = (k, v) => `<span class="nw"><b>${k} ${esc(v)}</b></span>`;   // bb = D+n 배지가 세는 날짜
+  const mk2 = (L, W) => [dd(L[0], md(a.e.date))].concat(
+    a.plan ? [bb(L[1], W(a.due))].concat(a.orig ? [dd(L[2], W(a.orig))] : [])
+    : a.kind === 'rush' ? [bb(L[3], W(a.due))]
+    : a.early && a.cust ? [bb(L[4], W(a.due)), dd(L[5], W(a.cust))]
+    : [bb(L[6], W(a.due))]).join(' · ');
+  return `<span class="n2l">${mk2(['촬영', '내 계획', '원래 기한', '약속', '보낼 날', '고객 기한', '기한'], mdw)}</span>`
+       + `<span class="n2s">${mk2(['촬영', '계획', '원래', '약속', '보낼', '고객', '기한'], md)}</span>`;
+}
+// 납품 마감 큰 숫자가 무엇을 센 것인지 — o: 지난 것 · d: 3일 안
+function dlvWhat(o, d) { const t = [o ? '지난 것' : '', d ? '3일 안' : ''].filter(Boolean).join(' + '); return t ? ` <small class="bvs">${t}</small>` : ''; }
 function nowItem(o) {
   return `<a class="nowit${o.st ? ' s-' + o.st : ''}${o.u ? ' u' : ''}" href="${esc(o.href || '#')}"><div class="ni">${o.ic}</div><div class="nb">`
        + `<div class="n1">${o.n1}</div><div class="n2">${o.n2 || ''}</div></div>`
@@ -2315,7 +2717,7 @@ function paintNowSum(o, msg) {
   // 일부만 읽었으면 «이상» — 빠진 쪽에 급한 일이 더 있을 수 있다
   set('b-exc', hot ? `${hot}건${miss.length ? ' 이상' : ''}` : (miss.length ? dash : '0건'));
   const top = o.top;
-  const total = o.over + urgent + o.d7;
+  const total = hot || o.d7;                   // 운영-053 큰 숫자와 같은 기준(맨 위 1건 + 외 N건 = 큰 숫자). 급한 게 없을 때만 주의(7일)로 센다
   put('now-top', top
     ? `<span class="dbg lv-${top.st}">${esc(top.d)}</span>${top.t}${total > 1 ? ` <span class="rest">· 외 ${total - 1}건</span>` : ''}`
     : `<span class="it">${miss.length ? '확인된 것 중에는 없음' : '처리할 일 없음'}</span>`);
@@ -2344,21 +2746,24 @@ function paintDate() {
 
 // ══ 앞으로 7일 ══ — 초록 = 촬영(관리자 대시보드와 같은 기준), 빨강 = 그날이 기한인 보정본 전달(기본·구매분)
 function paintWeek(evs, alerts) {
+  // 운영-053 (261226) 점 → 숫자 — «촬영 N» · «보낼 N»(그날이 보낼 날인 보정본) · «휴무». 0이면 비운다(명진노트: 숫자는 숫자로). 칸 바탕색은 그대로
   const box = $('w7'); if (!box) return;
   const base = new Date(); base.setHours(0, 0, 0, 0);
   let html = '';
   for (let i = 0; i < 7; i++) {
     const d = new Date(base); d.setDate(base.getDate() + i);
-    const iso = D.fd(d);
+    const iso = D.fd(d), d0 = d.getTime(), d1 = d0 + 864e5;
     const shoots = evs ? evs.filter((e) => D.isShootEv(e) && e.date === iso) : [];
     const dues = alerts ? alerts.filter((a) => (a.kind === 'basic' || a.kind === 'buy') && a.due === iso) : [];
-    // 오늘 칸은 배경이 초록(#4f9a6a)이라 초록 점이 안 보인다 → 오늘만 흰 점(글자색과 같게)
-    const dots = shoots.slice(0, 3).map(() => `<i style="background:${i === 0 ? '#fff' : '#4f9a6a'}"></i>`).join('')
-               + dues.slice(0, 2).map(() => '<i style="background:#d9973f"></i>').join('');
+    // 휴무 — 여러 날 휴무(예: 12/30부터 10일)도 그 기간 칸마다(일정 칸과 같은 겹침 기준)
+    const rest = evs ? evs.some((e) => e.status !== 'cancel' && e.label === 'rest' && D.parseDS(e.date).getTime() < d1 && D.evEndMs(e) > d0) : false;
     const cls = 'd7' + (i === 0 ? ' today' : '') + (shoots.length >= 2 ? ' busy' : '');
-    const tip = evs ? `촬영 ${shoots.length}건 · 전달 기한 ${dues.length}건` : '';
+    const tip = evs ? `촬영 ${shoots.length}건 · 보정본 보낼 것 ${dues.length}건${rest ? ' · 휴무' : ''}` : '';
+    const lines = (shoots.length ? `<div class="wn ws">촬영 ${shoots.length}</div>` : '')
+                + (dues.length ? `<div class="wn wd">보낼 ${dues.length}</div>` : '')
+                + (rest && !shoots.length ? '<div class="wn wr">휴무</div>' : '');
     html += `<div class="${cls}" title="${esc(tip)}"><div class="dw">${WD[d.getDay()]}</div>`
-          + `<div class="dd">${d.getDate()}</div><div class="dm">${dots}</div></div>`;
+          + `<div class="dd">${d.getDate()}</div><div class="dm">${lines}</div></div>`;
   }
   box.innerHTML = html;
 }
@@ -2539,12 +2944,13 @@ async function paintLocal() {
 
 // ══ 정적 자료 — 거버넌스 · note ══
 const GOV_DOT = { warn: '#e0a54a', ok: '#7fb877', err: '#e7605a', fail: '#e7605a' };
+const GOV_TXT = { warn: '점검 필요', ok: '정상', err: '문제', fail: '문제' };   // 운영-053 점 색만으론 뜻이 안 보여 글자로
 async function paintStatic() {
   const np = D.noteArchive(), g = await D.governance();
   const tidy = (s) => { const m = /위반\s*(\d+)\s*건/.exec(s || ''); return m ? `확인할 것 ${m[1]}건` : String(s || '').trim(); };
   const row = (x, id, dateId, dotId) => {
     set(id, x ? ('· ' + (tidy(x.summary) || '기록 없음')) : '· 불러오지 못함');
-    set(dateId, x ? md(x.date) : dash);
+    put(dateId, x ? esc(md(x.date)) + (GOV_TXT[x.status] ? `<span class="gst"><span class="gsep"> · </span>${GOV_TXT[x.status]}</span>` : '') : dash);   // 운영-053
     const dt = $(dotId); if (dt) dt.style.background = x ? (GOV_DOT[x.status] || '#c3cebf') : '#c3cebf';
   };
   if (g) {
@@ -2614,6 +3020,7 @@ function paintLoggedOut() {
   paintLineChart(undefined);
   set('m-month', '이번 달');
   set('m-note', '이름·금액이 확실히 안 맞으면 자동 확정하지 않고 대조 필요로 둡니다');
+  { const g = $('m-unconf') && $('m-unconf').closest('.goal'); if (g) { g.classList.remove('nodata'); const gn = g.querySelector('.gn'); if (gn) gn.textContent = '입금 미확인'; } }   // 운영-053
   // 로그인 중에 채워지는 설명줄도 처음 문구로 되돌린다(구매 합계·입금 건수가 남지 않게)
   set('dn-note', '분류는 명진앱 가계부 기준 · 이체·충전은 지출에서 뺍니다');
   set('cm-note', '명진앱 「캘린더와 대조」와 같은 기준 — 입금자 이름과 같은 예약이 앞뒤 60일 안에 있는지');
@@ -2759,6 +3166,37 @@ function paintLineChart(led, evs) {
   const exLeg = $('lc-exp'); if (exLeg) exLeg.style.opacity = evs === null ? '.45' : '';   // 캘린더를 못 불러오면 «예상» 범례만 흐리게 (261120)
   const ln = $('lc-note'); if (ln) ln.classList.remove('mask');   // 가림은 금액 span 에만 (261120)
   // 금액 말풍선이 읽을 값 — 그래프를 다시 그리면(로그인 뒤 데이터 도착 등) 열려 있던 달을 새 값으로 다시 띄운다
+  // 운영-053 (261226) 그래프 밑 달마다 숫자 — 그래프에서 읽기 어려운 금액을 숫자로(명진노트: 숫자는 숫자로 · 표 칸). 빈 달·못 읽은 값은 «—»
+  { const tb = $('lc-tbl');
+    if (tb) {
+      const card = tb.closest('.card'); if (card) card.style.display = hasData ? '' : 'none';
+      if (!hasData) tb.innerHTML = '';
+      else {
+        const ledOk = Array.isArray(led);
+        const mw = (v) => v == null ? '—' : `<span class="mask">${esc(D.manwon(v))}</span>`;
+        const ex = (m) => mw(m.exp) + (m.expPend ? `<small>금액 미입력 ${m.expPend}건</small>` : '');
+        const inc = (m) => mw(m.in) + (m.cut ? `<small>${m.month}/${m.cut}까지</small>` : '');
+        const hasPrev = !!(prev && prev.some((m) => m.in != null));
+        const ly = (i) => (hasPrev && prev[i] ? mw(prev[i].in) : '—');
+        const L = months.length - 1, cur = (i) => (i === L ? ' class="cur"' : '');
+        const hz = `<table class="lctbl-h"><thead><tr><th></th>${months.map((m, i) => `<th${cur(i)}>${m.month}월</th>`).join('')}</tr></thead><tbody>`
+          + `<tr><th>예상(캘린더)</th>${months.map((m, i) => `<td${cur(i)}>${ex(m)}</td>`).join('')}</tr>`
+          + `<tr><th>수입(가계부)</th>${months.map((m, i) => `<td${cur(i)}>${inc(m)}</td>`).join('')}</tr>`
+          + `<tr><th>지출</th>${months.map((m, i) => `<td${cur(i)}>${mw(m.out)}</td>`).join('')}</tr>`
+          + `<tr><th>작년 수입</th>${months.map((m, i) => `<td${cur(i)}>${ly(i)}</td>`).join('')}</tr></tbody></table>`;
+        const vt = '<table class="lctbl-v"><thead><tr><th></th><th>예상</th><th>수입</th><th>지출</th><th>작년</th></tr></thead><tbody>'
+          + months.map((m, i) => `<tr${cur(i)}><th>${m.month}월</th><td>${ex(m)}</td><td>${inc(m)}</td><td>${mw(m.out)}</td><td>${ly(i)}</td></tr>`).reverse().join('')
+          + '</tbody></table>';
+        // 빈칸이 «적힌 게 없음»인지 «못 불러옴»인지 한 줄로(코덱스 비평)
+        const cap = [];
+        if (evs === null) cap.push('캘린더를 불러오지 못해 예상 칸이 비어 있어요');
+        if (led === null) cap.push('가계부를 불러오지 못해 수입 · 지출 · 작년 수입 칸이 비어 있어요');
+        else if (ledOk && months.some((m) => m.in == null)) cap.push('— 는 가계부에 적힌 내역이 없는 달');
+        if (ledOk && !hasPrev) cap.push('작년 같은 달 기록 없음');
+        tb.innerHTML = hz + vt + (cap.length ? `<p class="lcnone">${cap.map(esc).join(' · ')}</p>` : '');
+      }
+    }
+  }
   lcState = { has: hasData, months, prev, X, Y, lySame, curSame, day: cutDay, cutLbl, led: Array.isArray(led) };
   svg.setAttribute('tabindex', hasData ? '0' : '-1');
   svg.setAttribute('aria-label', hasData ? '최근 6개월 수입과 지출, 작년 같은 달 수입. 화살표 키로 달별 금액 보기' : '최근 6개월 수입과 지출, 작년 같은 달 수입');
@@ -3225,6 +3663,7 @@ async function paintCloudRun() {
   const ns = evs ? safeCalc('다음 촬영', () => D.nextShoot(evs, now), null) : null;
   const lg = led ? safeCalc('이번 달 가계부', () => D.ledgerThisMonth(led, mk), null) : null;
   const match = (led && evs) ? safeCalc('입금 대조', () => D.matchLedgerCal(led, evs, alias || {}), null) : null;
+  const uncM = led ? safeCalc('이번 달 미분류', () => D.unclassifiedList(led).filter((t) => String(t.date).slice(0, 7) === mk).length, null) : null;   // 운영-053 질문 6
   const inMonth = (x) => String(x.t.date).slice(0, 7) === mk;
   const noshOf = (e) => { if (!nosh || !e) return null; const k = D.personKey(e.client); return Object.prototype.hasOwnProperty.call(nosh, k) ? nosh[k] : null; };
 
@@ -3250,9 +3689,9 @@ async function paintCloudRun() {
     set('ap-cal', evs ? (calOver + calD3 ? `지남·긴급 ${calOver + calD3}건` + (dl && dl.length ? ` · 전달 대기 ${dl.length}건` : '') : (dl && dl.length ? `전달 대기 ${dl.length}건` : '급한 일 없음')) : '예약 · 보정본 기한');
   }
   badge('nv-todo', tod ? tod.todayLeft : '');
-  badge('nv-unc', lg ? lg.unclassified : '');
+  badge('nv-unc', uncM || '');   // 운영-053 질문 6
   badge('nv-buy', by ? by.count : '');
-  set('ap-my', [tod ? `오늘 할 일 ${tod.todayLeft}건` : '', lg && lg.unclassified ? `분류할 내역 ${lg.unclassified}건` : ''].filter(Boolean).join(' · ') || '할 일 · 가계부 · 구매 · 보유 장비');
+  set('ap-my', [tod ? `오늘 할 일 ${tod.todayLeft}건` : '', uncM ? `이번 달 분류할 내역 ${uncM}건` : ''].filter(Boolean).join(' · ') || '할 일 · 가계부 · 구매 · 보유 장비');
   set('ap-inq', iq ? `문의 기록 ${iq.total}건` : '문의 기록');
 
   } catch (e) { secFail('날짜줄·목차 배지', [], e, []); }
@@ -3260,9 +3699,12 @@ async function paintCloudRun() {
   // ── 브리핑 · 다음 촬영 (노쇼 이력은 여기에만 글자로 적는다 — 다른 곳은 작은 경고 아이콘)
   level('bf-dlv', null);
   if (!evs) { set('b-next', dash); set('b-next-sub', '캘린더를 불러오지 못했습니다'); }
-  else if (!ns.next) { set('b-next', '예정 촬영 없음'); set('b-next-sub', '앞으로 14일 안에 촬영 일정이 없습니다'); }
   else {
-    const e = ns.next;
+    // 운영-053 (261226) 14일 안에 없으면 더 멀리까지 찾는다 — 표시는 14일 안과 같게, 끝에 «14일 안엔 촬영 없음». 정말 없을 때만 «잡힌 촬영 없음»
+    const far = ns.next ? null : safeCalc('다음 촬영(먼 날)', () => D.nextShoot(evs, now, 400), null);
+    const e = ns.next || (far && far.next) || null;
+    if (!e) { set('b-next', '잡힌 촬영 없음'); set('b-next-sub', '캘린더에 앞으로 잡힌 촬영이 없습니다'); }
+    else {
     const when = (e.date === today ? '' : mdw(e.date) + ' ') + (TIME(e) || '시간 미정');
     put('b-next', `${esc(when)} · ${mask(nmCal(e.client))}`);
     const startMs = D.evStartMs(e), diff = startMs - now.getTime();
@@ -3275,7 +3717,9 @@ async function paintCloudRun() {
     parts.push(esc(rel));
     const bk = D.blackOf(e); if (bk) parts.push(`<span style="color:var(--warn)">${bk.lv === 2 ? '블랙인 분' : '블랙과 같은 이름'}</span>`);   // (운영-003 26)
     const nh = noshOf(e); if (nh) parts.push(`<span style="color:var(--warn)">노쇼 이력 ${nh.cnt}회</span>`);
+    if (!ns.next) parts.push('14일 안엔 촬영 없음');   // 운영-053
     put('b-next-sub', items(parts));
+    }
   }
 
   } catch (e) { secFail('브리핑·다음 촬영', ['b-next-sub'], e, ['b-next']); }
@@ -3295,14 +3739,20 @@ async function paintCloudRun() {
   // ── 납품 마감 (보정본 전달) — 숫자 = 지남 + 긴급(3일 이내). 단계별 개수는 「지금 처리할 것」 한 곳에만
   if (!dl) { set('b-dlv', dash); set('b-dlv-sub', '캘린더를 불러오지 못했습니다'); }
   else {
-    const n = dS.over.length + dS.d3.length;
-    set('b-dlv', `${n}건`);
-    level('bf-dlv', dS.over.length ? 'over' : dS.d3.length ? 'd3' : null);
+    // 운영-053 질문 4 «응» 판 — 큰 숫자 = 고객 기한(손님에게 약속한 날)이 지났거나 3일 안인 것. 지금 판은 같은 셈을 «보낼 날»로 한다. 미리보기 줄 = 고객 기한이 제일 급한 건
+    const custOf = (a) => a.cust || a.orig || a.due;
+    const cl = dl.map((a) => D.dDiff(today, custOf(a)));
+    const cOver = cl.filter((x) => x < 0).length, cD3 = cl.filter((x) => x >= 0 && x <= 3).length;
+    put('b-dlv', `${cOver + cD3}건` + dlvWhat(cOver, cD3));
+    level('bf-dlv', cOver ? 'over' : cD3 ? 'd3' : null);
     if (!dl.length) set('b-dlv-sub', '전달 대기 없음');
     else {
-      const a = dl[0];
-      const due = a.left < 0 ? `<span class="hot">${esc(D.dueText(a.left))}</span>` : esc(D.dueText(a.left));
-      put('b-dlv-sub', items([`${mask(nmCal(a.e.client))} ${esc(a.title)}`, due, `전달 대기 ${dl.length}건`]));
+      const a = dl.slice().sort((x, y) => (custOf(x) < custOf(y) ? -1 : custOf(x) > custOf(y) ? 1 : 0))[0];
+      const left = D.dDiff(today, custOf(a));
+      const due = left < 0 ? `<span class="hot">고객 기한 ${esc(D.dueText(left))}</span>` : `고객 기한 ${esc(D.dueText(left))}`;
+      // 제목 끝 «(내 계획)»·«(보낼 날)»은 어느 날 기준인지 알리는 말 — 이 줄은 고객 기한 기준이라 뗀다
+      const ttl = String(a.title || '').replace(/ \((내 계획|보낼 날)\)$/, '');
+      put('b-dlv-sub', items([`${mask(nmCal(a.e.client))} ${esc(ttl)}`, due, `전달 대기 ${dl.length}건`]));
     }
   }
 
@@ -3323,7 +3773,7 @@ async function paintCloudRun() {
           n2: `촬영 ${esc(mdw(a.e.date))}${TIME(a.e) ? ' ' + esc(TIME(a.e)) : ''} · 의상 공유 전`, d, dt, nr: '캘린더 →' });
       }
       return nowItem({ st, ic: ico(a.kind === 'rush' ? 'zap' : 'image'), href: CAL, n1: `${mask(nmCal(a.e.client))} ${esc(a.title)} 전달${nhIcon(nh)}`,
-        n2: `촬영 ${esc(md(a.e.date))} · 기한 ${esc(mdw(a.due))}`, d, dt, nr: '캘린더 →' });
+        n2: dueLine(a), d, dt, nr: '캘린더 →' });   // 운영-053
     };
     const CAP = 8;
     // 목록이 비었을 때 — 그 목록을 채우는 출처(캘린더·할 일)를 못 읽었으면 «없음»(초록 체크)이 아니라 «확인할 수 없음»
@@ -3370,7 +3820,7 @@ async function paintCloudRun() {
 
     // 기한 없는 확인 — 분류할 가계부 내역
     let w = '', wN = 0;
-    if (lg) { if (lg.unclassified) { wN++; w += nowItem({ ic: ico('tag'), href: MY + '?tab=money', n1: `분류할 가계부 내역 ${lg.unclassified}건`, n2: '직접 분류가 필요합니다', nr: '가계부 →' }); } }
+    if (lg) { if (uncM) { wN++; w += nowItem({ ic: ico('tag'), href: MY + '?tab=money', n1: `이번 달 분류할 가계부 내역 ${uncM}건`, n2: '직접 분류가 필요합니다', nr: '가계부 →' }); } }
     else w += emptyLn('— 가계부를 불러오지 못했습니다', true);
     put('now-w', w || emptyLn('없음'));
 
@@ -3433,9 +3883,9 @@ async function paintCloudRun() {
   try {
   // ── 진행 상황 · 목표 수입 (관리자 캘린더 대시보드와 같은 숫자)
   if (st) {
-    set('g-week', `${st.weekCount} / ${st.weekTarget}명`); bar('g-week-bar', pct(st.weekCount, st.weekTarget));
+    set('g-week', `${st.weekCount}명 · 목표 ${st.weekTarget}명`); bar('g-week-bar', pct(st.weekCount, st.weekTarget));
     const p = pct(st.monthSum, st.monthTarget);
-    const txt = `${D.manwon(st.monthSum)} / ${D.manwon(st.monthTarget)} · ${p}%` + (st.monthNoAmt ? ` · 미입력 ${st.monthNoAmt}건` : '');
+    const txt = `${D.manwon(st.monthSum)} · 목표 ${D.manwon(st.monthTarget)} · ${p}%` + (st.monthNoAmt ? ` · 금액 미입력 ${st.monthNoAmt}건` : '');
     set('g-month', txt); bar('g-month-bar', p);
     set('g-month2', txt); bar('g-month2-bar', p);
     ['g-week', 'g-month', 'g-month2'].forEach((id) => goalNo(id, false));
@@ -3450,18 +3900,17 @@ async function paintCloudRun() {
   paintWeek(evs, alerts);
   if (evs) {
     const base = new Date(); base.setHours(0, 0, 0, 0);
-    let busiest = null; const empty = [];
+    // 운영-053 — 촬영 있는 날만 적는다(비어 있는 요일 나열 대신) · 보정본 보낼 것(보낼 날 기준, 지금 처리할 것과 같은 말)
+    const days = []; let dueN = 0;
     for (let i = 0; i < 7; i++) {
       const d = new Date(base); d.setDate(base.getDate() + i);
       const iso = D.fd(d);
       const n = evs.filter((e) => D.isShootEv(e) && e.date === iso).length;
-      if (!busiest || n > busiest.n) busiest = { n, wd: WD[d.getDay()] };
-      if (n === 0) empty.push(WD[d.getDay()]);
+      if (n) days.push(`${i === 0 ? '오늘' : WD[d.getDay()] + '요일'} ${n}건`);
+      if (alerts) dueN += alerts.filter((a) => (a.kind === 'basic' || a.kind === 'buy') && a.due === iso).length;
     }
-    const parts = [];
-    if (busiest && busiest.n > 0) parts.push(`${busiest.wd}요일이 ${busiest.n}건으로 가장 바쁩니다`);
-    if (empty.length) parts.push(`${empty.join('·')}요일은 촬영이 없습니다`);
-    set('w7-note', parts.length ? parts.join(' · ') : '앞으로 7일 촬영이 없습니다');
+    const dueTxt = dueN ? ` · 보정본 보낼 것 ${dueN}건` : '';
+    set('w7-note', days.length ? `촬영 — ${days.join(' · ')}${dueTxt}` : `앞으로 7일 촬영 없음${dueTxt}`);
   } else set('w7-note', '— 캘린더를 불러오지 못했습니다');
 
   } catch (e) { secFail('앞으로 7일', [], e, ['w7-note']); }
@@ -3521,8 +3970,8 @@ async function paintCloudRun() {
       return `<div class="li"><div class="ii">${isIn ? ico('bank') : ico('card')}</div><div class="bd2">`
         + `<div class="lb1">${esc(t.acct || '계좌 미상')} · ${mask(D.won(t.amt))} ${isIn ? '입금' : '출금'}</div>`
         + `<div class="lb2">${esc(md(t.date))} · ${mask(t.desc ? '「' + t.desc + '」' : '내용 없음')}</div></div>`
-        + `<div class="rt${person && !notShoot ? '' : ' hot'}">${notShoot ? '촬영비 아님(명진 지정) — 분류 필요' : person ? '사람 이름 — 촬영 수입?' : '분류 필요'}</div></div>`;
-    }).join('') + (ul.length > 5 ? emptyLn(`외 ${ul.length - 5}건 — 가계부에서`) : '') : emptyLn('분류할 내역 없음'));
+        + (person ? `<div class="rt hot">${notShoot ? '촬영비 아님(명진 지정) — 분류 필요' : '사람 이름 — 촬영 수입?'}</div>` : '') + '</div>';   // 운영-053
+    }).join('') : emptyLn('분류할 내역 없음'));
   } else { set('m-unc', dash); put('unc-list', emptyLn('— 가계부를 불러오지 못했습니다', true)); }
 
   } catch (e) { secFail('돈·미분류', ['unc-list'], e, ['m-unc']); }
@@ -3569,7 +4018,11 @@ async function paintCloudRun() {
     set('m-note', `지난 촬영 ${past.length}건 중 금액 있는 ${withAmt.length}건을 입금과 이름으로 맞춰 봤습니다. 이름·금액이 확실히 안 맞으면 확정하지 않고 «대조 필요»로 둡니다`
       + (lg && !lg.count ? ' · 가계부에 이번 달 내역이 아직 없어 전부 대조 필요로 보입니다' : ''));
   } else set('m-unconf', dash);
-  if (st) set('m-plan', (st.planN ? D.won(st.planSum) + (st.planNoAmt ? ` + 미입력 ${st.planNoAmt}건` : '') : '남은 촬영 없음'));
+  { // 운영-053 — 이번 달 가계부 내역이 없으면 «입금 미확인»이 아니라 «입금 대조 전»(맞춰 볼 입금이 아직 없음) · 막대는 숨김
+    const g = $('m-unconf') && $('m-unconf').closest('.goal'), nd = !!(lg && !lg.count);
+    if (g) { g.classList.toggle('nodata', nd); const gn = g.querySelector('.gn'); if (gn) gn.textContent = nd ? '입금 대조 전' : '입금 미확인'; }
+  }
+  if (st) set('m-plan', (st.planN ? D.won(st.planSum) + (st.planNoAmt ? ` + 금액 미입력 ${st.planNoAmt}건` : '') : '남은 촬영 없음'));
   else set('m-plan', dash);
   {
     const a = inc || 0, b = (match && st) ? unconfSum : 0, c = st ? st.planSum : 0, T = a + b + c;
@@ -3812,12 +4265,14 @@ D.onUser((u) => {
   (function () {
     var box = document.getElementById('links-list'), side = document.querySelector('.side');
     if (!box || !side) return;
+    var strip = function (c) { c.removeAttribute('id'); arr(c.querySelectorAll('[id]')).forEach(function (x) { x.removeAttribute('id'); }); arr(c.querySelectorAll('.bdg,.tgi,.tgb')).forEach(function (x) { x.parentNode.removeChild(x); }); return c; };
+    var first = document.createElement('div'); first.className = 'lgrid lgtop';   // 밖에 꺼내 둔 것
+    arr(side.children).forEach(function (a) { if (a.matches('a.nav') && !a.classList.contains('on')) first.appendChild(strip(a.cloneNode(true))); });
+    if (first.children.length) box.appendChild(first);
     arr(side.querySelectorAll('details.grp')).forEach(function (g) {
-      var c = g.cloneNode(true);
-      arr(c.querySelectorAll('[id]')).forEach(function (x) { x.removeAttribute('id'); });
-      arr(c.querySelectorAll('.bdg')).forEach(function (x) { x.parentNode.removeChild(x); });
-      var wrap = document.createElement('div'); wrap.className = 'lgrid';
-      arr(c.querySelectorAll('a.nav')).forEach(function (a) { wrap.appendChild(a); });
+      var c = strip(g.cloneNode(true)), wrap = document.createElement('div'); wrap.className = 'lgrid';
+      arr(c.querySelectorAll('a.nav, .tcap')).forEach(function (x) { if (x.className === 'tcap') x.className = 'lgcap'; wrap.appendChild(x); });
+      arr(c.querySelectorAll('.tbox')).forEach(function (x) { x.parentNode.removeChild(x); });
       c.appendChild(wrap);
       box.appendChild(c);
     });
@@ -4488,6 +4943,143 @@ setTimeout(function () {
   function closeIt() { try { var w = f.contentWindow; if (w && typeof w.closeFold === 'function') w.closeFold(); } catch (e) {} }
   document.addEventListener('click', function (ev) { if (ev.target !== f) closeIt(); }, true);
   window.addEventListener('hashchange', closeIt);
+})();
+</script>
+<script>
+/* v2.7 운영-053 (261226) — 왼쪽 목차: 열 때마다 묶음은 모두 접힘(자주 쓰는 것만 보이게) · 누른 묶음 하나만 펼침 · 접힌 묶음 안의 빨간 숫자는 묶음 줄에. 저장 없음 */
+(function () {
+  var arr = function (x) { return Array.prototype.slice.call(x || []); };
+  arr(document.querySelectorAll('details.grp')).forEach(function (g) { var n = g.querySelector(':scope > summary .n'); if (n) n.textContent = g.querySelectorAll('a.nav').length; });
+  var side = document.querySelector('aside.side'); if (!side) return;
+  var gs = arr(side.querySelectorAll('details.grp'));
+  gs.forEach(function (g) { g.open = false; g.addEventListener('toggle', function () { if (!g.open) return;
+    gs.forEach(function (o) { if (o !== g) o.open = false; });
+    requestAnimationFrame(function () {   // 펼친 묶음이 화면 밑으로 잘리지 않게 목차만 그만큼 올린다
+      var r = g.getBoundingClientRect(), s = side.getBoundingClientRect(), d = r.bottom - s.bottom + 10; if (d > 0) side.scrollTop += Math.min(d, r.top - s.top - 6);
+    }); }); });
+  function roll() {
+    gs.forEach(function (g) {
+      var b = g.querySelector(':scope > summary .tgb'), sum = 0; if (!b) return;
+      arr(g.querySelectorAll('a.nav .bdg:not(.soft)')).forEach(function (x) { sum += parseInt((x.textContent || '').replace(/[^0-9]/g, ''), 10) || 0; });
+      var t = (!g.open && sum) ? String(sum) : ''; if (b.textContent !== t) b.textContent = t;
+    });
+  }
+  roll(); new MutationObserver(roll).observe(side, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['open', 'class'] });
+})();
+</script>
+<script>
+/* v2.7 운영-053 (261226) — 첫 화면: 사진 위 날짜·인사 따라 쓰기 · 큰 숫자와 단위 나누기(값은 위 스크립트가 채운다. 여기서는 읽기만) */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var arr = function (x) { return Array.prototype.slice.call(x || []); };
+  var watch = function (els, fn) {
+    var o = new MutationObserver(fn), any = false;
+    els.forEach(function (el) { if (el) { o.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] }); any = true; } });
+    fn(); return any;
+  };
+  var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+
+  // 1) 날짜 · 인사 — 위 머리 줄의 값을 그대로 따라 쓴다
+  var gr = $('greet'), dl = $('today-line'), ex = $('today-extra');
+  watch([gr, dl, ex], function () {
+    var g = tx(gr), d = tx(dl), e = tx(ex);
+    if ($('h-greet') && g && $('h-greet').textContent !== g) $('h-greet').textContent = g;
+    var line = (d + (e ? ' ' + e : '')).trim();
+    if ($('h-date') && $('h-date').textContent !== line) $('h-date').textContent = line;
+  });
+
+  // 2) «39건» → 39(크게) + 건(작게). 글자는 그대로라 읽는 값은 같다
+  var split = function (el) {
+    arr(el.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var m = /^\s*(\d[\d,]*)(\S.*)$/.exec(n.nodeValue); if (!m) return;
+      var b = document.createElement('b'), u = document.createElement('span');
+      b.className = 'num'; b.textContent = m[1]; u.className = 'un'; u.textContent = m[2];
+      el.insertBefore(b, n); el.insertBefore(u, n); el.removeChild(n);
+    });
+  };
+  ['b-exc', 'b-todo', 'b-dlv'].forEach(function (id) { var el = $(id); if (el) watch([el], function () { split(el); }); });
+
+  // 다음 촬영 «1/10 일 17:00 · 이름» — 가운뎃점만 따로 싸 둔다(폰에서는 시간과 이름을 한 줄씩)
+  var bn = $('b-next');
+  if (bn) watch([bn], function () {
+    var n = bn.firstChild; if (!n || n.nodeType !== 3 || !n.nextSibling) return;
+    var m = /^(.*\S)(\s·\s*)$/.exec(n.nodeValue); if (!m) return;
+    var a = document.createElement('span'), s = document.createElement('span'); a.className = 'nb'; a.textContent = m[1]; s.className = 'sep'; s.textContent = m[2];
+    bn.insertBefore(a, n); bn.insertBefore(s, n); bn.removeChild(n);
+  });
+})();
+</script>
+<script>
+/* v2.7 운영-053 (261226) — 첫 화면 사진: 브랜드 사이트(maydly.github.io/brand/) 홈 머리 사진과 같은 자료(ig-data · works-data)를 그대로 읽는다.
+   게시물마다 대표 한 장(hb) · 세로만 · 대문 제외(hn) 빼고 최근 차례 · 세 장은 성격이 겹치지 않게 · 9초마다 한 장씩 2.6초 겹쳐 바뀜(최근 것이 더 자주).
+   인스타에 올려 브랜드 사이트가 바뀌면 여기도 저절로 바뀐다. 고르는 규칙을 브랜드 사이트에서 고치면 여기 pools()·start() 도 같이 고칠 것. 저장 없음 */
+(function () {
+  var hero = document.querySelector('.hero'); if (!hero) return;
+  var SITE = 'https://maydly.github.io/brand/', A = SITE + 'site_assets/', DWELL = 9000, FADE = 2600, GAP = 3400, AGAIN = 30 * 60000;
+  var arr = function (x) { return Array.prototype.slice.call(x || []); }, mm = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+  var bg = hero.querySelector('.hero-bg'), S = arr(hero.querySelectorAll('.hp')).map(function (el) { return { k: el.getAttribute('data-k'), el: el }; });
+  var by = {}, ok = [], lock = 0, got = 0, still = mm('(prefers-reduced-motion: reduce)');
+  function pools() {
+    var G = window.MAYDLY_IG, W = window.MAYDLY_WORKS || {}, T = W.tree || null, o = []; if (!G || !G.posts) return false;
+    by = {};
+    G.posts.forEach(function (p, i) {
+      if (p.kind === 'reel' || !p.slides || !p.slides.length || p.hn) return;
+      var x = p.hb && p.slides[p.hb - 1]; if (!x || !x.src || x.w > x.h * 1.05) return;
+      var a = (W.acct || {})[p.code] || p.acct, w = (W.work || {})[p.code] || p.work || '', m = T && (T.map || {})[a];
+      by[p.code] = p; o.push({ c: p.code, n: p.hb, t: p.time || '', i: i, sub: (m && m[w]) || w, x: x });
+    });
+    o.sort(function (a, b) { return a.t < b.t ? 1 : a.t > b.t ? -1 : a.i - b.i; });
+    if (!o.length) return false; ok = o.slice(0, 14); return true;
+  }
+  function find(no, subs) { return ok.filter(function (x) { return no.indexOf(x.c) < 0 && subs.indexOf(x.sub) < 0; })[0] || ok.filter(function (x) { return no.indexOf(x.c) < 0; })[0]; }
+  function lead() { var r = []; S.forEach(function () { var x = find(r.map(function (y) { return y.c; }), r.map(function (y) { return y.sub; })); if (x) r.push(x); }); return r; }
+  function shown(s) { return s.el.offsetWidth > 0; }
+  function put(s, x, first) {
+    if (!x) return;
+    var im = new Image(), tok = s.tok = (s.tok || 0) + 1; s.pend = x; if (!first) lock = Date.now() + 60000;
+    im.decoding = 'async'; im.alt = 'maydly 촬영 — ' + String(by[x.c].title || '').replace(/\s+/g, ' ').trim(); if (first) im.className = 'first';
+    var drop = function () { if (s.tok === tok) { s.pend = null; lock = 0; s.last = Date.now(); if (!s.cur) { s.el.style.display = 'none'; if (s.k === 'hBig') hero.classList.add('nophoto'); } } };
+    var show = function () {
+      if (s.tok !== tok) return;
+      var now = Date.now(), old = arr(s.el.querySelectorAll('img'));
+      s.prev = s.cur && s.cur.c; s.cur = x; s.pend = null; s.last = now; if (!first) lock = now + FADE + GAP;
+      old.forEach(function (o) { o.alt = ''; o.setAttribute('aria-hidden', 'true'); });
+      s.el.appendChild(im); s.el.href = SITE + 'gallery.html#p=' + encodeURIComponent(x.c) + (x.n > 1 ? '&s=' + x.n : ''); s.el.target = '_blank'; s.el.rel = 'noopener'; s.el.title = '브랜드 사이트 갤러리에서 보기';
+      var b = null; if (s.k === 'hBig' && bg) { b = new Image(); b.alt = ''; b.src = A + (x.x.t || x.x.src); bg.appendChild(b); }
+      void im.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { im.classList.add('on'); if (b) b.classList.add('on'); }); });
+      setTimeout(function () { old.forEach(function (o) { if (o.parentNode) o.parentNode.removeChild(o); }); if (b) arr(bg.children).forEach(function (o) { if (o !== b && o.compareDocumentPosition(b) & 4) bg.removeChild(o); }); }, FADE + 400);
+    };
+    im.onload = function () { var d = im.decode ? im.decode() : null; if (d && d.then) d.then(show, show); else show(); };
+    im.onerror = drop; im.src = A + x.x.src;
+  }
+  function next(s) {
+    var no = {}; S.forEach(function (o) { if (o !== s) [o.cur, o.pend].forEach(function (c) { if (c && shown(o)) no[c.c] = 1; }); });
+    var c = ok.map(function (x, r) { return { x: x, w: Math.pow(0.55, r) }; }).filter(function (y) { return !no[y.x.c] && !(s.cur && y.x.c === s.cur.c) && y.x.c !== s.prev; });
+    var tot = c.reduce(function (a, y) { return a + y.w; }, 0), r = Math.random() * tot;
+    for (var i = 0; i < c.length; i++) { r -= c[i].w; if (r <= 0) return c[i].x; } return c.length ? c[c.length - 1].x : null;
+  }
+  function get(name, done) { var e = document.createElement('script'); e.src = A + name + '?h=' + Math.floor(Date.now() / 600000); e.onload = function () { done(true); }; e.onerror = function () { done(false); }; document.head.appendChild(e); }
+  function load() { got = Date.now(); get('works-data.js', function () { get('ig-data.js', function (y) { start(y); }); }); }
+  function start(y) {
+    var was = ok[0] && ok[0].c; if (!y || !pools()) { if (!ok.length) hero.classList.add('nophoto'); return; }
+    hero.classList.remove('nophoto');
+    if (!was) { var l = lead(); S.forEach(function (s, i) { s.last = Date.now() + i * 600; s.want = l[i]; if (shown(s)) put(s, l[i], true); }); }
+    else if (was !== ok[0].c && !S.some(function (s) { return s.cur && s.cur.c === ok[0].c; })) put(S[0], ok[0]);   // 그사이 새 게시물 — 큰 자리에 바로
+  }
+  function tick() {
+    if (document.hidden || !hero.offsetWidth) return;
+    var t = Date.now(); if (t - got > AGAIN) load();
+    if (!ok.length) return;
+    S.forEach(function (s) { if (shown(s) && !s.cur && !s.pend) put(s, S.some(function (o) { return o !== s && o.cur && s.want && o.cur.c === s.want.c; }) ? next(s) : s.want, true); });   // 창을 넓혀 새로 보인 자리
+    if (still || t < lock) return;
+    var r = hero.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight) return;
+    var b = null; S.forEach(function (s) { if (shown(s) && s.cur && !s.hold && t - s.last >= DWELL && (!b || s.last < b.last)) b = s; }); if (b) put(b, next(b));
+  }
+  S.forEach(function (s) {
+    if (mm('(hover: hover) and (pointer: fine)')) { s.el.addEventListener('mouseenter', function () { s.hold = true; }); s.el.addEventListener('mouseleave', function () { s.hold = false; s.last = Math.max(s.last || 0, Date.now() - DWELL + 2500); }); }
+  });
+  load(); setInterval(tick, 1000);
 })();
 </script>
 </body>
