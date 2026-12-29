@@ -306,6 +306,12 @@ const ALERT_LEAD = 3;               // 기한 며칠 전부터 급한 일로 볼
 const OUTFIT_LEAD = 3;              // 의상확인 — 촬영 며칠 전부터
 const BASIC_DUE = { m: 1 };
 const BUY_DUE = { buy_select: { w: 2 }, buy_raw: { w: 2 }, buy_color: { m: 1 } };
+// (261229 운영-043) 관리자 캘린더와 같게 — DUE2_FROM 부터 찍은 촬영: 기본 보정본(10장) 2주 · 2번 색보정 1주 / 그날부터 받은 «10장 셀렉»: 받은 날 + 2주
+const DUE2_FROM = "2026-12-30", BASIC_DUE2 = { w: 2 }, BUY_DUE2 = { buy_select: { w: 1 } }, PICK_DUE = { w: 2 };
+const dueNew = (e) => String(e.date || "") >= DUE2_FROM;
+const basicDue = (e) => (e.pickWait ? (e.pickGot && String(e.pickGot) >= DUE2_FROM ? addDue(e.pickGot, PICK_DUE) : null) : addDue(e.date, dueNew(e) ? BASIC_DUE2 : BASIC_DUE));   // null = 기한 없음(셀렉 기다림 · 예전에 받은 셀렉)
+const buyDue = (e) => { const r = (dueNew(e) && BUY_DUE2[e.status]) || BUY_DUE[e.status]; return r ? addDue(e.date, r) : null; };
+const earlyDaysOf = (e, kind) => (kind === "buy" && e.status === "buy_select" && dueNew(e) ? 3 : SEND_EARLY_DAYS);   // 새 2번 색보정만 3일 전(7일 전이면 촬영 당일)
 const DLV_TITLE = { basic: "기본 보정본", buy_select: "2번 색보정", buy_raw: "전체 원본",
                     buy_color: "전체 색보정", rush: "긴급 보정본", outfit: "의상확인" };
 function addDue(ds, due) {
@@ -327,9 +333,9 @@ function isDelivTarget(e) {
 // 규칙을 정한 날(11/3)부터 이어지게: 보낼 날 = max(고객 기한 − 7일, min(고객 기한, 11/9)). 긴급·명진 «보낼 계획»·고객 10장 셀렉 기다림은 그대로.
 const SEND_EARLY_DAYS = 7, SEND_EARLY_FROM = "2026-11-03";
 const SEND_EARLY_CAP = addDays(SEND_EARLY_FROM, SEND_EARLY_DAYS - 1);   // 2026-11-09
-function sendDayOf(due) {
+function sendDayOf(due, n = SEND_EARLY_DAYS) {
   if (!due) return due;
-  const a = addDays(due, -SEND_EARLY_DAYS), b = due < SEND_EARLY_CAP ? due : SEND_EARLY_CAP;
+  const a = addDays(due, -n), b = due < SEND_EARLY_CAP ? due : SEND_EARLY_CAP;
   return a > b ? a : b;
 }
 // 줄 세우기도 관리자와 같게(admin.html alertCmp) — ① 고객 기한(긴급은 약속 기한, 상담 고객은 원래 기한)까지 이미 지난 건(많이 지난 순)
@@ -365,20 +371,20 @@ export function buildAlerts(evs, today = todayISO()) {
     if (!e.dlvBasic) {
       if (e.planBasic) {   // (261103) 16번 상담 고객 «보낼 계획»(명진) — 계획일 기준, 7일 앞당기지 않음
         const left = dDiff(today, e.planBasic);
-        out.push({ kind: "basic", title: DLV_TITLE.basic + " (내 계획)", e, due: e.planBasic, left, urgent: left <= ALERT_LEAD, plan: true, orig: e.pickWait ? null : addDue(e.date, BASIC_DUE) });
-      } else if (!e.pickWait) {   // (261103) 15번 고객 10장 셀렉 기다림은 기한 없음(admin.html basicDueOf, PICK_DUE 미정) — 정해지면 여기도
-        const cust = addDue(e.date, BASIC_DUE), due = sendDayOf(cust), left = dDiff(today, due);
+        out.push({ kind: "basic", title: DLV_TITLE.basic + " (내 계획)", e, due: e.planBasic, left, urgent: left <= ALERT_LEAD, plan: true, orig: basicDue(e) });
+      } else if (basicDue(e)) {   // 고객 10장 셀렉 기다림은 기한 없음(admin.html basicDueOf 와 같게)
+        const cust = basicDue(e), due = sendDayOf(cust, earlyDaysOf(e, "basic")), left = dDiff(today, due);
         out.push({ kind: "basic", title: DLV_TITLE.basic + (due !== cust ? " (보낼 날)" : ""), e, due, left, urgent: left <= ALERT_LEAD, cust, early: due !== cust });
       }
     }
-    const bd = BUY_DUE[e.status] ? addDue(e.date, BUY_DUE[e.status]) : null;
+    const bd = buyDue(e);
     if (bd && !e.dlvBuy) {
       const t = DLV_TITLE[e.status] || "구매분";
       if (e.planBuy) {   // (261103) 16번 상담 고객 «보낼 계획»(명진)
         const left = dDiff(today, e.planBuy);
         out.push({ kind: "buy", title: t + " (내 계획)", e, due: e.planBuy, left, urgent: left <= ALERT_LEAD, plan: true, orig: bd });
       } else {
-        const due = sendDayOf(bd), left = dDiff(today, due);
+        const due = sendDayOf(bd, earlyDaysOf(e, "buy")), left = dDiff(today, due);
         out.push({ kind: "buy", title: t + (due !== bd ? " (보낼 날)" : ""), e, due, left, urgent: left <= ALERT_LEAD, cust: bd, early: due !== bd });
       }
     }
