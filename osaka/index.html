@@ -265,6 +265,12 @@ img,svg{max-width:100%}
 .wrap{max-width:820px!important;padding-left:16px!important;padding-right:16px!important;margin:0 auto!important}
 .hdr{padding:18px 0 8px}
 .hdr .eyebrow{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--clover);text-transform:uppercase}
+.hdr .eyebrow.back{min-height:44px;gap:6px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:#46544c}
+.hdr .eyebrow.back svg{color:var(--clover);flex:0 0 auto}
+.hdr .eyebrow.back a{display:inline-flex;align-items:center;min-height:44px;color:#2f6f45;font-weight:700;text-decoration:none}
+.hdr .eyebrow.back a:hover{text-decoration:underline}
+.hdr .eyebrow.back + h1{margin-top:0}
+.wrap.hdrwrap{padding-bottom:4px}
 .hdr h1{margin:7px 0 3px;font-size:clamp(21px,5.2vw,28px);font-weight:800;letter-spacing:-.02em}
 .hdr .sub{margin:0;font-size:12.5px;color:var(--sub)}
 .tabbar{position:sticky;top:0;z-index:40;margin:10px 0 0;padding:8px 16px;background:rgba(247,249,246,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -415,9 +421,9 @@ body{
 </style>
 </head><body>
 <div class="clv-field" aria-hidden="true"><svg style="top:84px;right:-6px;width:92px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c0-3 2-5 4-5s3 1.5 3 3-1.5 3-3 3zM12 12c3 0 5 2 5 4s-1.5 3-3 3-3-1.5-3-3zM12 12c0 3-2 5-4 5s-3-1.5-3-3 1.5-3 3-3zM12 12c-3 0-5-2-5-4s1.5-3 3-3 3 1.5 3 3z"/></svg><svg style="top:38%;left:-10px;width:112px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c0-3 2-5 4-5s3 1.5 3 3-1.5 3-3 3zM12 12c3 0 5 2 5 4s-1.5 3-3 3-3-1.5-3-3zM12 12c0 3-2 5-4 5s-3-1.5-3-3 1.5-3 3-3zM12 12c-3 0-5-2-5-4s1.5-3 3-3 3 1.5 3 3z"/></svg><svg style="bottom:16%;right:14px;width:58px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c0-3 2-5 4-5s3 1.5 3 3-1.5 3-3 3zM12 12c3 0 5 2 5 4s-1.5 3-3 3-3-1.5-3-3zM12 12c0 3-2 5-4 5s-3-1.5-3-3 1.5-3 3-3zM12 12c-3 0-5-2-5-4s1.5-3 3-3 3 1.5 3 3z"/></svg><svg style="bottom:6%;left:26px;width:44px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c0-3 2-5 4-5s3 1.5 3 3-1.5 3-3 3zM12 12c3 0 5 2 5 4s-1.5 3-3 3-3-1.5-3-3zM12 12c0 3-2 5-4 5s-3-1.5-3-3 1.5-3 3-3zM12 12c-3 0-5-2-5-4s1.5-3 3-3 3 1.5 3 3z"/></svg></div>
-<div class="wrap">
+<div class="wrap hdrwrap">
   <header class="hdr">
-    <div class="eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c0-3 2-5 4-5s3 1.5 3 3-1.5 3-3 3zM12 12c3 0 5 2 5 4s-1.5 3-3 3-3-1.5-3-3zM12 12c0 3-2 5-4 5s-3-1.5-3-3 1.5-3 3-3zM12 12c-3 0-5-2-5-4s1.5-3 3-3 3 1.5 3 3z"/></svg> maydly · 조사-009</div>
+    <div class="eyebrow back"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c0-3 2-5 4-5s3 1.5 3 3-1.5 3-3 3zM12 12c3 0 5 2 5 4s-1.5 3-3 3-3-1.5-3-3zM12 12c0 3-2 5-4 5s-3-1.5-3-3 1.5-3 3-3zM12 12c-3 0-5-2-5-4s1.5-3 3-3 3 1.5 3 3z"/></svg><a href="../07_장비비교자료/">← 장비 비교자료</a><span>· 일본 렌즈 직접구매</span></div>
     <h1>일본 렌즈 직접구매</h1>
     <p class="sub">지역별 중고 카메라점 · 렌즈 28종 값표(100엔 = 870원 기준) · 오사카편은 2026.10 다녀옴</p>
   </header>
@@ -473,7 +479,7 @@ body{
 <div class="tablewrap"><table style="min-width:420px"><tbody><tr><td class="tm">08:30</td><td><b>① 역중앙점</b><span class="w">시세만. 짐은 코인로커</span></td><td class="dur">15분</td></tr><tr><td class="tm">09:00</td><td><b>② 우메다 포토서비스</b><span class="w">제1빌딩 · 값만 적고 넘어감</span></td><td class="dur">55분</td></tr><tr><td class="tm">10:00</td><td><b>③ 카메라노오바야시</b><span class="w">제1빌딩 같은 층</span></td><td class="dur">25분</td></tr><tr><td class="tm">11:00</td><td><b>⑤ 렌탈박스 캐빈</b><span class="w">제2빌딩 B2F · 11시 오픈</span></td><td class="dur">50분</td></tr><tr><td class="tm">12:00</td><td><b>⑥ 마츠모토카메라</b><span class="w">제2빌딩 2F · 12시 오픈</span></td><td class="dur">25분</td></tr><tr><td class="tm">12:30</td><td><b>점심</b><span class="w">빌딩 지하가 식당가</span></td><td class="dur">50분</td></tr><tr><td class="tm">13:30</td><td><b>④ 야오토미 본점</b><span class="w">제3빌딩 · 여기서 결정한다</span></td><td class="dur">90분</td></tr><tr><td class="tm">15:30</td><td><b>⑦ 나니와 우메다</b><span class="w">요도바시 가는 길</span></td><td class="dur">30분</td></tr><tr><td class="tm">16:10</td><td><b>⑧ 요도바시</b><span class="w">AD-E1 + 면세</span></td><td class="dur">60분</td></tr></tbody></table></div>
 <div class="add"><div class="t">길은 구글맵에 맡기세요</div>
 <p style="margin:0">각 가게의 <b>「지도」</b> 버튼은 <b>실제 좌표</b>로 열립니다. 출발 전에
-<code>1-3-3_구글맵_가져오기</code>의 KML을 「내 지도」에 한 번 넣어두면 핀 10곳이 평소 쓰는 구글맵에 그대로 뜹니다.</p></div>
+가게 핀 KML을 구글맵 「내 지도」에 한 번 넣어두면 핀 10곳이 평소 쓰는 구글맵에 그대로 뜹니다.</p></div>
 </details></section>
 <section class="pane" id="pane-pre" role="tabpanel" aria-labelledby="tb-pre" hidden>
 <p class="when">출발 전에 정해둘 것</p>
@@ -682,11 +688,10 @@ Rayqual은 다음 기회로 미루고 B안으로 가는 쪽을 권합니다.</p>
 
 <div class="add">
   <div class="t">📱 현장에서 켜서 보는 판</div>
-  <p><b>명진 허브에 올렸습니다.</b> 허브 타일 <b>「📷 일본 렌즈 직접구매」</b> 또는 아래 주소로 바로 들어갑니다.<br>
+  <p>허브 타일 <b>「📷 일본 렌즈 직접구매」</b> 또는 아래 주소로 바로 들어갑니다.<br>
   <a href="https://maydly.github.io/note/osaka/" target="_blank" rel="noopener"><b>https://maydly.github.io/note/osaka/</b></a><br>
-  이 문서의 <b>15개 항목 전부</b>가 탭 6개(<b>가격표 · 살 것 · 동선 · 매대 · 준비 · 근거</b>)로 들어 있습니다. 376KB.</p>
-  <p>이 문서는 <b>출발 전에 PC에서 읽는 판</b>입니다. 현장에서는 <b>「오사카 렌즈 가격표」</b>를 켜서 봅니다 &mdash; 비공개 링크라 명진만 열립니다.<br>
-  <a href="https://claude.ai/artifact/CtrxrDBsmSjZ8egNkQ5tdH" target="_blank" rel="noopener"><b>https://claude.ai/artifact/CtrxrDBsmSjZ8egNkQ5tdH</b></a></p>
+  이 문서의 <b>15개 항목 전부</b>가 탭 4개(<b>값 보고 · 어디로 · 가기 전 · 왜</b>)로 들어 있습니다.</p>
+  <p>이 문서는 <b>출발 전에 PC에서 읽는 판</b>입니다. 현장에서는 이 페이지 첫 화면 <b>「값 보고」</b>를 켜서 봅니다.</p>
   <div class="tablewrap">
   <table style="min-width:620px">
     <thead><tr><th>화면</th><th>이럴 때 켠다</th><th>하는 일</th></tr></thead>
@@ -703,9 +708,9 @@ Rayqual은 다음 기회로 미루고 B안으로 가는 쪽을 권합니다.</p>
     </tbody>
   </table>
   </div>
-  <p><b>329KB로 가볍게 만들었습니다</b> &mdash; 켜면 바로 뜹니다. 한 번 열어두면 탭을 유지하는 한 데이터 없이도 봅니다.</p>
-  <p style="margin-bottom:0" class="note">※ 길 찾기는 <b>구글맵</b>에 맡기는 게 낫습니다 &mdash; <code>1-3-3_구글맵_가져오기/</code>의 KML을 「내 지도」에 한 번 넣어두면 핀 10곳이 평소 쓰는 구글맵에 뜹니다.
-  종이로 보고 싶을 때를 위한 인쇄본도 <code>1-3-4_인쇄용_주머니시트/</code>에 있습니다(필수는 아닙니다).</p>
+  <p>켜면 바로 뜹니다. 한 번 열어두면 탭을 유지하는 한 데이터 없이도 봅니다.</p>
+  <p style="margin-bottom:0" class="note">※ 길 찾기는 <b>구글맵</b>에 맡기는 게 낫습니다 &mdash; 가게 핀 KML을 구글맵 「내 지도」에 한 번 넣어두면 핀 10곳이 평소 쓰는 구글맵에 뜹니다.
+  종이로 보고 싶을 때를 위한 인쇄본(주머니 시트)도 따로 있습니다(필수는 아닙니다).</p>
 </div>
 
 <div class="add">
@@ -798,7 +803,7 @@ Rayqual은 다음 기회로 미루고 B안으로 가는 쪽을 권합니다.</p>
 <p class="when">「이건 왜 이렇지?」 싶을 때</p>
 <h2 id="s2">왜 이런 결론인가 <small>타 AI 답변 9건을 웹으로 검증한 결과</small></h2>
 
-<p>이 문서는 명진이 받아온 다른 AI의 답변 2건에서 출발했습니다. 그 내용을 전부 웹으로 확인해
+<p>이 문서는 다른 곳에서 받은 답변 2건에서 출발했습니다. 그 내용을 전부 웹으로 확인해
 <b>5건을 정정하고 2건을 보완</b>했습니다. 아래가 그 근거입니다.</p>
 
 <div class="tablewrap">
@@ -934,7 +939,7 @@ Rayqual은 다음 기회로 미루고 B안으로 가는 쪽을 권합니다.</p>
 <h2 id="s14">기록 <small>어디서 출발했고 어떻게 여기까지 왔나</small></h2>
 
 <h3>원요청</h3>
-<p>명진이 타 AI(ChatGPT 추정)에서 받은 답변 2건을 붙여넣은 데서 시작했습니다.
+<p>다른 곳에서 받은 답변 2건을 확인해 보는 데서 시작했습니다.
 <b>명시된 요청 문구는 없었고</b>, 확인을 거쳐 아래로 확정했습니다.</p>
 <div class="tablewrap">
 <table style="min-width:560px">
@@ -963,16 +968,16 @@ Rayqual은 다음 기회로 미루고 B안으로 가는 쪽을 권합니다.</p>
     <tr><td>09-25</td><td>사진</td><td>도해(SVG) → 실사진 → <b>렌즈 단품 사진만 19종</b>으로 교체</td></tr>
     <tr><td>09-26</td><td><b>여행지 변경</b></td><td>후쿠오카 → <b>오사카.</b> 매장·동선·점포검색 키워드 전면 교체</td></tr>
     <tr><td>09-26</td><td>최종판</td><td>지도·동선 신설, 한 파일로 통합</td></tr>
-    <tr><td>09-29</td><td><b>허브 배포</b></td><td>명진: <b>"하나의 내용으로 정리하지만 탭으로 관리"</b> → <b>15개 항목 전부를 탭 6개로 통합</b>해 <b>명진 허브</b>에 배포(<code>note/osaka/</code>). 공개 재배포 불가한 NC/ND 사진 4장은 공개판에서 제외</td></tr>
-    <tr><td>09-29</td><td><b>현장판 재설계</b></td><td>명진: <b>"인쇄·암기가 아니라 필요할 때 켜서 본다"</b> → 폰판을 <b>가격표 한 페이지</b>로 재구성. <b>매대가 입력 → 횡재/적정/비쌈/패스 즉시 판정</b>, 매장 <b>실시간 영업 여부</b> 표시. 사진 축소로 <b>1,144KB → 329KB</b></td></tr>
-    <tr><td>09-28</td><td><b>현장용 분리</b></td><td>명진: <b>"여행가서 폰 사용 최소화"</b> → 지도를 <b>두 구역 확대 + 실제 도로(OSM)</b>로 재작도. <b>인쇄용 주머니 시트(A4 2장)</b>와 <b>구글 내 지도 KML</b> 신설. 동선을 <b>서→동→북 한 방향</b>으로 재정렬(야오토미를 뒤로)</td></tr>
+    <tr><td>09-29</td><td><b>한 페이지로</b></td><td><b>15개 항목 전부를 탭 6개로 통합</b>. 공개 재배포 불가한 NC/ND 사진 4장은 공개판에서 제외</td></tr>
+    <tr><td>09-29</td><td><b>현장판 재설계</b></td><td>폰판을 <b>가격표 한 페이지</b>로 재구성. <b>매대가 입력 → 횡재/적정/비쌈/패스 즉시 판정</b>, 매장 <b>실시간 영업 여부</b> 표시. 사진도 작게 줄임</td></tr>
+    <tr><td>09-28</td><td><b>현장용 분리</b></td><td>지도를 <b>두 구역 확대 + 실제 도로(OSM)</b>로 재작도. <b>인쇄용 주머니 시트(A4 2장)</b>와 <b>구글 내 지도 KML</b> 신설. 동선을 <b>서→동→북 한 방향</b>으로 재정렬(야오토미를 뒤로)</td></tr>
     <tr><td>09-28</td><td><b>실측 지도 · 현장 실무</b></td><td>개념도 → <b>OpenStreetMap 실좌표 축척 지도.</b> 구간별 실거리 산출. 지도 버튼을 <b>좌표 링크</b>로 교체. <b>15번 「현장 실무」 신설</b>(공항·현금·IC카드·코인로커·일본어)</td></tr>
     <tr><td>09-28</td><td><b>지도·동선 전면 재조사</b></td><td>매장 6곳 → <b>10곳.</b> 영업시간·휴무를 전부 1차 출처로 확인. <b>츠카모토카메라 폐점 확인해 제외</b>, 제1·제2빌딩 4곳 신규 발굴. 시간표·10월 달력·지하 경로 추가</td></tr>
     <tr><td>09-28</td><td>사진 완성</td><td>빠졌던 <b>7종 보강</b>(위키미디어 카테고리 전수 조회) + 부실했던 <b>4종 교체.</b> Takumar 135는 <b>F2.5 사진 → F3.5로 정정.</b> 28종 전부 완료</td></tr>
     <tr><td>09-28</td><td><b>이 판</b></td><td>검증 근거 · 마운트 구조 · 예산 3안 · 이 기록까지 <b>전부 이 파일 안으로</b></td></tr>
       <tr><td>10-20</td><td><b>합침</b></td><td>「일본 빈티지 렌즈 쇼핑 가이드」(7월)를 이 페이지로 &mdash; 값표 밖 후보 4종 · 다른 마운트 링 4종과 주의 · 매대 점검 3가지(흐림·조리개 링·무한대)와 일본 중고 표기 · Techart 허브 · 만료필름 노출표를 옮김. 예전 주소는 여기로 넘어옵니다</td></tr>
       <tr><td>10-20</td><td><b>이름 바꿈 · 지역 6곳</b></td><td>「오사카 렌즈」 → <b>「일본 렌즈 직접구매」</b>. 오사카는 다녀왔고 실구매 없음 &mdash; 다음 여행용으로 <b>도쿄·후쿠오카·나고야·요코하마·삿포로·교토</b> 중고점을 「시간 내서 갈 곳 / 지나가면 들를 곳 / 빼둠」으로 나눔(웹 확인 10-20). 면세는 11월 환급 방식으로 고침. 주소는 그대로(note/osaka/)</td></tr>
-      <tr><td>10-23</td><td><b>돌아보기 반영</b></td><td>명진이 오사카 가게 23곳을 사진으로 돌아봄 &mdash; <b>좋았던 곳은 키타무라 난바시티(대형 중고점) 하나</b>, 작은 가게 7곳은 「매물이 너무 적음」·「원하는 렌즈 없음」으로 굳이. 그래서 지역 나눔 기준을 <b>가게 평판 → 재고 규모</b>로 바꿈: 우선은 대형 중고점(신주쿠 키타무라·맵카메라·후지야 / 미나텐진 / <b>사카에치카 키타무라 새로 추가</b>)만, 요코하마·삿포로·교토는 「대형점 없음」. 이전 판에 「오사카 중고의 중심」이라 적었던 야오토미 본점이 실제로는 매물이 적었음 &mdash; 웹 글의 평판을 규모로 착각한 것</td></tr>
+      <tr><td>10-23</td><td><b>돌아보기 반영</b></td><td>오사카 가게 23곳을 사진으로 돌아봄 &mdash; <b>좋았던 곳은 키타무라 난바시티(대형 중고점) 하나</b>, 작은 가게 7곳은 「매물이 너무 적음」·「원하는 렌즈 없음」으로 굳이. 그래서 지역 나눔 기준을 <b>가게 평판 → 재고 규모</b>로 바꿈: 우선은 대형 중고점(신주쿠 키타무라·맵카메라·후지야 / 미나텐진 / <b>사카에치카 키타무라 새로 추가</b>)만, 요코하마·삿포로·교토는 「대형점 없음」. 이전 판에 「오사카 중고의 중심」이라 적었던 야오토미 본점이 실제로는 매물이 적었음 &mdash; 웹 글의 평판을 규모로 착각한 것</td></tr>
   </tbody>
 </table>
 </div></section></div>
