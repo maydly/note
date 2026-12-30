@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- (261005 배포전검토2 C4-3) 화면 판 — 배포할 때마다 바꾼다. 아이폰 메뉴 「다시 불러오기」 줄과 배포 파일 확인에 쓴다(README 21-6c 9-③④) -->
-<meta name="mdo-hub-build" content="261124f">
+<meta name="mdo-hub-build" content="261230a">
 <meta name="theme-color" content="#F4F3EE">
 <title>maydly 사무실</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1891,7 +1891,7 @@ details.fold>summary .ic{transition:transform var(--t-mid) var(--e-out)}
 }
 @keyframes v6navon{from{opacity:.55;transform:scale(.985)}to{opacity:1;transform:none}}
 /* 키가 낮은 넓은 화면(1024×768 등) — 메뉴·팀 줄을 조금 좁혀 아래 내 계정 칸까지 한 화면에 */
-@media(min-width:1024px) and (max-height:860px){.nav a{min-height:30px}.team a{min-height:25px}.sofc{margin:8px 2px 6px;padding:7px 10px}.nav-g{margin-top:8px}.side{padding-top:14px}}
+@media(min-width:1024px) and (max-height:860px){.nav a{min-height:28px}.team a{min-height:25px}.sofc{margin:8px 2px 6px;padding:7px 10px}.nav-g{margin-top:6px}.side{padding-top:10px}}
 @media(min-width:1440px){
   .split{grid-template-columns:340px minmax(0,1fr) 300px}
   .tk{grid-template-columns:360px minmax(0,1fr)}
@@ -2427,6 +2427,20 @@ section[data-route="reports"].on .rv-doc{animation:v6fade var(--t-mid) var(--e-o
   .tk-search input::placeholder{font-size:14px}
 }
 
+/* (261230) 사진 보내기(#photos) */
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px;margin-top:12px}
+.ph-c{display:block;text-align:left;min-width:0;border-radius:14px}
+.ph-c img,.ph-n{display:grid;place-items:center;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--sunken);color:var(--ink-3);font:500 26px/1 var(--serif)}
+.ph-c b{display:block;margin-top:7px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-c small{display:block;font-size:12px;color:var(--ink-3)}
+.ph-m{margin-top:10px}
+.ph-js{padding:4px 16px}.ph-j{padding:13px 0}.ph-j+.ph-j{border-top:1px solid var(--line)}
+.ph-jt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ph-jt small{font-size:12.5px;color:var(--ink-3)}
+.ph-s{display:flex;gap:7px;align-items:center;font-size:14px;margin-top:4px;color:var(--ink-2)}.ph-s.ok{color:var(--accent)}.ph-s.no{color:var(--red-ink)}
+.ph-j .s12{overflow-wrap:anywhere;margin-top:3px}.ph-j .btn{margin-top:9px}
+.ph-bar{height:5px;border-radius:3px;background:var(--sunken-2);overflow:hidden;margin-top:8px}.ph-bar i{display:block;height:100%;background:var(--g-400)}
+.ph-home{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:22px}.ph-home span{flex:1;min-width:0}.ph-home b{display:block;font-weight:600}.ph-home small{font-size:12.5px;color:var(--ink-3)}
+.role-viewer .ph-home{display:none}
 </style>
 </head>
 <body data-r="login" class="route-login">
@@ -2526,6 +2540,7 @@ section[data-route="reports"].on .rv-doc{animation:v6fade var(--t-mid) var(--e-o
       <a href="#order" data-nav="order" class="own"><svg class="ic"><use href="#i-pen"/></svg>지시하기</a>
       <a href="#order" data-nav="order" class="sub"><svg class="ic"><use href="#i-pen"/></svg>최근 지시 진행</a>
       <a href="#ledger/prop" data-nav="ledger" data-navtab="prop"><svg class="ic"><use href="#i-bulb"/></svg>제안함<span class="c" data-cnt="prop" hidden></span></a>
+      <a href="#photos" data-nav="photos" class="own"><svg class="ic"><use href="#i-send"/></svg>사진 보내기</a>
       <a href="#preview" data-nav="preview"><svg class="ic"><use href="#i-eye"/></svg>결과물 미리보기</a>
       <a href="#rules" data-nav="rules"><svg class="ic"><use href="#i-sliders"/></svg>설정 · 규칙</a>
     </nav>
@@ -2639,6 +2654,7 @@ section[data-route="reports"].on .rv-doc{animation:v6fade var(--t-mid) var(--e-o
               </div>
             </div>
             <!-- (디자인 261124b) 예전 현황판 칸(일감 한눈에 · 사용량 · 최근 소식 · 오늘 정기업무)은 「현황」 화면으로 옮김 -->
+            <a class="cd ph-home own" href="#photos"><svg class="ic"><use href="#i-send"/></svg><span><b>사진 보내기</b><small>촬영 원본을 드라이브로 받기</small></span><svg class="ic"><use href="#i-chev-r"/></svg></a>
             <div class="own" id="homePushMini"></div>
             <div class="own ctl" id="homeStop"></div>
           </div>
@@ -2778,6 +2794,17 @@ section[data-route="reports"].on .rv-doc{animation:v6fade var(--t-mid) var(--e-o
         </div>
       </section>
 
+      <!-- ═════ 사진 보내기 (261230 — 고른 분의 촬영 원본을 집 PC가 zip 으로 묶어 드라이브로 · 대표 전용) ═════ -->
+      <section data-route="photos" aria-label="사진 보내기">
+        <div class="pghead"><h1 class="lt">사진 보내기</h1><p class="lts">고르시면 집 PC가 원본을 zip으로 묶어 구글드라이브에 올리고, 다 되면 알려 드려요.</p></div>
+        <div id="phJobs"></div>
+        <div class="sh"><h2>누구 사진을 받을까요?</h2><span class="mut" id="phCount"></span></div>
+        <input class="inp" id="phQ" maxlength="40" placeholder="이름이나 날짜로 찾기 (예: 1223)" aria-label="이름이나 날짜로 찾기" autocomplete="off">
+        <div class="chips ph-m" id="phMonths" role="group" aria-label="촬영한 달"></div>
+        <div class="ph-grid" id="phGrid"></div>
+        <p class="note" style="margin-top:18px">작업하신 파일은 드라이브의 <b>maydly_사진주고받기 › 2_작업끝</b>에 넣어 주세요. 집 PC가 알아서 받아 둬요. 원본은 바뀌지 않아요.</p>
+      </section>
+
       <!-- ═════ 일감 대장 ═════ -->
       <section data-route="ledger" aria-label="일감 대장" data-tabwrap>
         <div class="pghead">
@@ -2885,11 +2912,12 @@ section[data-route="reports"].on .rv-doc{animation:v6fade var(--t-mid) var(--e-o
       <li><a href="#ledger/prop"><svg class="ic"><use href="#i-bulb"/></svg>제안함 · 기기 바꿈 메모<span class="small" id="moreProp"></span></a></li>
       <li class="own"><a href="#order"><svg class="ic"><use href="#i-pen"/></svg>지시하기<span class="small">톡 단톡방에서도 됩니다</span></a></li>
       <li class="sub"><a href="#order"><svg class="ic"><use href="#i-pen"/></svg>최근 지시 진행 상태</a></li>
+      <li class="own"><a href="#photos"><svg class="ic"><use href="#i-send"/></svg>사진 보내기<span class="small">집 PC에서 드라이브로</span></a></li>
       <li><a href="#preview"><svg class="ic"><use href="#i-eye"/></svg>결과물 미리보기</a></li>
       <li><a href="#rules"><svg class="ic"><use href="#i-bulb"/></svg>여기서 할 수 있는 일<span class="small">직원마다 무엇을 맡길 수 있는지</span></a></li>
       <li class="own"><a href="#" data-gripe><svg class="ic"><use href="#i-pen"/></svg>불편해요<span class="small">보던 화면과 함께 Claude에게 바로</span></a></li>
       <li><a href="#rules"><svg class="ic"><use href="#i-sliders"/></svg>설정 · 규칙<span class="small">읽기 전용</span></a></li>
-      <li><a href="#" data-reload><svg class="ic"><use href="#i-refresh"/></svg>다시 불러오기<span class="small">새 화면 받기 · 화면 판 261124f</span></a></li>
+      <li><a href="#" data-reload><svg class="ic"><use href="#i-refresh"/></svg>다시 불러오기<span class="small">새 화면 받기 · 화면 판 261230a</span></a></li>
       <li><a href="#login" data-logout><svg class="ic"><use href="#i-logout"/></svg>로그아웃</a></li>
     </ul>
     <p class="note" style="margin-top:12px">로그인한 구글 계정으로 대표·열람이 정해집니다. 화면의 자료는 사무실 PC 가 올린 것이고, 조작은 사무실 PC 가 가져가 처리합니다.</p>
@@ -2951,8 +2979,8 @@ import { getFirestore, doc, collection, query, where, orderBy, limit, onSnapshot
 (function(){
   'use strict';
   // (디자인 261124b) 아래 탭 = 오늘(home) · 톡(talk) · 현황(stat · 새 화면) · 보고서(reports) · 직원(office) — 주소 이름 home·office 는 그대로(알림·책갈피 주소 보존)
-  var ROUTES=['login','talk','power','home','stat','office','reports','approvals','order','ledger','preview','rules'];
-  var TITLES={login:'로그인',talk:'톡',power:'근무·대기',home:'오늘',stat:'현황',office:'직원',reports:'보고서',approvals:'결재함',order:'지시하기',ledger:'일감 대장',preview:'결과물 미리보기',rules:'설정·규칙'};
+  var ROUTES=['login','talk','power','home','stat','office','reports','approvals','order','ledger','preview','rules','photos'];
+  var TITLES={photos:'사진 보내기',login:'로그인',talk:'톡',power:'근무·대기',home:'오늘',stat:'현황',office:'직원',reports:'보고서',approvals:'결재함',order:'지시하기',ledger:'일감 대장',preview:'결과물 미리보기',rules:'설정·규칙'};
   var SPLIT=['reports','approvals','preview','office'];
   var ROUTE_ALIAS={today:'home',staff:'office'}; // (디자인 261124b) 다른 이름 주소 #today · #staff 도 받는다(주소는 진짜 이름으로 바로잡음)
   var B=document.body;
@@ -3423,6 +3451,62 @@ import { getFirestore, doc, collection, query, where, orderBy, limit, onSnapshot
     $$('[data-ui]').forEach(function(el){var k=el.getAttribute('data-ui');if(Object.prototype.hasOwnProperty.call(map,k)&&el.textContent!==map[k])el.textContent=map[k];});
   }
 
+  // ── 사진 보내기 (261230) — maydly_office/state/photos/* 는 대표 계정만 읽음 · 보낼 때는 번호(key)만 ─────────
+  document.addEventListener('input',function(e){if(e.target&&e.target.id==='phQ'){ph.q=e.target.value.trim();renderPhotos();}});
+  var ph={on:false,st:null,names:null,namesV:'',err:'',m:'',q:'',face:{},got:{}};
+  function phDoc(id){return doc(db,ROOT[0],ROOT[1],'photos',id)}
+  function phStart(){
+    if(ph.on||ui.role!=='owner'||!session.checked) return; ph.on=true; ph.err='';
+    unsub.push(function(){ph={on:false,st:null,names:null,namesV:'',err:'',m:'',q:'',face:{},got:{}}});
+    unsub.push(onSnapshot(phDoc('status'),function(d){
+      ph.st=d.exists()?parseJson(d):null; ph.got.st=true;
+      if(ph.st&&ph.st.names&&ph.st.names!==ph.namesV){var v=ph.st.names;ph.namesV=v;getDoc(phDoc('names')).then(function(x){var a=x.exists()?parseJson(x):null;ph.names=Array.isArray(a)?a:[];if(!ph.m&&ph.names.length)ph.m=ph.names[0][5];renderPhotos();}).catch(function(e){ph.namesV='';ph.err=errText(e);renderPhotos();});}
+      renderPhotos();
+    },function(e){ph.err=errText(e);renderPhotos();}));
+  }
+  function phFaces(m){
+    var ix=((ph.st&&ph.st.index)||[]).filter(function(x){return x.m===m})[0]; if(!ix) return; var key=m+'|'+ix.v; if(ph.got[key]) return; ph.got[key]=true;
+    for(var i=0;i<ix.parts;i++) getDoc(phDoc('m_'+m+'_'+i)).then(function(d){(d.exists()&&parseJson(d)||[]).forEach(function(o){if(/^[A-Za-z0-9+/=]+$/.test(o.t||''))ph.face[o.k]=o.t});renderPhotos();}).catch(function(){ph.got[key]=false;});
+  }
+  function phGb(b){return b>=1e9?(b/1073741824).toFixed(1)+'GB':Math.max(1,Math.round(b/1048576))+'MB'}
+  function phDay(d){return (+d.slice(2,4))+'월 '+(+d.slice(4,6))+'일'}
+  function phHits(){
+    var q=ph.q.replace(/\s+/g,''), a=ph.names||[]; if(!q) return a.filter(function(x){return x[5]===ph.m});
+    return a.filter(function(x){return x[1].replace(/\s+/g,'').indexOf(q)>=0||x[2].indexOf(q)>=0}).slice(0,60);
+  }
+  function phJob(j){
+    var pc=j.bytes?Math.min(100,Math.floor(j.done/j.bytes*100)):0, go={wait:1,zip:1,upload:1}[j.status];
+    var w={wait:'차례를 기다려요',zip:'묶는 중 '+pc+'%',upload:'드라이브에 올리는 중',done:'다 올라갔어요. 받으셔도 돼요',err:'보내지 못했어요',cancel:'취소했어요'}[j.status]||'';
+    return '<div class="ph-j"><div class="ph-jt"><b>'+esc(j.name)+'</b><small>'+esc(phDay(j.date))+' · '+(j.mode==='selects'?'고른 컷':'전체')+(j.bytes?' · '+phGb(j.bytes):'')+'</small></div>'
+      +'<p class="ph-s'+(j.status==='done'?' ok':j.status==='err'?' no':'')+'">'+(go?'<span class="spin"></span>':'')+esc(w)+'</p>'+(j.msg?'<p class="s12 mut">'+esc(j.msg)+'</p>':'')
+      +(j.status==='zip'?'<div class="ph-bar"><i style="width:'+pc+'%"></i></div>':'')+(j.status==='done'&&j.file?'<p class="s12 mut">1_받기 › '+esc(j.file)+'</p>':'')
+      +(j.status==='wait'||j.status==='zip'?'<button type="button" class="btn btn-q btn-sm" data-ph-x="'+esc(j.id)+'">취소</button>':'')+(j.status==='err'?'<button type="button" class="btn btn-s btn-sm" data-ph="'+esc(j.key)+'">다시 보내기</button>':'')+'</div>';
+  }
+  function renderPhotos(){
+    if(ui.cur!=='photos') return; var s=ph.st, h='';
+    if(ui.role!=='owner'){setHTML($('#phJobs'),'<p class="note">대표 계정만 볼 수 있어요.</p>');return;}
+    if(ph.err) h+='<p class="note">불러오지 못했어요. '+esc(ph.err)+'</p>';
+    if(status()==='off') h+='<p class="note">집 PC가 꺼져 있거나 인터넷이 끊겼어요. 지금 고르시면 다시 켜졌을 때 올려요.</p>';
+    if(s&&s.warn) h+='<p class="note">'+esc(s.warn)+'</p>';
+    var js=((s&&s.jobs)||[]).filter(function(j){return j.status!=='cancel'}).slice(0,6), rc=((s&&s.received)||[]).slice(0,3);
+    if(js.length) h+='<div class="sh"><h2>보내는 사진</h2></div><div class="cd ph-js">'+js.map(phJob).join('')+'</div>';
+    if(rc.length) h+='<div class="sh"><h2>집 PC가 받은 작업</h2></div><div class="cd ph-js">'+rc.map(function(r){return '<div class="ph-j"><div class="ph-jt"><b>'+esc((r.names||[]).join(', '))+'</b><small>'+esc(mdw(r.at)+' '+hm(r.at))+' · '+(+r.files||0)+'개 · '+phGb(+r.bytes||0)+'</small></div></div>'}).join('')+'</div>';
+    setHTML($('#phJobs'),h);
+    var ms=[]; (ph.names||[]).forEach(function(x){if(ms.indexOf(x[5])<0)ms.push(x[5])});
+    setHTML($('#phMonths'),ph.q?'':ms.map(function(m){return '<button type="button" class="chip'+(m===ph.m?' on':'')+'" data-ph-m="'+esc(m)+'" aria-pressed="'+(m===ph.m)+'">'+esc(m.slice(2,4)+'년 '+(+m.slice(5))+'월')+'</button>'}).join(''));
+    var a=phHits(), seen={}; a.forEach(function(x){if(!seen[x[5]]&&Object.keys(seen).length<6){seen[x[5]]=1;phFaces(x[5]);}});
+    $('#phCount').textContent=ph.names?a.length+'명':'';
+    setHTML($('#phGrid'),!ph.names?'<p class="mut s13">'+(ph.got.st&&!s?'집 PC가 아직 목록을 올리지 않았어요.':'목록을 불러오는 중…')+'</p>':!a.length?'<p class="mut s13">찾는 분이 없어요.</p>':a.map(function(x){
+      var f=ph.face[x[0]]; return '<button type="button" class="ph-c" data-ph="'+esc(x[0])+'">'+(f?'<img alt="" loading="lazy" src="data:image/jpeg;base64,'+f+'">':'<span class="ph-n">'+esc(x[1].slice(0,1))+'</span>')+'<b>'+esc(x[1])+'</b><small>'+esc(phDay(x[2]))+(x[3]?' · '+x[3]+'장':'')+'</small></button>'}).join(''));
+  }
+  function phAsk(k){
+    if(!guard()) return; var x=(ph.names||[]).filter(function(y){return y[0]===k})[0]; if(!x){toast('목록에서 찾지 못했어요');return;}
+    var all='전체'+(x[3]?' '+x[3]+'장 · 약 '+Math.max(1,Math.round(x[3]*0.039))+'GB':''), ch=[{value:'all',label:all}]; if(x[4]) ch.push({value:'selects',label:'고른 컷만 '+x[4]+'장 · 약 '+(x[4]*0.039<1?Math.round(x[4]*39)+'MB':(x[4]*0.039).toFixed(1)+'GB')});
+    ask({pill:'사진 보내기',pillCls:'b-ok',title:x[1]+' 사진을 드라이브로 보낼까요?',body:'<p>'+esc(phDay(x[2]))+' 촬영 · 버린 컷은 빼고 묶어요. 원본은 그대로 있어요.</p>',choices:ch,choicesLabel:'보낼 사진',ok:'보내기'}).then(function(v){
+      if(!v) return; cmd('photoSend',{key:k,mode:v.choice},function(r){toast(r&&r.message||(r&&r.ok?'보내기 시작했어요':'보내지 못했어요'),r&&r.ok?'ok':'err');});
+    });
+  }
+
   // ── 규칙·설정 화면 — 사무실 PC 가 올린 규칙표를 글로만 그린다 ─────────
   function renderRules(){
     var el=$('#rulesBody'); if(!el) return;
@@ -3490,7 +3574,7 @@ import { getFirestore, doc, collection, query, where, orderBy, limit, onSnapshot
     ['on','off','stopped','limit'].forEach(function(k){B.classList.toggle('office-'+k,s===k)});
     B.classList.toggle('role-viewer',ui.role!=='owner');
     fillUi(); renderLogin(); renderRules(); renderSettings();
-    renderChrome(); renderTalk(); renderBanners(); renderHome(); renderStat(); renderOffice(); renderOrderForm(); renderOrderList(); renderLedger(); renderReports(); renderApprovals(); renderPreview(); renderPushCard();
+    renderChrome(); renderTalk(); renderBanners(); renderHome(); renderStat(); renderOffice(); renderOrderForm(); renderOrderList(); renderLedger(); renderReports(); renderApprovals(); renderPreview(); renderPushCard(); renderPhotos();
     var na=pendingApprovals().length;
     document.title=(ui.role==='owner'&&na?'(결재 '+na+') ':'')+'maydly 사무실 · '+(TITLES[ui.cur]||'');
     B.classList.toggle('sheet-open',ui.cur==='approvals'&&!!ui.id&&!isDesk());
@@ -4815,7 +4899,7 @@ import { getFirestore, doc, collection, query, where, orderBy, limit, onSnapshot
   //  버전 칩에서 업무카드 머리말 갱신(kind header)은 뺌 · 최종본 칩은 그대로. nv = 정리된 화면(파일 이름 줄을 차분한 굵기로 — 글 화면은 예전 그대로)
   // (261124 미리보기) 파일 이름 → 읽기 쉬운 제목(v1.0_ · 날짜_시각 · 업무 번호 · 확장자를 떼고 _ 는 · 로) — 서버 preview-html 의 제목과 같은 규칙
   function pvVer(name){var m=/^v(\d+(?:\.\d+)*)_/.exec(String(name||''));return m?'v'+m[1]:''}
-  function pvTitle(name){var s=String(name||'').replace(/\.[A-Za-z0-9]{1,5}$/,'').replace(/^v\d+(?:\.\d+)*_/,'').replace(/_\d{6}_\d{4}$/,'').replace(/^[가-힣A-Za-z]{1,8}-\d{1,4}_/,'');return s.split('_').filter(Boolean).join(' · ')||String(name||'')}
+  function pvTitle(name){var s=String(name||'').replace(/\.[A-Za-z0-9]{1,5}$/,'').replace(/^v\d+(?:\.\d+)*_/,'').replace(/_v\d+(?:\.\d+)+$/,'').replace(/_\d{6}_\d{4}$/,'').replace(/^[가-힣A-Za-z]{1,8}-\d{1,4}_/,'');return s.split('_').filter(Boolean).join(' · ')||String(name||'')}
   function prevTop(rel,x,nv){
     var h='<div class="meta">'+(x?outTags(x)+'<span>'+esc(x.job.id)+'</span>'+(x.job.completionReportId?'<a href="#reports/'+enc(x.job.completionReportId)+'">완료보고 '+esc(x.job.completionReportId)+' →</a>':'')+(x.apr?'<a href="#approvals/'+enc(x.apr.id)+'">결재 '+esc(x.apr.id)+' →</a>':''):'<span class="tg tg-n">복사본 파일</span>')+'</div>'+
       // (261124 미리보기 · 대표 「md파일이 아니라」) 정리된 화면이면 파일 이름 대신 읽기 쉬운 제목 · 파일 이름·경로는 「파일 위치」를 눌러야 보임
@@ -4920,6 +5004,7 @@ import { getFirestore, doc, collection, query, where, orderBy, limit, onSnapshot
     if(sec==='talk'&&tk.sub==='r'&&tk.subId) markRead(tk.subId); // (261117) 톡에서 보고서를 열어도 보고함에서 읽음
     // (디자인 261124b) 보고서 화면에서 연 보고도 톡과 같은 보고서 HTML(report_html)을 열 때 한 번 읽어 sandbox 틀에(없으면 자료로 그린 보기)
     if(s==='reports'&&id&&session.checked&&(id!==prevId||prevS!==s||!tk.html[id])&&!rvNoHtmlFresh(id)) tkLoadHtml(id);
+    if(s==='photos') phStart();
     if(s==='order') loadWorkIds();
     if(sec==='talk'&&tk.room) tkSubRoom(tk.room); else tkUnsubRoom();
     if(sec==='talk'&&tk.sub==='r'&&tk.subId&&session.checked&&(tk.sub+'|'+tk.subId!==prevSub||prevS!==s||!tk.html[tk.subId])) tkLoadHtml(tk.subId);
@@ -5025,7 +5110,7 @@ import { getFirestore, doc, collection, query, where, orderBy, limit, onSnapshot
     }
     var applies=a.finalName&&/최종본 교체|외부로 나갈 문안 확정/.test(a.kind), sc=a.structure;
     // (v1.6 · QA 6-3 · Codex B-2) 새 업무ID 결재 — 승인하면 사무실이 복사본에 폴더를 만들고 이 일감을 그 자리로 다시 배분(기록만이 아님)
-    ask({pill:quick?'밀어서 승인 · 확인':'결재 승인',pillCls:'b-ok',title:'승인 '+opt+'안 — '+aprTitle(a),body:'<p>'+(sc?'승인하면 사무실 프로그램이 복사본에 새 업무ID 「'+esc(sc.workId)+'」 폴더(0_원요청 · 소플랜 '+esc(sc.subplanPath)+' · 생성버전)를 만들고, 이 일감을 그 자리로 다시 배분합니다. 실제 드라이브에는 만들지 않습니다(실제 폴더는 대표님이 옮기실 때).':applies?esc(who)+'가 곧바로 초안을 최종본('+esc(a.finalName)+')으로 바꿉니다. 바꾸기 전 최종본은 생성버전 폴더에 그대로 남아 되돌릴 수 있습니다.':'데모에서는 「'+esc(a.kind)+'」을(를) 실제로 적용하지 않고 승인 기록만 남깁니다.')+'</p><p style="margin-top:8px">게시·발송은 하지 않습니다. 직원은 가짜 maydly 복사본 안에서만 바꿉니다.'+(status()==='off'?' 지금은 사무실이 꺼져 있어, 켜지면 처리합니다.':'')+'</p>'+(memo?'<p style="margin-top:8px"><b>메모</b> — '+txt(memo)+'</p>':''),ok:'승인'}).then(function(v){if(v===null)return;decide(id,'승인',{option:opt,memo:memo||undefined});});
+    ask({pill:quick?'밀어서 승인 · 확인':'결재 승인',pillCls:'b-ok',title:'승인 '+opt+'안 — '+aprTitle(a),body:'<p>'+(sc?'승인하면 사무실 프로그램이 복사본에 새 업무ID 「'+esc(sc.workId)+'」 폴더(0_원요청 '+(sc.subplanPath?'· 소플랜 '+esc(sc.subplanPath):'')+' · 생성버전)를 만들고, 이 일감을 그 자리로 다시 배분합니다. 실제 드라이브에는 만들지 않습니다(실제 폴더는 대표님이 옮기실 때).':applies?esc(who)+'가 곧바로 초안을 최종본('+esc(a.finalName)+')으로 바꿉니다. 바꾸기 전 최종본은 생성버전 폴더에 그대로 남아 되돌릴 수 있습니다.':'데모에서는 「'+esc(a.kind)+'」을(를) 실제로 적용하지 않고 승인 기록만 남깁니다.')+'</p><p style="margin-top:8px">게시·발송은 하지 않습니다. 직원은 가짜 maydly 복사본 안에서만 바꿉니다.'+(status()==='off'?' 지금은 사무실이 꺼져 있어, 켜지면 처리합니다.':'')+'</p>'+(memo?'<p style="margin-top:8px"><b>메모</b> — '+txt(memo)+'</p>':''),ok:'승인'}).then(function(v){if(v===null)return;decide(id,'승인',{option:opt,memo:memo||undefined});});
   }
   function reject(id){
     if(!guard()) return;
@@ -6305,6 +6390,9 @@ import { getFirestore, doc, collection, query, where, orderBy, limit, onSnapshot
     el=t.closest('[data-reload]'); if(el){e.preventDefault();hubUp.go('');return;}
     // (261120) 「불편해요」 — 보던 화면 이름을 붙여 개발 진행 방 입력칸에 채워 둠(보내기는 직접)
     el=t.closest('[data-gripe]'); if(el){e.preventDefault();if(ui.role!=='owner')return;if(!roomById('dev')){closeAll();toast('개발 진행 방이 없어서 보낼 수 없어요');return;}var gw=gripeWhere();closeAll();var gt='불편해요('+gw+') — ';try{draftFlush();}catch(_){}var cur=draftGet('dev'),nd=!cur||/^불편해요\([^)]*\) — $/.test(cur)?gt:cur+'\n'+gt;draftSet('dev',nd);location.hash='#talk/dev';setTimeout(function(){var ta=$('#tkTxt');if(ta){ta.value=nd;tkGrow(ta);try{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}catch(_){}}},400);return;} // (261120) 「다시 불러오기」 = 저장된 옛 화면이 아니라 새로 받기
+    el=t.closest('[data-ph]'); if(el){phAsk(el.getAttribute('data-ph'));return;}
+    el=t.closest('[data-ph-m]'); if(el){ph.m=el.getAttribute('data-ph-m');renderPhotos();return;}
+    el=t.closest('[data-ph-x]'); if(el){el.disabled=true;cmd('photoCancel',{id:el.getAttribute('data-ph-x')},function(r){toast(r&&r.message||'취소하지 못했어요',r&&r.ok?'ok':'err');renderPhotos();});return;}
     el=t.closest('[data-logout]'); if(el){e.preventDefault();closeAll();try{localStorage.removeItem(DRAFT_KEY)}catch(_){}signOut(auth).then(function(){toast('로그아웃했습니다');}).catch(function(){});return;}
     el=t.closest('[data-push-on]'); if(el){enablePush();return;}
     el=t.closest('[data-push-off]'); if(el){disablePush();return;}
