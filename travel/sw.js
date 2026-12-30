@@ -9,7 +9,8 @@
  *   그 사이 뒤에서 새로 받아 캐시를 갈아둔다. 데이터를 갱신해도 다음 방문에 자동 반영된다.
  *   같은 출처 파일만 다룬다(CDN 라이브러리는 건드리지 않는다).
  */
-const CACHE = 'maydly-travel-v5';   // 오사카 10월을 여행지도로 합침(?r=지역 · 더보기 «지난 여행»)(261206)
+const CACHE = 'maydly-travel-v6';   // 연말 여행 맛집·갈 곳 62곳, 묵는 집은 기기에만(261230)
+// 이전: const CACHE = 'maydly-travel-v5';   // 오사카 10월을 여행지도로 합침(?r=지역 · 더보기 «지난 여행»)(261206)
 // 이전: const CACHE = 'maydly-travel-v4';   // 내 지도 → 알아 둔 곳(261206)
 // 이전: const CACHE = 'maydly-travel-v3';   // 일본어 이름·전남 누락·회사 성지 고침(260913)
 const CACHEABLE = /\.(js|json|css|html|png|jpg|jpeg|webp|svg)$/i;
@@ -22,9 +23,11 @@ self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     // 옛 버전 캐시는 정리한다
     const names = await caches.keys();
-    await Promise.all(names.filter((n) => n.startsWith('maydly-travel-') && n !== CACHE)
-      .map((n) => caches.delete(n)));
+    const old = names.filter((n) => n.startsWith('maydly-travel-') && n !== CACHE);
+    await Promise.all(old.map((n) => caches.delete(n)));
     await self.clients.claim();
+    // 옛 판이 떠 있는 화면이면 새 판을 바로 받을 수 있게 알린다 (261230)
+    if (old.length) await notifyUpdated('new-version');
   })());
 });
 

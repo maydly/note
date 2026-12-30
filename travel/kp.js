@@ -10,6 +10,8 @@
 var KP={on:false, dom:false, cat:'all', items:[], layer:null, lbl:null, hi:null, rend:null, sel:null, vis:[], timer:null, went:{}};
 /* 261206 ?r=지역 으로 열면(예: 허브 «지난 여행 · 오사카 10월») 내 위치보다 그 지역을 먼저 보여 준다 */
 KP.rq=new URLSearchParams(location.search).get('r')||''; KP.rqHold=false;
+/* 261230 ?p=번호 로 열면 그 장소를 골라 놓은 채로 연다 */
+KP.rp=new URLSearchParams(location.search).get('p')||'';
 window.KP=KP;
 var CATROW=[['all','전체'],['photo','촬영지'],['stay','숙소'],['rice','밥'],['cafe','카페'],['drink','술'],['see','볼 것'],['shop','쇼핑']];
 var CATNAME={stay:'숙소',rice:'밥',cafe:'카페',drink:'술',see:'볼 것',todo:'할 것',shop:'쇼핑',photo:'촬영지',studio:'촬영장'};
@@ -42,6 +44,22 @@ function seedMerge(){
   ls('maydly_kp_seedkeys',cur);
 }
 
+/* 261230 묵을 집은 공개 자료(known.js)에 넣지 않는다. 주소 뒤 #home=[…] 으로 받아 이 기기에만 적어 둔다
+   (# 뒤는 서버로 보내지지 않는다). 지우기는 그 집을 눌러 «이 기기에서 지우기». */
+function takeHomes(){
+  var m=/^#home=(.+)$/.exec(location.hash||''); if(!m) return;
+  try{
+    var a=JSON.parse(decodeURIComponent(m[1])), have=ls('maydly_kp_home')||[], out={};
+    if(!Array.isArray(a)) return;
+    have.concat(a.slice(0,10)).forEach(function(h){
+      var la=+h.la, ln=+h.ln; if(!isFinite(la)||!isFinite(ln)||!h.n) return;
+      out[String(h.n).slice(0,40)]={n:String(h.n).slice(0,40),la:la,ln:ln,m:String(h.m||'').slice(0,120),u:/^https:\/\//.test(h.u||'')?h.u:''};
+    });
+    ls('maydly_kp_home',Object.keys(out).map(function(k){ return out[k]; }));
+  }catch(e){}
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+}
+
 function build(){
   var arr=[], byId={};
   (window.MYPLACES||[]).concat(window.LIVEPLACES||[]).forEach(function(p,i){
@@ -53,6 +71,9 @@ function build(){
     var o=q.sm && byId[q.sm];
     if(o){ q.t.forEach(function(t){ if(o.t.indexOf(t)<0) o.t.push(t); }); if(q.m && !o.m) o.m=q.m; if(q.u && !o.u) o.u=q.u; return; }
     arr.push({k:q.k, n:q.n, la:q.la, ln:q.ln, c:q.c, t:q.t.slice(), m:q.m||'', a:q.a||'', u:q.u||''});
+  });
+  (ls('maydly_kp_home')||[]).forEach(function(h){
+    arr.push({k:'H'+h.n, n:h.n, la:h.la, ln:h.ln, c:'stay', t:['묵는 집','이 기기에만 보여요'], m:h.m||'', a:'', u:h.u||'', home:1});
   });
   arr.forEach(function(o){ var r=regionOf(o.la,o.ln); o.rg=r? r.n : ''; });
   KP.items=arr;
@@ -273,6 +294,7 @@ function select(o,fromList){
     +'<button type="button" id="kpGg">구글맵</button>'
     +(o.u?'<a href="'+esc(o.u)+'" target="_blank" rel="noopener">'+(o.c==='stay'?'숙소 페이지':'가게 정보')+'</a>':'')
     +'<button type="button" id="kpWent" class="'+(KP.went[o.k]?'went-on':'')+'">'+(KP.went[o.k]?'다녀옴 지우기':'다녀옴 표시')+'</button>'
+    +(o.home?'<button type="button" id="kpHx">이 기기에서 지우기</button>':'')
     +(o.mp && o.mp.id && !o.mp.live?'<button type="button" id="kpEd">이름·메모 고치기</button>':'')
     +'</div></div>';
   body.innerHTML=h; body.scrollTop=0;
@@ -283,6 +305,9 @@ function select(o,fromList){
   body.querySelector('#kpWent').onclick=function(){
     if(KP.went[o.k]) delete KP.went[o.k]; else KP.went[o.k]=Date.now();
     ls('maydly_kp_went',KP.went); select(o,true);
+  };
+  var hx=body.querySelector('#kpHx'); if(hx) hx.onclick=function(){
+    ls('maydly_kp_home',(ls('maydly_kp_home')||[]).filter(function(h){ return h.n!==o.n; })); KP.sel=null; build(); mkLayer(); refresh(true);
   };
   var ed=body.querySelector('#kpEd'); if(ed) ed.onclick=function(){ if(window.openPModal) openPModal(o.mp); };
   if(KP.sheet==='min') setSheet('low');
@@ -365,7 +390,8 @@ function goMe(){
 /* ── 켜고 끄기 ── */
 function restoreView(){ restoreView0(); KP.ready=true; }
 function restoreView0(){
-  var q=KP.rq; KP.rq='';
+  var q=KP.rq, one=KP.rp && find(KP.rp); KP.rq=''; KP.rp='';
+  if(one){ KP.rqHold=true; showAt(one.la,one.ln,16); refresh(true); select(one,true); return; }
   if(q){
     var list=KP.items.filter(function(o){ var r=regionOf(o.la,o.ln); return r && r.n.indexOf(q)>=0; });
     if(list.length){ KP.rqHold=true; fitItems(list); return; }
@@ -387,9 +413,9 @@ function kpOn(){
   var z0=map.getZoom(), c0=map.getCenter(), again=KP.started; KP.started=true;
   setTimeout(function(){ map.invalidateSize();
     if(again && z0>=9){ showAt(c0.lat,c0.lng,Math.max(z0,11)); KP.ready=true; }
-    else if(window._meLL && !KP.rq){ showAt(_meLL.lat,_meLL.lng,13); KP.ready=true; }
+    else if(window._meLL && !KP.rq && !KP.rp){ showAt(_meLL.lat,_meLL.lng,13); KP.ready=true; }
     else restoreView();
-    refresh(true); },80);
+    refresh(!KP.sel); },80);
 }
 function kpOff(){
   if(!KP.on) return;
@@ -441,7 +467,7 @@ function locateOnOpen(){
     navigator.geolocation.getCurrentPosition(function(pos){
       var la=pos.coords.latitude, ln=pos.coords.longitude;
       window._meLL={lat:la,lng:ln}; drawMe(la,ln);
-      if(GEO.moved || KP.rq || KP.rqHold){ if(KP.on) refresh(true); return; }
+      if(GEO.moved || KP.rq || KP.rp || KP.rqHold){ if(KP.on) refresh(!KP.sel); return; }
       if(window.COUNTRY==='my' && KP.on){ showAt(la,ln,13); KP.sel=null; KP.ready=true; refresh(true); }
       else if(window.COUNTRY==='tv'){ map.setView([la,ln],8); }
     },function(){},{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
@@ -451,7 +477,7 @@ function locateOnOpen(){
   } else go();
 }
 
-seedMerge();
+seedMerge(); takeHomes();
 if(window._KP_INIT_MY){ window._KP_INIT_MY=false; renderCountry('my'); }
 else if(window.COUNTRY==='my' && !window.KP_OLD) kpOn();
 window.kpLocate=locateOnOpen;
