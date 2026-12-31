@@ -2236,7 +2236,7 @@ function closePList(){ document.getElementById('plist').classList.remove('on'); 
 function delPlace(id){ if(!confirm('이 장소를 삭제할까요?')) return; MYPLACES=MYPLACES.filter(function(p){ return p.id!==id; }); saveMP(); renderMyPlaces(); openPList(); }
 renderMyPlaces();
 </script>
-<script src="data/known.js?v=2"></script>
+<script src="data/known.js?v=3"></script>
 <script src="kp.js?v=5"></script>
 </body>
 </html>
