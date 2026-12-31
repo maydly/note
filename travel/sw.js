@@ -9,7 +9,8 @@
  *   그 사이 뒤에서 새로 받아 캐시를 갈아둔다. 데이터를 갱신해도 다음 방문에 자동 반영된다.
  *   같은 출처 파일만 다룬다(CDN 라이브러리는 건드리지 않는다).
  */
-const CACHE = 'maydly-travel-v7';   // 연말 여행 옷·신발·카메라 가게 52곳(261231)
+const CACHE = 'maydly-travel-v8';   // 카메라는 중고 가게만(261231)
+// 이전: const CACHE = 'maydly-travel-v7';   // 연말 여행 옷·신발·카메라 가게 52곳(261231)
 // 이전: const CACHE = 'maydly-travel-v6';   // 연말 여행 맛집·갈 곳 62곳, 묵는 집은 기기에만(261230)
 // 이전: const CACHE = 'maydly-travel-v5';   // 오사카 10월을 여행지도로 합침(?r=지역 · 더보기 «지난 여행»)(261206)
 // 이전: const CACHE = 'maydly-travel-v4';   // 내 지도 → 알아 둔 곳(261206)
